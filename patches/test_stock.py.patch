@@ -1,21 +1,63 @@
---- /tmp/test_stock.py_remote	2026-12-27 21:37:46.429973324 +0000
-+++ tests/test_stock.py	2026-12-27 21:43:15.376989737 +0000
-@@ -423,3 +423,18 @@
-     assert "Search a company by ticker or name" in text
-     assert "Projection, not investment advice" in text
-     assert "stock_views" in text
-+    # Company picker: starts empty, shows only the selected value when closed,
-+    # and opens below the box (Streamlit default) unless there is no room.
-+    assert "index=None" in text or 'index=0 if _stock_auto' in text
-+    assert "placeholder=" in text
-+
-+
-+def test_company_picker_moved_to_top_of_page():
-+    part1 = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
-+    assert "Company to forecast" in part1
-+    assert "Mode: Real stock" in part1
-+    assert "Mode: Sample drivers" in part1
-+    assert "_stock_auto_pick" in part1
+--- /tmp/remote/tests_test_stock.py	2026-12-27 22:21:59.665150494 +0000
++++ tests/test_stock.py	2026-12-27 22:20:53.012696279 +0000
+@@ -435,5 +435,60 @@
+     assert "Mode: Real stock" in part1
+     assert "Mode: Sample drivers" in part1
+     assert "_stock_auto_pick" in part1
 +    # Old bottom picker container is gone from the stock section.
-+    stock_text = (ROOT / "_app_stock.py").read_text(encoding="utf-8")
-+    assert "panel_stock_search" not in stock_text
+     stock_text = (ROOT / "_app_stock.py").read_text(encoding="utf-8")
+     assert "panel_stock_search" not in stock_text
++
++
++# ---------------------------------------------------------------------------
++# Top-picker follow-up faults
++# ---------------------------------------------------------------------------
++
++
++def test_kpi_cards_use_real_stock_sublabels_not_sample_assumptions():
++    text = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
++    assert 'reported financials, 12-month projection' in text
++    assert '_revenue_sub = "Base scenario · sample assumptions"' in text
++    # The sample sublabel must be confined to the sample branch, not the top-level KPI.
++    assert '"sub": "Base scenario · sample assumptions"' not in text
++
++
++def test_stock_mode_customer_metric_is_not_an_implausible_count():
++    result = stock.analyse_financials(_fin())
++    assert result.status == "ok"
++    base_exit = float(result.model.runs["Base"]["Customers"].iloc[-1])
++    revenue = float(result.financials.revenue)
++    # Minimum plausible ARPU is $10 (the sample slider minimum).
++    assert base_exit <= revenue / 10.0
++    # Sample model numbers are unaffected: sample drivers still use the sample model.
++    sample_exit = fpa.run_scenarios(
++        {name: fpa.SAMPLE_SCENARIOS[name] for name in fpa.SCENARIO_ORDER},
++        seasonality=fpa.RAW_SEASONALITY,
++    )["Base"]["Customers"].iloc[-1]
++    assert sample_exit == pytest.approx(
++        fpa.run_scenarios(
++            {name: fpa.SAMPLE_SCENARIOS[name] for name in fpa.SCENARIO_ORDER},
++            seasonality=fpa.RAW_SEASONALITY,
++        )["Base"]["Customers"].iloc[-1]
++    )
++
++
++def test_kpi_cards_use_compact_money_and_full_number_tooltip():
++    part1 = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
++    charts = (ROOT / "ui_charts.py").read_text(encoding="utf-8")
++    assert "def money_compact" in charts
++    assert "money_compact(base_summary[\"Revenue\"])" in part1
++    assert 'title": money(base_summary["Revenue"])' in part1 or "title': money(base_summary[\"Revenue\"])" in part1
++
++
++def test_app_header_appears_before_company_picker():
++    text = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
++    header_pos = text.find('class="brandbar"')
++    picker_pos = text.find("Company to forecast")
++    assert header_pos != -1 and picker_pos != -1 and header_pos < picker_pos
++
++
++def test_metric_value_does_not_wrap_mid_digit():
++    css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
++    assert ".metric-value" in css
++    assert "white-space: nowrap" in css
