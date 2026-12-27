@@ -1,6 +1,6 @@
 --- tools/shoot_stock.py
 +++ tools/shoot_stock.py
-@@ -126,12 +126,30 @@ def main():
+@@ -126,12 +126,28 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
         wait_for_msft(page)
@@ -21,8 +21,6 @@
 +            window.scrollTo(0, 2000);
 +        }""")
 +        time.sleep(3)
-+        # Capture the scrollable container element itself so the scrolled
-+        # content (scenarios + Monte Carlo) is visible.
 +        try:
 +            cont = page.locator('[data-testid="stAppViewContainer"]').first
 +            cont.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=80)
