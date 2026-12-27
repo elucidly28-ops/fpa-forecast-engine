@@ -118,38 +118,17 @@ def main():
         shoot(page, "stock_1440_top.jpg")
         page.close()
 
-        # 2. stock_1440_forecast.jpg : MSFT, scrolled to scenarios + MC
-        page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        # 2. stock_1440_forecast.jpg : MSFT, P&L + scenario summary
+        page = browser.new_page(viewport={"width": 1440, "height": 1300})
         page.goto(URL, timeout=60000)
         time.sleep(8)
         collapse_sidebar(page)
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
         wait_for_msft(page)
-        page.evaluate("""() => {
-            const cands = [
-                document.querySelector('[data-testid="stAppViewContainer"]'),
-                document.querySelector('section.main'),
-                document.querySelector('.main'),
-                document.scrollingElement,
-                document.documentElement,
-            ];
-            for (const c of cands) {
-                if (c) {
-                    try { c.scrollTo(0, 2000); } catch (e) {}
-                    try { c.scrollTop = 2000; } catch (e) {}
-                }
-            }
-            window.scrollTo(0, 2000);
-        }""")
+        scroll_to_text(page, "Revenue units", -120)
         time.sleep(3)
-        # Capture the scrollable container element itself so the scrolled
-        # content (scenarios + Monte Carlo) is visible.
-        try:
-            cont = page.locator('[data-testid="stAppViewContainer"]').first
-            cont.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=80)
-        except Exception:
-            shoot(page, "stock_1440_forecast.jpg")
+        shoot(page, "stock_1440_forecast.jpg")
         page.close()
 
         # 3. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
