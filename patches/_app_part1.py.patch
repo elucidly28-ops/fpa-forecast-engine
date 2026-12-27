@@ -1,1 +1,41 @@
-PLACEHOLDER
+--- a/_app_part1.py
++++ b/_app_part1.py
+@@ -481,7 +481,7 @@
+     _revenue_sub = f"{_stock_result.ticker} reported financials, 12-month projection"
+     _customer_label = "Revenue level · Base"
+     _customer_value = money_compact(base_exit)
+-    _customer_sub = "Revenue dollars (ARPU = $1 by model convention), not a customer count"
++    _customer_sub = "Revenue units (ARPU = $1 by model convention), not a customer count"
+     _top_lever_sub = f"±10% moves projected annual EBIT by {money_compact(top_swing)}"
+ else:
+     _revenue_sub = "Base scenario · sample assumptions"
+@@ -705,9 +705,10 @@
+         for col in ("Revenue", "COGS", "Gross profit", "Opex", "EBIT", "Tax", "Net income")
+     ]
+ )
++_pnl_customer_header = "Revenue units" if stock_mode else "Customers"
+ st.markdown(
+     html_table(
+-        ["Month", "Customers", "Revenue", "COGS", "Gross profit", "Opex", "EBIT", "Tax", "Net income"],
++        ["Month", _pnl_customer_header, "Revenue", "COGS", "Gross profit", "Opex", "EBIT", "Tax", "Net income"],
+         pnl_rows,
+         numeric_cols=range(1, 9),
+         row_classes=[""] * len(pnl_frame) + ["total"],
+@@ -715,12 +716,16 @@
+     unsafe_allow_html=True,
+ )
+ drv_disp = scenarios[pnl_choice]
++if stock_mode:
++    _pnl_basis = f"{pnl_choice} scenario · real stock · dollars. Revenue units (ARPU = $1 by model convention), not a customer count."
++else:
++    _pnl_basis = f"{pnl_choice} scenario · sample assumptions · dollars."
+ st.markdown(
+-    f'<div class="note">{pnl_choice} scenario · sample assumptions · dollars. Opex = fixed '
++    f'<div class="note">{_pnl_basis} Opex = fixed '
+     "opex + variable opex. Tax = max(EBIT, 0) × "
+     f"{pct(drv_disp['tax_rate'], 0)}. Price rise of {pct(drv_disp['price_rise'], 1)} "
+     f"lands in month {int(round(drv_disp['price_rise_month']))}. 'Total / exit' shows the "
+-    "12-month sum for money lines and the December customer count for Customers.</div>",
++    "12-month sum for money lines and the December count for the first column.</div>",
+     unsafe_allow_html=True,
+ )
