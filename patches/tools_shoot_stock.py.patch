@@ -1,5 +1,7 @@
---- tools/shoot_stock.py
-+++ tools/shoot_stock.py
+diff --git a/tmp/cur_shoot.py b/tools/shoot_stock.py
+index 40766fe..d72aac8 100644
+--- a/tmp/cur_shoot.py
++++ b/tools/shoot_stock.py
 @@ -126,12 +126,30 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
