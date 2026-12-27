@@ -51,12 +51,24 @@ def scroll_to_text(page, text, offset=-80):
                 if (node.textContent.includes(text)) {
                     const el = node.parentElement;
                     const rect = el.getBoundingClientRect();
-                    const main = document.querySelector('main') || window;
-                    if (main && main.scrollBy) main.scrollBy(0, rect.top + offset);
-                    else window.scrollBy(0, rect.top + offset);
+                    const y = window.scrollY + rect.top + offset;
+                    window.scrollTo(0, y);
+                    const containers = [
+                        document.scrollingElement,
+                        document.querySelector('section.main'),
+                        document.querySelector('.main'),
+                        document.querySelector('[data-testid="stAppViewContainer"]'),
+                        document.documentElement,
+                    ];
+                    for (const c of containers) {
+                        if (c && typeof c.scrollTo === 'function') {
+                            try { c.scrollTo(0, (c.scrollTop || 0) + rect.top + offset); } catch (e) {}
+                        }
+                    }
                     return true;
                 }
             }
+            window.scrollBy(0, 1400);
             return false;
         }""",
         [text, offset],
