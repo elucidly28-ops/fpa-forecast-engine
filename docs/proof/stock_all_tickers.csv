@@ -1,1 +1,312 @@
-PLACEHOLDER_WILL_REPLACE
+ticker,result,reason
+A,ok,
+AAPL,ok,
+ABNB,ok,
+ACB,ok,
+ACHR,ok,
+ACRS,ok,
+ADAMK,clear,"no_data: Yahoo Finance returned no usable income statement rows for Adamas Trust, Inc. 9.600% Senior Notes Due 2031 (ADAMK). This"
+ADM,ok,
+ADVB,clear,missing_rows: Advanced Biomed Inc. (ADVB) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs
+AEP,ok,
+AGEN,ok,
+AGNCZ,clear,reit: AGNC Investment Corp. (AGNCZ) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from ope
+AIBZ,clear,"missing_rows: Bitzero Holdings Inc. (AIBZ) reports a cost of revenue (25,189,175) outside the range 0 to revenue (24,895,690). The cos"
+AIOS,clear,no_revenue: AIOS Tech Inc. (AIOS) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.
+AIZ,clear,"insurer: Assurant, Inc. (AIZ) is an insurer (industry: Insurance - Property & Casualty). Insurers report premiums, claims and res"
+ALDX,clear,"no_revenue: Aldeyra Therapeutics, Inc. (ALDX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with "
+ALL,clear,"insurer: The Allstate Corporation (ALL) is an insurer (industry: Insurance - Property & Casualty). Insurers report premiums, clai"
+ALP,clear,missing_rows: Alpha Compute Corp (ALP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs re
+AMAC,clear,"no_data: Yahoo Finance returned no usable income statement rows for AMR Resources Acquisition Corp (AMAC). This can be a SPAC, shel"
+AME,ok,
+AMR,ok,
+AMZN,ok,
+ANNA,ok,
+AOUT,ok,
+APMC,clear,"no_data: Yahoo Finance returned no usable income statement rows for AmperCap Acquisition Company (APMC). This can be a SPAC, shel"
+APXC,clear,no_revenue: Apex Critical Metals Corp. (APXC) reports no revenue in FY2023. A revenue forecast is not meaningful for a company with 
+ARCI,clear,no_data: Yahoo Finance returned no usable income statement rows for Archimedes Tech SPAC Partners III Co. (ARCI). This can be a S
+ARLP,ok,
+ARTW,ok,
+ASLE,ok,
+ASTE,ok,
+ATGL,ok,
+ATOS,clear,"no_revenue: Atossa Therapeutics, Inc. (ATOS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with n"
+AUGO,ok,
+AVBH,clear,"bank: Avidbank Holdings, Inc. (AVBH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cr"
+AVTX,ok,
+AXON,ok,
+BAC,clear,bank: Bank of America Corporation (BAC) is a bank or lender (industry: Banks - Diversified). Banks report net interest income 
+BAOS,ok,
+BBT,clear,bank: Beacon Financial Corporation (BBT) is a bank or lender (industry: Banks - Regional). Banks report net interest income an
+BCO,ok,
+BDSX,ok,
+BETA,ok,
+BGIN,clear,"missing_rows: Bgin Blockchain Limited (BGIN) reports a cost of revenue (142,988,309) outside the range 0 to revenue (67,395,903). The "
+BHFAL,clear,"no_data: Yahoo Finance returned no usable income statement rows for Brighthouse Financial, Inc. (BHFAL). This can be a SPAC, shel"
+BIOA,clear,"missing_rows: BioAge Labs, Inc. (BIOA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs re"
+BKNG,clear,missing_rows: Booking Holdings Inc. (BKNG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast need
+BLKB,ok,
+BLZR,clear,"no_data: Yahoo Finance returned no usable income statement rows for Trailblazer Acquisition Corp. (BLZR). This can be a SPAC, she"
+BNAI,ok,
+BODI,ok,
+BOXL,ok,
+BRBS,clear,"bank: Blue Ridge Bankshares, Inc. (BRBS) is a bank or lender (industry: Banks - Regional). Banks report net interest income an"
+BRO,clear,"insurer: Brown & Brown, Inc. (BRO) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, no"
+BSET,ok,
+BTLN,ok,
+BVC,ok,
+BXDC,clear,reit: Blackstone Digital Infrastructure Trust Inc. (BXDC) is a real estate company or REIT (sector: Real Estate). REIT stateme
+C,clear,bank: Citigroup Inc. (C) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and credit prov
+CAL,ok,
+CARE,clear,"bank: Carter Bankshares, Inc. (CARE) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cr"
+CATY,clear,bank: Cathay General Bancorp (CATY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cre
+CBRE,clear,"reit: CBRE Group, Inc. (CBRE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operation"
+CCCC,clear,"missing_rows: C4 Therapeutics, Inc. (CCCC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast need"
+CCS,clear,"reit: Century Communities, Inc. (CCS) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from o"
+CDTG,ok,
+CENTA,ok,
+CFBK,clear,bank: CF Bankshares Inc. (CFBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit 
+CGO,clear,"missing_rows: Calamos Global Total Return Fund (CGO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operati"
+CHEC,clear,no_revenue: Chenghe Acquisition III Co. (CHEC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with
+CHRW,ok,
+CI,ok,
+CIVB,clear,"bank: Civista Bancshares, Inc. (CIVB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c"
+CLLS,ok,
+CLW,ok,
+CMI,ok,
+CMTV,clear,bank: Community Bancorp (CMTV) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit p
+CNP,ok,
+CNXU,clear,no_revenue: Conexeu Sciences Inc. (CNXU) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no re
+COIN,ok,
+CORZ,ok,
+CPIX,ok,
+CRAQ,clear,no_revenue: Cal Redwood Acquisition Corp. (CRAQ) reports no revenue in FY2025. A revenue forecast is not meaningful for a company wi
+CRGY,ok,
+CRSP,clear,no_revenue: CRISPR Therapeutics AG (CRSP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no r
+CTMX,ok,
+CVNA,ok,
+D,ok,
+DCTH,ok,
+DD,ok,
+DHI,clear,reit: D.R. Horton, Inc. (DHI) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operation
+DLR,clear,reit: Digital Realty Trust, Inc. (DLR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from op
+DNN,ok,
+DOCN,ok,
+DOCS,ok,
+DOW,ok,
+DOX,ok,
+DT,ok,
+DUOL,ok,
+E,ok,
+EA,ok,
+EDU,ok,
+EHC,ok,
+EIX,ok,
+EL,ok,
+ELV,clear,insurer: Elevance Health, Inc. (ELV) is an insurer (industry: Healthcare Plans). Insurers report premiums, claims and reserves, no
+EQIX,clear,reit: Equinix, Inc. (EQIX) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and
+F,ok,
+FANG,ok,
+FIS,ok,
+FSLR,ok,
+FTNT,ok,
+G,ok,
+GDDY,ok,
+GE,ok,
+GEV,ok,
+GILD,ok,
+GL,clear,insurer: Globe Life Inc. (GL) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not rev
+GM,ok,
+GNRC,ok,
+GOLF,ok,
+GOOG,ok,
+GS,clear,bank: The Goldman Sachs Group, Inc. (GS) is a bank or lender (industry: Capital Markets). Banks report net interest income and c
+GT,ok,
+H,clear,reit: Hyatt Hotels Corporation (H) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operat
+HCA,ok,
+HD,ok,
+HIG,clear,insurer: The Hartford Insurance Group, Inc. (HIG) is an insurer (industry: Insurance - Property & Casualty). Insurers report prem
+HII,ok,
+HOLX,ok,
+HON,ok,
+HOOD,ok,
+HPE,ok,
+HPQ,ok,
+HUBB,ok,
+HUM,clear,insurer: Humana Inc. (HUM) is an insurer (industry: Healthcare Plans). Insurers report premiums, claims and reserves, not revenue
+HWM,ok,
+IBKR,clear,bank: Interactive Brokers Group, Inc. (IBKR) is a bank or lender (industry: Capital Markets). Banks report net interest income 
+ICUI,ok,
+IDXX,ok,
+IFF,ok,
+ILMN,ok,
+INTC,ok,
+INTU,ok,
+IQV,ok,
+IR,ok,
+ISRG,ok,
+IT,ok,
+ITW,ok,
+JBL,ok,
+JCI,ok,
+JEF,clear,bank: Jefferies Financial Group Inc. (JEF) is a bank or lender (industry: Capital Markets). Banks report net interest income and
+JLL,clear,reit: Jones Lang LaSalle Incorporated (JLL) is a real estate company or REIT (sector: Real Estate). REIT statements use funds fr
+JNJ,ok,
+JPM,clear,bank: JPMorgan Chase & Co. (JPM) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and cre
+KDP,ok,
+KEYS,ok,
+KHC,ok,
+KIM,clear,reit: Kimco Realty Corporation (KIM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from ope
+KLAC,ok,
+KMB,ok,
+KO,ok,
+KR,ok,
+KSS,ok,
+KVUE,ok,
+L,clear,insurer: Loews Corporation (L) is an insurer (industry: Insurance - Property & Casualty). Insurers report premiums, claims and res
+LEN,clear,reit: Lennar Corporation (LEN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations 
+LHX,ok,
+LII,ok,
+LIN,ok,
+LKQ,ok,
+LLY,ok,
+LMT,ok,
+LOW,ok,
+LRCX,ok,
+LULU,ok,
+LUV,ok,
+LYB,ok,
+LYV,ok,
+MA,ok,
+MCD,ok,
+MCHP,ok,
+MCK,ok,
+MDLZ,ok,
+MDT,ok,
+MET,clear,insurer: MetLife, Inc. (MET) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not reven
+META,ok,
+MGM,ok,
+MKC,ok,
+MMM,ok,
+MNST,ok,
+MO,ok,
+MPC,ok,
+MRK,ok,
+MS,clear,bank: Morgan Stanley (MS) is a bank or lender (industry: Capital Markets). Banks report net interest income and credit provisio
+MSFT,ok,
+MSI,ok,
+MTCH,ok,
+MTD,ok,
+MU,ok,
+NDAQ,clear,bank: Nasdaq, Inc. (NDAQ) is a bank or lender (industry: Capital Markets). Banks report net interest income and credit provisi
+NEE,ok,
+NEM,ok,
+NFLX,ok,
+NKE,ok,
+NOC,ok,
+NUE,ok,
+NVDA,ok,
+NVR,clear,reit: NVR, Inc. (NVR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and prop
+O,clear,reit: Realty Income Corporation (O) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operat
+ODFL,ok,
+ON,ok,
+ORCL,ok,
+ORLY,ok,
+OXY,ok,
+PANW,ok,
+PAYC,ok,
+PAYX,ok,
+PDD,ok,
+PEP,ok,
+PFE,ok,
+PG,ok,
+PH,ok,
+PHM,clear,reit: PulteGroup, Inc. (PHM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations
+PKG,ok,
+PLD,clear,reit: Prologis, Inc. (PLD) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations a
+PM,ok,
+PNR,ok,
+PNW,ok,
+PPG,ok,
+PRU,clear,insurer: Prudential Financial, Inc. (PRU) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and rese
+PSA,clear,reit: Public Storage (PSA) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and
+PTC,ok,
+PVH,ok,
+PYPL,ok,
+QCOM,ok,
+QDEL,ok,
+R,ok,
+RCL,ok,
+REGN,ok,
+RF,clear,bank: Regions Financial Corporation (RF) is a bank or lender (industry: Banks - Regional). Banks report net interest income and
+RHI,ok,
+RIG,ok,
+RL,ok,
+ROK,ok,
+ROL,clear,insurer: Rollins, Inc. (ROL) is an insurer (industry: Insurance Services). Insurers report premiums, claims and reserves, not rev
+ROST,ok,
+RSG,ok,
+RTX,ok,
+RYAN,clear,insurer: Ryan Specialty Holdings, Inc. (RYAN) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and re
+SBUX,ok,
+SCHW,clear,bank: The Charles Schwab Corporation (SCHW) is a bank or lender (industry: Capital Markets). Banks report net interest income a
+SHW,ok,
+SJM,ok,
+SLB,ok,
+SNPS,ok,
+SO,ok,
+SPG,clear,reit: Simon Property Group, Inc. (SPG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from op
+SPGI,ok,
+STT,clear,bank: State Street Corporation (STT) is a bank or lender (industry: Capital Markets). Banks report net interest income and cred
+STZ,ok,
+SWK,ok,
+SYK,ok,
+T,ok,
+TDG,ok,
+TEL,ok,
+TGT,ok,
+TIL,clear,"no_revenue: Instil Bio, Inc. (TIL) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue."
+TLN,ok,
+TMO,ok,
+TNMG,ok,
+TPCS,ok,
+TRGP,ok,
+TRON,ok,
+TRVI,clear,"no_revenue: Trevi Therapeutics, Inc. (TRVI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no"
+TTAN,ok,
+TVAI,clear,no_revenue: Thayer Ventures Acquisition Corporation II (TVAI) reports no revenue in FY2025. A revenue forecast is not meaningful for
+TWST,ok,
+UAA,ok,
+UEC,ok,
+ULH,ok,
+UNTY,clear,"bank: Unity Bancorp, Inc. (UNTY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit"
+URI,ok,
+UTHR,ok,
+VABK,clear,bank: Virginia National Bankshares Corporation (VABK) is a bank or lender (industry: Banks - Regional). Banks report net inter
+VECO,ok,
+VFS,clear,"missing_rows: VinFast Auto Ltd. (VFS) reports a cost of revenue (131,089,148,000,000) outside the range 0 to revenue (90,178,628,000,0"
+VIOT,ok,
+VLTO,ok,
+VNME,clear,"no_data: Yahoo Finance returned no usable income statement rows for Vendome Acquisition Corporation I (VNME). This can be a SPAC,"
+VRM,ok,
+VSEC,ok,
+VTSI,ok,
+WAFDP,clear,"bank: WaFd, Inc. (WAFDP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisi"
+WD,ok,
+WFC,clear,bank: Wells Fargo & Company (WFC) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and cr
+WHLRP,clear,"reit: Wheeler Real Estate Investment Trust, Inc. (WHLRP) is a real estate company or REIT (sector: Real Estate). REIT statemen"
+WLDS,clear,"missing_rows: Wearable Devices Ltd. (WLDS) reports a cost of revenue (795,000) outside the range 0 to revenue (647,000). The cost rati"
+WOK,ok,
+WSBCO,clear,"bank: WesBanco, Inc. (WSBCO) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit pro"
+WTFC,clear,bank: Wintrust Financial Corporation (WTFC) is a bank or lender (industry: Banks - Regional). Banks report net interest income
+WWD,ok,
+XCUR,clear,"no_revenue: Exicure, Inc. (XCUR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue."
+XIII,clear,"no_data: Yahoo Finance returned no usable income statement rows for Churchill Capital Corp XIII (XIII). This can be a SPAC, shell"
+XPOF,ok,
+XXII,ok,
+YHC,ok,
+YSWY,ok,
+ZDAI,clear,"missing_rows: DirectBooking Technology Co., Ltd. (ZDAI) reports a cost of revenue (10,856,424) outside the range 0 to revenue (8,935,0"
+ZKPU,clear,no_data: Yahoo Finance returned no usable income statement rows for Lafayette Digital Acquisition Corp. I (ZKPU). This can be a S
+ZURA,clear,no_revenue: Zura Bio Limited (ZURA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.
