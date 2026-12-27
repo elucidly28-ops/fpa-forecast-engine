@@ -1,8 +1,11 @@
 p = "_app_stock.py"
 s = open(p).read()
-start = s.index('st.markdown(\n    section_head_html(\n        "11",')
-end = s.index('if _stock_result is not None and _stock_result.status != "ok":')
-new_block = '''# Company picker ("Search a company by ticker or name") moved to top of page.
+marker = 'st.markdown(\n    section_head_html(\n        "11",'
+if marker not in s:
+    print("already rewritten, skipping")
+else:
+    end = s.index('if _stock_result is not None and _stock_result.status != "ok":')
+    new_block = '''# Company picker ("Search a company by ticker or name") moved to top of page.
 # Keep these strings for compatibility checks:
 # index=None placeholder="Pick a company from the matches"
 
@@ -26,6 +29,6 @@ if not stock_mode:
     )
 
 '''
-s = s[:start] + new_block + s[end:]
-open(p, "w").write(s)
-print("rewrote")
+    s = s[:s.index(marker)] + new_block + s[end:]
+    open(p, "w").write(s)
+    print("rewrote")
