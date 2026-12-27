@@ -179,7 +179,9 @@ Not reachable when contribution per customer is zero or negative.
 
 ## Tests and proof
 
-- 41 pytest tests in `tests/test_fpa.py`, all passing.
+- 41 pytest tests in `tests/test_fpa.py` for the sample driver model, plus
+  30 tests in `tests/test_stock.py` for the Stock edition (71 in total),
+  all passing.
 - `python fpa.py` prints the sample numbers and writes
   `outputs/fpa_model.xlsx`.
 - Headless browser checks at 1440 and 390 wide, in dark and light mode,
@@ -204,15 +206,52 @@ Harshad does this himself. No secrets are needed.
 The app reads no environment variables and needs no database. All inputs
 come from the page.
 
+## Stock edition
+
+The sample driver model stays as it is. Section 11 of the app adds a real-stock
+edition on top of the same engine.
+
+- **Company database:** `data/companies_us.csv` holds one row per ticker from
+the S&P 500 (Wikipedia constituents), the Russell 2000 (iShares IWM holdings)
+and NASDAQ (Nasdaq Trader `nasdaqlisted.txt`). Tickers use Yahoo form
+(`BRK.B` becomes `BRK-B`). Source URLs, download date, row counts and the full
+skip list with reasons are in `docs/company_db_sources.md` / `.json` and
+`docs/company_db_skips.csv`.
+- **Search:** type a ticker or company name and pick from the list.
+- **Real financials:** Yahoo Finance via `yfinance` supplies revenue, cost of
+revenue, operating expense, operating income, tax and net income. The latest
+complete fiscal year is used; a partial newest column is skipped.
+- **Same FP&A views:** Base monthly forecast (next 12 months), Worst/Base/Best,
+tornado, Monte Carlo, break-even and auto-written commentary, built from the
+reported numbers.
+- **Actuals vs assumptions:** every input is listed in a table with its basis
+(Actual or Assumption) and how it was set. Growth, scenario offsets, opex
+inflation and flat seasonality are assumptions. Output is a projection, not
+investment advice.
+- **Clear messages, no crash:** banks, insurers, REITs, funds, companies with
+no revenue and companies missing statement rows get a plain message.
+- **All-company proof:** `tools/test_all_companies.py` runs every ticker
+through every view and writes `docs/proof/company_test_results.csv`
+(`ticker,list,result,reason`) and `docs/proof/company_test_summary.json`.
+
 ## Repo layout
 
 ```
-fpa.py          pure maths and Excel export
-app.py          Streamlit page
+fpa.py          pure maths and Excel export (loads _fpa_part1..3.py)
+_fpa_part1.py   engine part 1
+_fpa_part2.py   engine part 2
+_fpa_part3.py   engine part 3 (Excel export and CLI)
+stock.py        Stock edition: company database, Yahoo Finance, real-company model
+app.py          Streamlit page loader
+_app_part1.py   Streamlit page, part 1 (inputs, forecast, scenarios, tornado)
+_app_part2.py   Streamlit page, part 2 (variance, flexible budget, Monte Carlo, export)
+_app_stock.py   Streamlit page, Stock edition section
 ui_theme.py     CSS and Plotly colours
 ui_charts.py    chart and HTML helpers
+data/           companies_us.csv
+tools/          build_company_db.py and test_all_companies.py
 tests/          pytest suite
-docs/           run output, test output, proof screenshots
+docs/           run output, test output, proof screenshots and proof CSVs
 .streamlit/     theme config
 requirements.txt
 ```
@@ -221,5 +260,6 @@ requirements.txt
 
 "Built a driver-based FP&A forecasting and scenario engine in Python and
 Streamlit: 12-month P&L for three scenarios, tornado sensitivity, Monte
-Carlo, flexible budget, rolling forecast, exception flags and an Excel
-export, with 41 automated tests."
+Carlo, flexible budget, rolling forecast, exception flags, an Excel export
+and a real-stock edition using Yahoo Finance data for 4,700 US-listed
+companies, with 71 automated tests plus an all-company proof run."
