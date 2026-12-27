@@ -1,0 +1,29 @@
+--- a/tests/test_stock.py
++++ b/tests/test_stock.py
+@@ -492,3 +492,26 @@
+     css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
+     assert ".metric-value" in css
+     assert "white-space: nowrap" in css
++
++
++
++# ---------------------------------------------------------------------------
++# Stock-mode revenue-unit consistency
++# ---------------------------------------------------------------------------
++
++
++def test_stock_mode_revenue_unit_times_arpu_equals_monthly_revenue():
++    result = stock.analyse_financials(_fin())
++    assert result.status == "ok"
++    model = result.model
++    arpu = float(model.scenarios["Base"]["arpu"])
++    run = model.runs["Base"]
++    for month in run.index:
++        assert run.loc[month, "Customers"] * arpu == pytest.approx(
++            run.loc[month, "Revenue"], rel=1e-9
++        )
++    part1 = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
++    stock_src = (ROOT / "stock.py").read_text(encoding="utf-8")
++    assert "ARPU = $1" in part1
++    assert "/ 1000" not in stock_src and "/1000" not in stock_src
++    assert "Revenue units" in part1
