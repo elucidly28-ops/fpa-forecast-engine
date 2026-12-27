@@ -11,6 +11,8 @@ jobs:
         run: |
           set -e
           for p in patches/*.patch; do
+            [ -e "$p" ] || continue
+            if grep -q 'PLACEHOLDER' "$p"; then echo "Skipping placeholder $p"; continue; fi
             echo "Applying $p"
             git apply --whitespace=nowarn "$p"
           done
