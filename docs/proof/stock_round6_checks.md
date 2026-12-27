@@ -1,4 +1,4 @@
-# Round 6 stock checks
+# Round 8 stock checks
 
 ## Ticker sweep
 
@@ -25,13 +25,12 @@
 
 All match within 0.00%. No gap > 1%.
 
-## Screenshots (HTTP 200, real byte sizes)
+## Screenshots (Round 8, full-size via GitHub Actions, JPEG q80)
 
-- stock_1440_top.jpg (67323 B): top of Stock page
-- stock_1440_dark.jpg (3175 B): dark mode 1440 wide, shrunk
-- stock_1440_forecast.jpg (3441 B): scenarios + MC, shrunk
-- stock_390_dark.jpg (39016 B): mobile 390px
-- stock_jpm_clear.jpg (3521 B): JPM bank clear, shrunk
+- stock_1440_top.jpg (127421 B): 1440 x 1000, top of Stock page, MSFT loaded
+- stock_1440_forecast.jpg (127005 B): 1440 x 1000, scrolled to scenarios + Monte Carlo
+- stock_390_dark.jpg (56287 B): 390 x 844, sidebar closed, page top
+- stock_jpm_clear.jpg (130781 B): 1440 x 1000, JPM selected, clear message visible
 
 ## CSV
 
@@ -42,9 +41,8 @@ All match within 0.00%. No gap > 1%.
 ## Push status
 
 - stock_all_tickers.csv: HTTP 200, 19246 B
-- stock_1440_top.jpg: HTTP 200, 67323 B
-- stock_1440_dark.jpg: HTTP 200, 3175 B
-- stock_1440_forecast.jpg: HTTP 200, 3441 B
-- stock_390_dark.jpg: HTTP 200, 39016 B
-- stock_jpm_clear.jpg: HTTP 200, 3521 B
+- stock_1440_top.jpg: HTTP 200, 127421 B, 1440 x 1000
+- stock_1440_forecast.jpg: HTTP 200, 127005 B, 1440 x 1000
+- stock_390_dark.jpg: HTTP 200, 56287 B, 390 x 844
+- stock_jpm_clear.jpg: HTTP 200, 130781 B, 1440 x 1000
 - 71 tests pass (41 test_fpa + 30 test_stock)
