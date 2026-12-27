@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-27T12:58:57Z",
+  "database_rows": 4700,
+  "tested": 4700,
+  "ok": 566,
+  "handled_with_clear_message": 4134,
+  "unexpected_errors": 0,
+  "clear_message_reasons": {
+    "bank": 76,
+    "insurer": 29,
+    "missing_rows": 106,
+    "no_data": 3769,
+    "no_revenue": 100,
+    "not_common_stock": 2,
+    "reit": 52
+  },
+  "seconds": 2944.2,
+  "views_checked_per_ok_company": [
+    "actuals",
+    "assumptions",
+    "forecast",
+    "summary",
+    "scenarios",
+    "tornado",
+    "monte_carlo",
+    "breakeven",
+    "commentary"
+  ],
+  "results_csv": "docs/proof/company_test_results.csv"
+}

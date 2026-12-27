@@ -1,6 +1,6 @@
 # US company database sources
 
-- Generated: 2026-12-27T10:09:00Z
+- Generated: 2026-12-27T12:09:51Z
 - Final rows in `data/companies_us.csv`: **4700**
 - Ticker form: Yahoo Finance form: upper case, dots replaced by dashes (BRK.B -> BRK-B).
 
