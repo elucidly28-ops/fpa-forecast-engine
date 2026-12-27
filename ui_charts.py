@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import math
 from typing import Any, Iterable, Sequence
 
@@ -29,6 +30,22 @@ def money(x: Any, dec: int = 0) -> str:
         return "n/a"
     v = float(x)
     return f"{'-' if v < 0 else ''}${abs(v):,.{dec}f}"
+
+
+def money_compact(x: Any, dec: int = 1) -> str:
+    """Compact money for narrow cards: $355.7B, $170.5M, $1.2K. Never breaks a digit group."""
+    if _bad(x):
+        return "n/a"
+    v = float(x)
+    sign = "-" if v < 0 else ""
+    a = abs(v)
+    if a >= 1e9:
+        return f"{sign}${a / 1e9:,.{dec}f}B"
+    if a >= 1e6:
+        return f"{sign}${a / 1e6:,.{dec}f}M"
+    if a >= 1e3:
+        return f"{sign}${a / 1e3:,.{dec}f}K"
+    return money(x, 0)
 
 
 def money_span(x: Any, dec: int = 0, *, positive_class: bool = False) -> str:
@@ -103,10 +120,12 @@ def metric_grid(cards: Sequence[dict[str, str]]) -> str:
     for card in cards:
         tone = card.get("tone", "")
         value_cls = f"metric-value {tone}".strip()
+        title = card.get("title") or card.get("tooltip")
+        title_attr = f' title="{html.escape(str(title))}"' if title else ""
         parts.append(
             '<div class="metric-card">'
             f'<div class="metric-label">{card["label"]}</div>'
-            f'<div class="{value_cls}">{card["value"]}</div>'
+            f'<div class="{value_cls}"{title_attr}>{card["value"]}</div>'
             f'<div class="metric-sub">{card.get("sub", "")}</div>'
             "</div>"
         )
