@@ -1,0 +1,11 @@
+wn & Brown, Inc. (BRO) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, no"
+BSET,ok,
+BTLN,ok,
+BVC,ok,
+BXDC,clear,reit: Blackstone Digital Infrastructure Trust Inc. (BXDC) is a real estate company or REIT (sector: Real Estate). REIT stateme
+C,clear,bank: Citigroup Inc. (C) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and credit prov
+CAL,ok,
+CARE,clear,"bank: Carter Bankshares, Inc. (CARE) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cr"
+CATY,clear,bank: Cathay General Bancorp (CATY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cre
+CBRE,clear,"reit: CBRE Group, Inc. (CBRE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operation"
+CCCC,clear,"missing_rows: C4 Therapeutics, Inc. (CCCC) i

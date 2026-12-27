@@ -1,0 +1,14 @@
+s missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast need"
+CCS,clear,"reit: Century Communities, Inc. (CCS) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from o"
+CDTG,ok,
+CENTA,ok,
+CFBK,clear,bank: CF Bankshares Inc. (CFBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit 
+CGO,clear,"missing_rows: Calamos Global Total Return Fund (CGO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operati"
+CHEC,clear,no_revenue: Chenghe Acquisition III Co. (CHEC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with
+CHRW,ok,
+CI,ok,
+CIVB,clear,"bank: Civista Bancshares, Inc. (CIVB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c"
+CLLS,ok,
+CLW,ok,
+CMI,ok,
+CMTV,clear,bank: Community Bancorp (CMTV

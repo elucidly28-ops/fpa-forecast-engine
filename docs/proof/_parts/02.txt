@@ -1,0 +1,19 @@
+Y2023. A revenue forecast is not meaningful for a company with 
+ARCI,clear,no_data: Yahoo Finance returned no usable income statement rows for Archimedes Tech SPAC Partners III Co. (ARCI). This can be a S
+ARLP,ok,
+ARTW,ok,
+ASLE,ok,
+ASTE,ok,
+ATGL,ok,
+ATOS,clear,"no_revenue: Atossa Therapeutics, Inc. (ATOS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with n"
+AUGO,ok,
+AVBH,clear,"bank: Avidbank Holdings, Inc. (AVBH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cr"
+AVTX,ok,
+AXON,ok,
+BAC,clear,bank: Bank of America Corporation (BAC) is a bank or lender (industry: Banks - Diversified). Banks report net interest income 
+BAOS,ok,
+BBT,clear,bank: Beacon Financial Corporation (BBT) is a bank or lender (industry: Banks - Regional). Banks report net interest income an
+BCO,ok,
+BDSX,ok,
+BETA,ok,
+BGIN,clear,"missing_rows: Bg
