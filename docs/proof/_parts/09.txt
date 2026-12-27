@@ -1,0 +1,14 @@
+ssing these income statement rows on Yahoo Finance: Cost Of Revenue. The for"
+FENC,ok,
+FG,clear,"insurer: F&G Annuities & Life, Inc. (FG) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserve"
+FIGR,ok,
+FIX,ok,
+FLO,ok,
+FMBH,clear,"bank: First Mid Bancshares, Inc. (FMBH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and"
+FOCL,ok,
+FRBA,clear,bank: First Bank (FRBA) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisio
+FRSH,ok,
+FSUN,clear,bank: FirstSun Capital Bancorp (FSUN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c
+FTRE,ok,
+FVAV,clear,no_data: Yahoo Finance returned no usable income statement rows for Fortress Value Acquisition Corp. V (FVAV). This can be a SPAC
+GABC,clear,"bank: German American Bancorp, Inc. (GABC) is a ban

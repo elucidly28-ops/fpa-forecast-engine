@@ -1,0 +1,20 @@
+k or lender (industry: Banks - Regional). Banks report net interest income "
+GBCI,clear,"bank: Glacier Bancorp, Inc. (GBCI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and cred"
+GDDY,ok,
+GEF,ok,
+GEOS,ok,
+GHRS,clear,no_revenue: GH Research PLC (GHRS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.
+GIX,clear,"no_data: Yahoo Finance returned no usable income statement rows for GigCapital9 Corp. (GIX). This can be a SPAC, shell or fund wi"
+GLOO,ok,
+GMRS,ok,
+GOGO,ok,
+GP,ok,
+GRAN,ok,
+GROW,ok,
+GSM,ok,
+GTX,ok,
+GYGY,ok,
+HAVA,clear,no_revenue: Harvard Ave Acquisition Corporation (HAVA) reports no revenue in FY2025. A revenue forecast is not meaningful for a comp
+HCA,ok,
+HD,ok,
+HG,clear,"insurer: Hamilton Insurance Group, Ltd. (HG) is an insurer (industry: Insurance - Reinsurance). Insurers report premiums, cla

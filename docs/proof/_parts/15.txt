@@ -1,0 +1,7 @@
+ta: Yahoo Finance returned no usable income statement rows for NewtekOne, Inc. (NEWTH). This can be a SPAC, shell or fund wi"
+NGNE,clear,no_revenue: Neurogene Inc. (NGNE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.
+NIKI,clear,"no_revenue: Niki BioSolutions, Inc. (NIKI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no "
+NMAD,clear,"no_revenue: NOMAD Power Solutions, Inc. (NMAD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with"
+NNI,clear,"missing_rows: Nelnet, Inc. (NNI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating"
+NPB,clear,"bank: Northpointe Bancshares, Inc. (NPB) is a bank or lender (industry: Banks - Regional). Banks report net interest income an"
+NRIX,clear,"missing_rows: Nurix Therapeutics, Inc. (N

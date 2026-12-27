@@ -1,0 +1,21 @@
+N,ok,
+KE,ok,
+KGEI,ok,
+KLRS,clear,"no_revenue: Kalaris Therapeutics, Inc. (KLRS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with "
+KNSA,ok,
+KRG,clear,reit: Kite Realty Group Trust (KRG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from ope
+KSPI,ok,
+KYIV,ok,
+LANDO,clear,reit: Gladstone Land Corporation (LANDO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds fro
+LBTYK,ok,
+LEDR,clear,no_data: Yahoo Finance returned no usable income statement rows for Leader's Advantage Acquisition Corp. (LEDR). This can be a SP
+LFS,ok,
+LH,ok,
+LILAP,ok,
+LIVE,ok,
+LMRI,ok,
+LOGI,ok,
+LPLA,ok,
+LTBR,clear,no_revenue: Lightbridge Corporation (LTBR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no 
+LVLU,ok,
+LYEL,clear,"missing_rows: Lyell Immunopharma, Inc. (LYEL) is mis
