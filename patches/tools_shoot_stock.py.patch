@@ -21,10 +21,17 @@
 +            window.scrollTo(0, 2000);
 +        }""")
 +        time.sleep(3)
-+        try:
++        # Capture the scrollable container element itself so the scrolled
++        # content (scenarios + Monte Carlo) is visible.
+        try:
+-            page.get_by_text("Worst / Base / Best scenarios").first.scroll_into_view_if_needed(timeout=5000)
 +            cont = page.locator('[data-testid="stAppViewContainer"]').first
 +            cont.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=80)
-+        except Exception:
+        except Exception:
+-            page.evaluate("window.scrollBy(0, 1400)")
+-        time.sleep(2)
+-        shoot(page, "stock_1440_forecast.jpg")
 +            shoot(page, "stock_1440_forecast.jpg")
-        shoot(page, "stock_1440_forecast.jpg")
         page.close()
+ 
+        # 3. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
