@@ -267,7 +267,7 @@ def scenario_revenue_figure(runs: dict[str, pd.DataFrame], selected: str, dark: 
         )
     apply_chart_theme(fig, dark, height=340)
     fig.update_layout(hovermode="x unified", barmode=None)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f")
+    fig.update_yaxes(tickprefix="$", tickformat="~s")
     fig.update_xaxes(showgrid=False)
     return fig
 
@@ -308,8 +308,8 @@ def pnl_figure(frame: pd.DataFrame, dark: bool, name: str):
         col=1,
     )
     apply_chart_theme(fig, dark, height=430, showlegend=False)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f", row=1, col=1)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f", row=2, col=1)
+    fig.update_yaxes(tickprefix="$", tickformat="~s", row=1, col=1)
+    fig.update_yaxes(tickprefix="$", tickformat="~s", row=2, col=1)
     fig.update_xaxes(showticklabels=False, row=1, col=1)
     fig.update_xaxes(tickangle=0, row=2, col=1)
     return fig
@@ -341,7 +341,7 @@ def summary_figure(summary: pd.DataFrame, dark: bool):
         )
     )
     apply_chart_theme(fig, dark, height=300)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f")
+    fig.update_yaxes(tickprefix="$", tickformat="~s")
     fig.update_xaxes(showgrid=False)
     return fig
 
@@ -381,7 +381,7 @@ def tornado_figure(sens: pd.DataFrame, labels: dict[str, str], dark: bool):
     )
     apply_chart_theme(fig, dark, height=340)
     fig.update_layout(bargap=0.32, bargroupgap=0.08)
-    fig.update_xaxes(tickprefix="$", tickformat=",.0f", zeroline=True, zerolinecolor=col["zeroline"])
+    fig.update_xaxes(tickprefix="$", tickformat="~s", zeroline=True, zerolinecolor=col["zeroline"])
     fig.update_yaxes(categoryorder="array", categoryarray=y, gridcolor="rgba(0,0,0,0)")
     return fig
 
@@ -418,7 +418,7 @@ def mc_figure(samples: np.ndarray, p10: float, p50: float, p90: float, dark: boo
         )
     apply_chart_theme(fig, dark, height=360, showlegend=False)
     fig.update_layout(margin=dict(l=6, r=10, t=62, b=6))
-    fig.update_xaxes(tickprefix="$", tickformat=",.0f", title_text="Annual EBIT (12 months)")
+    fig.update_xaxes(tickprefix="$", tickformat="~s", title_text="Annual EBIT (12 months)")
     fig.update_yaxes(title_text="Runs")
     return fig
 
@@ -493,7 +493,7 @@ def rolling_figure(rolling: pd.DataFrame, sources: Sequence[str], dark: bool):
         col=1,
     )
     apply_chart_theme(fig, dark, height=380, showlegend=False)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f", row=1, col=1)
-    fig.update_yaxes(tickprefix="$", tickformat=",.0f", row=2, col=1)
+    fig.update_yaxes(tickprefix="$", tickformat="~s", row=1, col=1)
+    fig.update_yaxes(tickprefix="$", tickformat="~s", row=2, col=1)
     fig.update_xaxes(showticklabels=False, row=1, col=1)
     return fig

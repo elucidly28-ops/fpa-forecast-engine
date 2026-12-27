@@ -436,7 +436,7 @@ elif _stock_result is not None and _stock_result.model is not None:
             line_color=_be_col["good"],
         )
     apply_chart_theme(_fig_stock_be, dark, height=300)
-    _fig_stock_be.update_yaxes(tickprefix="$", tickformat=",.0f")
+    _fig_stock_be.update_yaxes(tickprefix="$", tickformat="~s")
     _fig_stock_be.update_xaxes(showgrid=False)
     with st.container(key="panel_stock_breakeven_chart"):
         st.plotly_chart(
