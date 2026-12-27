@@ -1,6 +1,6 @@
 --- tools/shoot_stock.py
 +++ tools/shoot_stock.py
-@@ -126,12 +126,28 @@ def main():
+@@ -126,12 +126,27 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
         wait_for_msft(page)
@@ -26,5 +26,4 @@
 +            cont.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=80)
 +        except Exception:
 +            shoot(page, "stock_1440_forecast.jpg")
-        shoot(page, "stock_1440_forecast.jpg")
         page.close()
