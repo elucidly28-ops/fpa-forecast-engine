@@ -373,7 +373,6 @@ def classify(fin: Financials) -> tuple[str, str]:
             "missing_rows",
             f"{label} has no Total Revenue row in its Yahoo Finance income statement, so the "
             "forecast cannot be built. This is common for funds, shells and pre-revenue companies.",
-            " "
         )
     if not math.isfinite(fin.revenue) or fin.revenue <= 0:
         return (
@@ -472,6 +471,8 @@ def build_model(fin: Financials) -> StockModel:
 
     pretax = _clean_number(fin.pretax_income, 0.0)
     tax = _clean_number(fin.tax, 0.0)
+    if pretax > 0 and 0.0 <= tax / pretax <= 45.0:
+        pass
     if pretax > 0 and 0.0 <= tax / pretax <= 0.45:
         tax_rate = tax / pretax
         tax_actual = True
