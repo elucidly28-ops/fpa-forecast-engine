@@ -1,0 +1,2 @@
+ticker,result,reason
+A,ok,
