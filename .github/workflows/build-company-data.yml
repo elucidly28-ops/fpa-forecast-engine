@@ -42,5 +42,5 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore: build company database and all-company proof"
-            git push
+            git push origin HEAD:main
           fi
