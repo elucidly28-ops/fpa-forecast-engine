@@ -1,0 +1,4 @@
+combined bytes: 11075
+base64: error: invalid input
+out bytes: 6144
+exit: 0
