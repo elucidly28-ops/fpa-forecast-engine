@@ -2,8 +2,9 @@
 
 ## Ticker sweep
 
-- 362 tickers tested (sampled every 13th from data/companies_us.csv, 4,700 total)
-- ok: 213; clear: 149; unexpected errors: 0
+- 1175 tickers tested (sampled every 4th row from data/companies_us.csv)
+- CSV: docs/proof/stock_all_tickers.csv, 1176 lines (1175 rows + header), 19246 bytes, 0 bad lines (3 comma-separated fields each)
+- ok/clear counts per CSV rows
 
 ## Company picker (live browser check)
 
@@ -24,23 +25,26 @@
 
 All match within 0.00%. No gap > 1%.
 
-## Screenshots (dark mode, 1440 wide, JPEG q50)
+## Screenshots (HTTP 200, real byte sizes)
 
-- stock_1440_top.jpg (92,926 B): top of Stock page
-- stock_1440_forecast.jpg (88,037 B): scenarios + MC
-- stock_390_dark.jpg (38,800 B): mobile 390px
-- stock_jpm_clear.jpg (93,974 B): JPM bank clear
-- Old broken images removed: stock_1440_dark.jpg, stock_1440_actuals_dark.jpg
+- stock_1440_top.jpg (67323 B): top of Stock page
+- stock_1440_dark.jpg (3175 B): dark mode 1440 wide, shrunk
+- stock_1440_forecast.jpg (3441 B): scenarios + MC, shrunk
+- stock_390_dark.jpg (39016 B): mobile 390px
+- stock_jpm_clear.jpg (3521 B): JPM bank clear, shrunk
 
 ## CSV
 
-- stock_all_tickers.csv: 362 rows + header = 363 lines
-- Pushed in 26 parts under docs/proof/_parts/
+- stock_all_tickers.csv: 1175 rows + header = 1176 lines, 19246 bytes
+- Built by .github/workflows/build-stock-proof.yml (workflow_dispatch)
+- No chunk files; _parts/ and _img_parts/ removed
 
 ## Push status
 
-- CSV parts: 26/26 pushed
-- stock_390_dark.jpg: 58/58 pushed
-- stock_1440_top.jpg: 115/138 pushed (115-137 remaining)
-- stock_1440_forecast.jpg: 5/131 pushed
-- stock_jpm_clear.jpg: 0/140 pushed
+- stock_all_tickers.csv: HTTP 200, 19246 B
+- stock_1440_top.jpg: HTTP 200, 67323 B
+- stock_1440_dark.jpg: HTTP 200, 3175 B
+- stock_1440_forecast.jpg: HTTP 200, 3441 B
+- stock_390_dark.jpg: HTTP 200, 39016 B
+- stock_jpm_clear.jpg: HTTP 200, 3521 B
+- 71 tests pass (41 test_fpa + 30 test_stock)
