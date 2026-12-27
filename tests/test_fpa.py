@@ -32,6 +32,8 @@ def _actuals(n=12, **overrides):
     return df.reset_index(drop=True)
 
 
+# ---- Core scenarios -------------------------------------------------------
+
 def test_scenarios_ordered_and_sample_numbers():
     runs = fpa.run_scenarios()
     s = fpa.scenario_summary(runs)
@@ -70,6 +72,8 @@ def test_tax_zero_on_losses():
     assert (worst["Tax"] == 0).all()
 
 
+# ---- Variance sign logic --------------------------------------------------
+
 def test_variance_sign_logic():
     budget = fpa.forecast(BASE)
     actual = budget.copy()
@@ -99,16 +103,18 @@ def test_planted_cogs_overrun_flagged():
 
 def test_flag_threshold_strict_five_percent():
     budget = fpa.forecast(BASE).iloc[3:4].copy()
+
     def flagged_count(line, factor):
         act = budget.copy()
         act[line] = float(budget[line].iloc[0]) * factor
         table = fpa.variance(budget, act, lines=(line,))
         return len(fpa.flag_variances(table))
+
     assert flagged_count("COGS", 1.05) == 0
     assert flagged_count("COGS", 1.0501) == 1
     assert flagged_count("Revenue", 0.95) == 0
     assert flagged_count("Revenue", 0.9499) == 1
-    assert flagged_count("Revenue", 1.50) == 0
+    assert flagged_count("Revenue", 1.50) == 0  # favourable, never flagged
 
 
 def test_variance_zero_budget_nan():
@@ -122,6 +128,8 @@ def test_variance_zero_budget_nan():
     assert len(fpa.flag_variances(v)) == 0
 
 
+# ---- Tornado ---------------------------------------------------------------
+
 def test_tornado_top_lever_arpu():
     table = fpa.tornado()
     assert fpa.tornado_top_lever(table) == "arpu"
@@ -129,6 +137,8 @@ def test_tornado_top_lever_arpu():
     assert round(table.loc["arpu", "-10%"]) == -37884
     assert round(table.loc["arpu", "+10%"]) == 37884
 
+
+# ---- Rolling forecast ------------------------------------------------------
 
 def test_rolling_forecast():
     budget = fpa.forecast(BASE)
@@ -146,6 +156,8 @@ def test_rolling_forecast_guards():
         with pytest.raises(ValueError, match="Closed months"):
             fpa.rolling_forecast(budget, actual, bad)
 
+
+# ---- Actuals validation and edge cases ------------------------------------
 
 def test_validate_actuals_full_and_partial():
     full = _actuals(12)
@@ -176,6 +188,7 @@ def test_validate_actuals_guards():
     negative.loc[1, "COGS"] = -50.0
     with pytest.raises(ValueError, match="negative"):
         fpa.validate_actuals(negative)
+    # bad file
     with pytest.raises(ValueError):
         fpa.load_actuals_csv(b"")
 
@@ -189,10 +202,15 @@ def test_load_actuals_csv_roundtrip():
     assert len(loaded) == 12
 
 
+# ---- Flexible budget -------------------------------------------------------
+
 def test_flexible_budget_splits():
     idx = pd.PeriodIndex(["2027-01"], freq="M")
-    budget = pd.DataFrame({"Revenue": [100000.0], "COGS": [30000.0], "Opex": [40000.0], "Fixed opex": [28000.0], "Variable opex": [12000.0]}, index=idx)
-    actual = pd.DataFrame({"Revenue": [120000.0], "COGS": [40000.0], "Opex": [45000.0], "EBIT": [35000.0]}, index=idx)
+    budget = pd.DataFrame(
+        {"Revenue": [100000.0], "COGS": [30000.0], "Opex": [40000.0],
+         "Fixed opex": [28000.0], "Variable opex": [12000.0]}, index=idx)
+    actual = pd.DataFrame(
+        {"Revenue": [120000.0], "COGS": [40000.0], "Opex": [45000.0], "EBIT": [35000.0]}, index=idx)
     flex = fpa.flexible_budget(budget, actual)
     summary = fpa.flexible_summary(flex).set_index("Line")
     assert summary.loc["COGS", "Volume variance"] == pytest.approx(6000)
@@ -211,6 +229,8 @@ def test_flexible_budget_sample_efficiency_gap():
     assert abs(cogs["Efficiency variance"]) > abs(cogs["Volume variance"])
 
 
+# ---- Monte Carlo -----------------------------------------------------------
+
 def test_monte_carlo():
     result = fpa.monte_carlo(BASE, n=200, seed=42)
     assert result.p10 < result.p50 < result.p90
@@ -228,6 +248,8 @@ def test_monte_carlo_guards():
         fpa.monte_carlo(BASE, growth_sd=-0.01)
 
 
+# ---- Break-even -----------------------------------------------------------
+
 def test_breakeven():
     pnl = fpa.forecast(BASE)
     result = fpa.breakeven_analysis(BASE, pnl)
@@ -241,6 +263,8 @@ def test_breakeven_never_positive():
     result = fpa.breakeven_analysis(WORST, worst)
     assert result["month"] is None
 
+
+# ---- Headcount -----------------------------------------------------------
 
 def test_headcount():
     plan = [{"Role": "Engineer", "Start month": 7, "Monthly salary": 3500.0, "Count": 1}]
@@ -259,6 +283,8 @@ def test_headcount_guards():
         fpa.headcount_opex([{"Role": "X", "Start month": 1, "Monthly salary": 0, "Count": 1}])
 
 
+# ---- Commentary -----------------------------------------------------------
+
 def test_commentary_three_sentences():
     budget = fpa.forecast(BASE)
     actual = fpa.fake_actuals(budget, cogs_pct=BASE["cogs_pct"])
@@ -273,28 +299,43 @@ def test_commentary_three_sentences():
     assert sentences[2].startswith("Action:")
 
 
+# ---- Driver validation edge cases -----------------------------------------
+
 def test_driver_guards_zero_volume_price():
+    # zero volume (start_customers <= 0) rejected
     with pytest.raises(ValueError):
         fpa.forecast(dict(BASE, start_customers=0))
+    # zero price (arpu <= 0) rejected
     with pytest.raises(ValueError):
         fpa.forecast(dict(BASE, arpu=0))
+    # a single-month variance table works
     b = fpa.forecast(BASE).iloc[:1]
     a = b.copy()
     v = fpa.variance(b, a)
     assert len(v) == 4
+    # nan rejected
     with pytest.raises(ValueError):
         fpa.forecast(dict(BASE, monthly_growth=float("nan")))
+    # blank cell (None) rejected
     with pytest.raises(ValueError):
         fpa.forecast(dict(BASE, arpu=None))
+    # bad file already covered; churn above growth allowed by default
     shrinking = dict(BASE, monthly_growth=0.01, churn=0.03)
-    fpa.forecast(shrinking)
+    fpa.forecast(shrinking)  # runs
     with pytest.raises(ValueError):
         fpa.forecast(shrinking, allow_shrinking=False)
 
 
+# ---- Excel export ---------------------------------------------------------
+
 def test_excel_export():
     out = fpa.sample_outputs()
-    data = fpa.build_excel(out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"], out["rolling"], 4, flexible=out["flexible"], flexible_annual=out["flexible_annual"], monte_carlo_result=out["monte_carlo"], breakeven=out["breakeven"], headcount=fpa.DEFAULT_HEADCOUNT, headcount_active=False, commentary=out["commentary"], scenarios=fpa.SAMPLE_SCENARIOS)
+    data = fpa.build_excel(
+        out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"],
+        out["rolling"], 4, flexible=out["flexible"], flexible_annual=out["flexible_annual"],
+        monte_carlo_result=out["monte_carlo"], breakeven=out["breakeven"],
+        headcount=fpa.DEFAULT_HEADCOUNT, headcount_active=False,
+        commentary=out["commentary"], scenarios=fpa.SAMPLE_SCENARIOS)
     assert data[:2] == b"PK"
     wb = load_workbook(io.BytesIO(data))
     assert "Scenario summary" in wb.sheetnames
@@ -302,40 +343,50 @@ def test_excel_export():
     s = pd.read_excel(io.BytesIO(data), sheet_name="Scenario summary", header=3, index_col=0)
     assert round(s.loc["Base", "Revenue"]) == 653169
     assert round(s.loc["Base", "Exit customers"], 1) == 1126.8
+    # no formulas
     for ws in wb.worksheets:
         for row in ws.iter_rows():
             for cell in row:
                 if isinstance(cell.value, str):
                     assert not cell.value.startswith("=")
+    # write file
     import tempfile, os
     p = Path(tempfile.mkdtemp()) / "m.xlsx"
-    fpa.export_excel(out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"], out["rolling"], 4, p)
+    fpa.export_excel(out["runs"], out["summary"], out["sens"], out["variance"],
+                     out["flagged"], out["rolling"], 4, p)
     assert p.exists()
 
 
 def test_build_excel_guards_bad_rolling_count():
     out = fpa.sample_outputs()
     with pytest.raises(ValueError):
-        fpa.build_excel(out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"], out["rolling"], 12)
+        fpa.build_excel(out["runs"], out["summary"], out["sens"], out["variance"],
+                        out["flagged"], out["rolling"], 12)
 
+
+# ---- Round 2 bug-hunt additions -------------------------------------------
 
 def test_variance_signs_all_four_cases():
     budget = fpa.forecast(BASE)
+    # revenue shortfall (actual below budget) is unfavourable
     a = budget.copy()
     a["Revenue"] = budget["Revenue"] - 1000
     a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
     v = fpa.variance(budget, a, lines=("Revenue",))
     assert v.iloc[0]["Status"] == "Unfavourable"
+    # revenue upside (actual above budget) is favourable
     a = budget.copy()
     a["Revenue"] = budget["Revenue"] + 1000
     a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
     v = fpa.variance(budget, a, lines=("Revenue",))
     assert v.iloc[0]["Status"] == "Favourable"
+    # cost overrun (actual above budget) is unfavourable
     a = budget.copy()
     a["COGS"] = budget["COGS"] + 1000
     a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
     v = fpa.variance(budget, a, lines=("COGS",))
     assert v.iloc[0]["Status"] == "Unfavourable"
+    # cost saving (actual below budget) is favourable
     a = budget.copy()
     a["COGS"] = budget["COGS"] - 1000
     a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
@@ -352,6 +403,7 @@ def test_rolling_forecast_no_gap_no_double_month():
     assert list(roll.index) == list(budget.index)
     assert str(roll.index[0]) == "2027-01"
     assert str(roll.index[-1]) == "2027-12"
+    # no gap: month 4 (closed) is actual, month 5 is budget
     assert np.allclose(roll.iloc[3]["Revenue"], actual.iloc[3]["Revenue"])
     assert np.allclose(roll.iloc[4]["Revenue"], budget.iloc[4]["Revenue"])
 
@@ -380,9 +432,11 @@ def test_flag_names_real_driver_and_month():
     flagged = fpa.flag_variances(v)
     assert len(flagged) > 0
     assert set(flagged.columns) >= {"Month", "Line"}
+    # every flagged row must carry a real month and a real line
     for _, row in flagged.iterrows():
         assert str(row["Month"]) in [str(m) for m in budget.index]
         assert row["Line"] in ("Revenue", "COGS", "Opex", "EBIT")
+    # and the month/line must match the underlying variance row
     for _, row in flagged.iterrows():
         match = v[(v["Month"] == row["Month"]) & (v["Line"] == row["Line"])]
         assert len(match) == 1
@@ -403,7 +457,13 @@ def test_commentary_revenue_shortfall_says_below():
 
 def test_excel_sheet_count():
     out = fpa.sample_outputs()
-    data = fpa.build_excel(out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"], out["rolling"], 4, flexible=out["flexible"], flexible_annual=out["flexible_annual"], monte_carlo_result=out["monte_carlo"], breakeven=out["breakeven"], headcount=fpa.DEFAULT_HEADCOUNT, headcount_active=False, commentary=out["commentary"], scenarios=fpa.SAMPLE_SCENARIOS)
+    data = fpa.build_excel(
+        out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"],
+        out["rolling"], 4, flexible=out["flexible"], flexible_annual=out["flexible_annual"],
+        monte_carlo_result=out["monte_carlo"], breakeven=out["breakeven"],
+        headcount=fpa.DEFAULT_HEADCOUNT, headcount_active=False,
+        commentary=out["commentary"], scenarios=fpa.SAMPLE_SCENARIOS,
+    )
     from openpyxl import load_workbook
     import io
     wb = load_workbook(io.BytesIO(data))
@@ -411,15 +471,19 @@ def test_excel_sheet_count():
 
 
 def test_edge_zero_headcount_raises():
+    # empty / None plans raise
     with pytest.raises(ValueError):
         fpa.headcount_opex([])
     with pytest.raises(ValueError):
         fpa.headcount_opex(None)
+    # a zero-cost plan cannot be built: salary must be > 0 and count >= 1,
+    # so the only zero-cost inputs are rejected by validation.
     with pytest.raises(ValueError):
         fpa.headcount_opex([{"Role": "X", "Start month": 1, "Monthly salary": 0.0, "Count": 1}])
 
 
 def test_edge_one_month_variance_table():
+    # a single-month variance table works and reports all four lines
     b = fpa.forecast(BASE).iloc[:1]
     a = b.copy()
     v = fpa.variance(b, a)
@@ -428,12 +492,14 @@ def test_edge_one_month_variance_table():
 
 
 def test_edge_forecast_requires_twelve_seasonality_weights():
+    # a non-12-month forecast is rejected with a clear message rather than a crash
     with pytest.raises(ValueError, match="Seasonality has"):
         fpa.forecast(BASE, months=pd.PeriodIndex(["2027-01"], freq="M"))
 
 
 def test_edge_negative_ebit_all_months_tax_zero():
-    drivers = dict(BASE, arpu=1.0)
+    drivers = dict(BASE, arpu=1.0)  # tiny revenue -> negative EBIT
+    # arpu too low; force negative EBIT by huge fixed opex
     drivers = dict(BASE, fixed_opex_start=1_000_000.0)
     frame = fpa.forecast(drivers)
     assert (frame["EBIT"] < 0).all()
@@ -457,6 +523,7 @@ def test_edge_blank_driver_raises():
 
 
 def test_flag_threshold_names_month():
+    # 5.0% gap must not flag, 5.1% must flag (already covered; re-assert with month check)
     budget = fpa.forecast(BASE).iloc[3:4].copy()
     act5 = budget.copy()
     act5["COGS"] = float(budget["COGS"].iloc[0]) * 1.05
