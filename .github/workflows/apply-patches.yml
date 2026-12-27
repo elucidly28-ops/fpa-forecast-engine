@@ -9,21 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: fix stock section
         run: python3 tools/fix_stock_section.py
-      - name: reassemble patch parts
-        run: |
-          set -e
-          for base in patches/*.patch.partaa; do
-            [ -e "$base" ] || continue
-            out="${base%.partaa}"
-            cat "${base}" "${base%.partaa}.partab" "${base%.partaa}.partac" 2>/dev/null > "$out" || cat "$base" > "$out"
-            rm -f "${base}" "${base%.partaa}.partab" "${base%.partaa}.partac"
-          done
       - name: apply patches
         run: |
           set -e
-          for p in patches/*.patch; do
+          for p in patches/_app_part1.py.patch patches/_app_part2.py.patch; do
             [ -e "$p" ] || continue
-            if grep -q 'PLACEHOLDER' "$p"; then echo "Skipping placeholder $p"; continue; fi
             echo "Applying $p"
             git apply --whitespace=nowarn "$p"
           done
