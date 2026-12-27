@@ -1,0 +1,14 @@
+--- /tmp/remote/tools/shoot_stock.py
++++ tools/shoot_stock.py
+@@ -126,7 +126,10 @@
+         time.sleep(1)
+         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
+         wait_for_msft(page)
+-        scroll_to_text(page, "Worst / Base / Best scenarios", -60)
++        try:
++            page.get_by_text("Worst / Base / Best scenarios").first.scroll_into_view_if_needed(timeout=5000)
++        except Exception:
++            page.evaluate("window.scrollBy(0, 1400)")
+         time.sleep(2)
+         shoot(page, "stock_1440_forecast.jpg")
+         page.close()
