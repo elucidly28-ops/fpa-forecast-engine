@@ -11,10 +11,20 @@ jobs:
         run: |
           python3 - <<'PY'
           p='stock.py'
-          s=open(p).read()
-          s=s.replace("    if pretax > 0 and 0.0 <= tax / pretax <= 45.0:\n        pass\n","")
-          open(p,'w').write(s)
+          lines=open(p).read().splitlines(keepends=True)
+          out=[]
+          i=0
+          while i < len(lines):
+              if '45.0:' in lines[i] and 'pretax' in lines[i]:
+                  i+=1
+                  while i < len(lines) and lines[i].strip()=='pass':
+                      i+=1
+                  continue
+              out.append(lines[i])
+              i+=1
+          open(p,'w').write(''.join(out))
           PY
+          grep -n "45.0" stock.py || echo "guard removed"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
