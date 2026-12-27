@@ -1,5 +1,5 @@
---- a/tests/test_stock.py
-+++ b/tests/test_stock.py
+--- tests/test_stock.py
++++ tests/test_stock.py
 @@ -492,3 +492,26 @@
      css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
      assert ".metric-value" in css
