@@ -1,5 +1,5 @@
---- a/ui_charts.py
-+++ b/ui_charts.py
+--- ui_charts.py
++++ ui_charts.py
 @@ -267,7 +267,7 @@
          )
      apply_chart_theme(fig, dark, height=340)
