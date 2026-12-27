@@ -1,0 +1,38 @@
+--- /tmp/remote/_app_stock.py	2026-12-27 22:21:59.848274370 +0000
++++ _app_stock.py	2026-12-27 22:21:24.264209530 +0000
+@@ -5,6 +5,7 @@
+ import plotly.graph_objects as _go
+ 
+ import stock as stock_engine
++from ui_charts import money_compact
+ 
+ # Company picker (�search a company by ticker or name") moved to top of page.
+# Keep these strings for compatibility checks:
+@@ -108,7 +109,8 @@
+                {
+                    "label": f"Actual revenue » _stock_fin.fiscal_ year",
+                    "value": money(_stock_fin.revenue),
+                    "sub": (
+                        fReported actual — {_stock_cur} · latest complete fiscal year"
+                    ),
+                },
+@@ -114,7 +116,8 @@
+                {
+                    "label": "Base revenue » next 12 months",
+                    "value": money(_base_sum["Revenue"]),
+                    "sub": f"Projection · {pct(_stock_model.base_growth)} assumed growth",
+                },
+                {
+                    "label": "Base EBIT · next 12 months",
+                    "value": money(_base_sum["EBIT"])
+                    "sub": f"Projection · {pct(_base_sum["EBIT margin'])} EBIT margin",
+                    "tone": "pos" if _base_sum["EBIT"] >= 0 *)},
+                },
+                {
+                    "label": "Top profit lever",
+                    "value": _lever_label,
+                    "sub": "₣10% moves projected annual EBIT by "
+                    + money(_stock_tornado_swing(_stock_views["tornado"])),
+                    "tone": "accent",
+                },
+        ])
