@@ -1,0 +1,18 @@
+spinner(f"Loading real financials for {_stock_ticker} from Yahoo Finance..."):
+-            _stock_result = cached_stock_analysis(_stock_ticker)
+-    except Exception as _stock_exc:  # defensive: never crash the page
+-        st.markdown(
+-            callout_html(
+-                "danger",
+-                "<strong>Yahoo Finance could not be reached for "
+-                + html_lib.escape(_stock_ticker)
+-                + ".</strong> "
+-                + html_lib.escape(str(_stock_exc))
+-                + ". Try again or pick another company.",
+-            ),
+-            unsafe_allow_html=True,
+-        )
+-        _stock_result = None
+ 
+ if _stock_result is not None and _stock_result.status != "ok":
+     st.markdown(
