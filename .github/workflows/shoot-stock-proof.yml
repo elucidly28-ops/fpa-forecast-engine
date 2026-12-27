@@ -49,6 +49,24 @@ jobs:
                   print(f, "MISSING")
           PY
 
+      - name: Check screenshots are distinct
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, sys
+          files = ["stock_1440_top.jpg", "stock_1440_forecast.jpg", "stock_390_dark.jpg", "stock_jpm_clear.jpg"]
+          digests = {}
+          for f in files:
+              p = pathlib.Path("docs/proof") / f
+              if not p.exists():
+                  print(f"MISSING {f}")
+                  sys.exit(1)
+              digests[f] = hashlib.md5(p.read_bytes()).hexdigest()
+              print(f, digests[f])
+          if digests["stock_1440_top.jpg"] == digests["stock_1440_forecast.jpg"]:
+              print("ERROR: stock_1440_top.jpg and stock_1440_forecast.jpg are duplicates")
+              sys.exit(1)
+          PY
+
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
