@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-27T10:09:00Z",
+  "download_date": "2026-12-27",
+  "final_rows": 4700,
+  "tickers_by_source": {
+    "sp500": 503,
+    "nasdaq": 3592,
+    "russell2000": 1966
+  },
+  "sources": {
+    "sp500": {
+      "url": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+      "rows_downloaded": 503,
+      "rows_accepted": 503,
+      "rows_skipped": 0
+    },
+    "russell2000": {
+      "url": "https://portfolio-terminal.com/etf/iwm/holdings.csv",
+      "url_official": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
+      "note": "Portfolio Terminal mirror of the iShares IWM holdings file; the direct iShares URL returned HTTP 403 from the build host on the download date.",
+      "holdings_as_of": "2026-12-24",
+      "rows_downloaded": 1969,
+      "rows_accepted": 1967,
+      "rows_skipped": 2
+    },
+    "nasdaq": {
+      "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+      "rows_downloaded": 5586,
+      "rows_accepted": 3592,
+      "rows_skipped": 1994,
+      "exchange_lookup": {
+        "url": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+        "http_status": 200,
+        "rows_read": 7718
+      }
+    }
+  },
+  "skip_summary": [
+    {
+      "list": "nasdaq",
+      "reason": "ETF or fund, not a company",
+      "count": 1303
+    },
+    {
+      "list": "nasdaq",
+      "reason": "test issue",
+      "count": 8
+    },
+    {
+      "list": "nasdaq",
+      "reason": "warrant, unit or right (5-letter symbol ending W, U or R)",
+      "count": 683
+    },
+    {
+      "list": "russell2000",
+      "reason": "cash or blank line in holdings file",
+      "count": 2
+    }
+  ],
+  "total_skipped_rows": 1996,
+  "skip_list_file": "docs/company_db_skips.csv",
+  "ticker_form": "Yahoo Finance form: upper case, dots replaced by dashes (BRK.B -> BRK-B).",
+  "notes": [
+    "One row per unique ticker. The sources column lists every list the ticker appears in.",
+    "Exchange comes from Nasdaq Trader otherlisted.txt / nasdaqlisted.txt; US is used when neither lists the ticker.",
+    "Duplicate rows inside one source (for example share classes) are merged by ticker."
+  ]
+}
