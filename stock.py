@@ -471,8 +471,6 @@ def build_model(fin: Financials) -> StockModel:
 
     pretax = _clean_number(fin.pretax_income, 0.0)
     tax = _clean_number(fin.tax, 0.0)
-    if pretax > 0 and 0.0 <= tax / pretax <= 45.0:
-        pass
     if pretax > 0 and 0.0 <= tax / pretax <= 0.45:
         tax_rate = tax / pretax
         tax_actual = True
