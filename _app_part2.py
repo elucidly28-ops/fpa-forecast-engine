@@ -306,20 +306,23 @@ if headcount_plan is not None:
     )
 base_items = tuple(sorted((k, float(v)) for k, v in scenarios["Base"].items()))
 mc_error: str | None = None
-try:
-    mc_result = cached_monte_carlo(
-        base_items,
-        int(mc_runs),
-        int(mc_seed),
-        float(mc_growth_pp) / 100.0,
-        float(mc_churn_pp) / 100.0,
-        float(mc_arpu_sd),
-        tuple(float(w) for w in season_weights),
-        hc_key,
-    )
-except ValueError as exc:
-    mc_error = str(exc)
-    mc_result = None
+if globals().get("stock_mode"):
+    mc_result = _stock_result.model.mc
+else:
+    try:
+        mc_result = cached_monte_carlo(
+            base_items,
+            int(mc_runs),
+            int(mc_seed),
+            float(mc_growth_pp) / 100.0,
+            float(mc_churn_pp) / 100.0,
+            float(mc_arpu_sd),
+            tuple(float(w) for w in season_weights),
+            hc_key,
+        )
+    except ValueError as exc:
+        mc_error = str(exc)
+        mc_result = None
 
 if mc_error is not None:
     st.markdown(
