@@ -1,0 +1,25 @@
+name: build-stock-proof
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install deps
+        run: pip install -r requirements.txt
+      - name: build csv
+        run: python tools/proof_all_tickers.py --step 4 --workers 3
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/proof/stock_all_tickers.csv
+          if git diff --cached --quiet; then echo no change; else
+            git commit -m "build stock_all_tickers.csv"
+            git push origin HEAD:main
+          fi
