@@ -8,7 +8,6 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
 URL = "http://localhost:8501"
@@ -82,7 +81,7 @@ def main():
         shoot(page, "stock_1440_top.jpg")
         page.close()
 
-        # 2. stock_1440_forecast.jpg : MSFT, scenarios + Monte Carlo (cropped band)
+        # 2. stock_1440_forecast.jpg : MSFT, scenarios + Monte Carlo
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(URL, timeout=60000)
         time.sleep(8)
@@ -90,18 +89,35 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
         wait_for_msft(page)
-        # Capture the full page, then crop a 1000px band lower down so the
-        # scenarios + Monte Carlo section is visible (not identical to top).
-        full_path = OUT / "_full_msft.jpg"
-        page.screenshot(path=str(full_path), type="jpeg", quality=QUALITY, full_page=True)
-        img = Image.open(full_path)
-        w, h = img.size
-        print(f"full page size: {w}x{h}")
-        start = min(1600, max(0, h - 1000))
-        crop = img.crop((0, start, 1440, start + 1000))
-        crop.save(OUT / "stock_1440_forecast.jpg", "JPEG", quality=QUALITY)
-        full_path.unlink(missing_ok=True)
-        print(f"saved {OUT / 'stock_1440_forecast.jpg'}")
+        info = page.evaluate("""() => {
+            let best = null;
+            const all = Array.from(document.querySelectorAll('*'));
+            for (const el of all) {
+                if (el.scrollHeight > el.clientHeight + 50 && el.clientHeight > 200) {
+                    if (!best || el.scrollHeight > best.scrollHeight) best = el;
+                }
+            }
+            if (best) {
+                best.scrollTo(0, 2000);
+                best.scrollTop = 2000;
+                return {tag: best.tagName, cls: best.className, sh: best.scrollHeight, ch: best.clientHeight, id: best.id};
+            }
+            window.scrollTo(0, 2000);
+            return {tag: 'window', sh: document.body.scrollHeight, ch: window.innerHeight};
+        }""")
+        print("scroll container:", info)
+        time.sleep(3)
+        # screenshot the chosen container if found, else viewport
+        try:
+            if info and info.get('tag') not in ('window', None):
+                # re-find by tag+class
+                sel = info['tag'].toLowerCase()
+                page.locator(sel).first.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=QUALITY)
+            else:
+                shoot(page, "stock_1440_forecast.jpg")
+        except Exception as e:
+            print("container screenshot failed:", e)
+            shoot(page, "stock_1440_forecast.jpg")
         page.close()
 
         # 3. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
