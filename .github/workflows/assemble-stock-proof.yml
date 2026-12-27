@@ -14,6 +14,8 @@ jobs:
           imgs=['stock_1440_top.jpg','stock_1440_forecast.jpg','stock_390_dark.jpg','stock_jpm_clear.jpg']
           for n in imgs:
             files=sorted(glob.glob('docs/proof/_img_parts/'+n+'/*.b64'), key=lambda p:int(os.path.basename(p).split('.')[0]))
+            if not files:
+              print(n,'no chunks, skip'); continue
             data=''.join(open(f).read().strip() for f in files)
             pad='='*((4-len(data)%4)%4)
             out=base64.urlsafe_b64decode(data+pad)
