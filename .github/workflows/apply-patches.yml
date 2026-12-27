@@ -7,10 +7,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fix stock section
-        run: python3 tools/fix_stock_section.py
-      - name: fix test stock
-        run: python3 tools/fix_test_stock.py
+      - name: apply patches
+        run: |
+          set -e
+          for p in patches/*.patch; do
+            echo "Applying $p"
+            git apply --whitespace=nowarn "$p"
+          done
+          rm -rf patches
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
