@@ -7,6 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: reassemble patch parts
+        run: |
+          set -e
+          for base in patches/*.patch.partaa; do
+            [ -e "$base" ] || continue
+            out="${base%.partaa}"
+            cat "${base}" "${base%.partaa}.partab" "${base%.partaa}.partac" 2>/dev/null > "$out" || cat "$base" > "$out"
+            rm -f "${base}" "${base%.partaa}.partab" "${base%.partaa}.partac"
+          done
       - name: apply patches
         run: |
           set -e
