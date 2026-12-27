@@ -1,0 +1,16 @@
+# Dark-first theme. The page draws its own dark/light CSS on top of this,
+# and the sidebar switch is the only theme control.
+[theme]
+base = "dark"
+primaryColor = "#5AA2E6"
+backgroundColor = "#0B1016"
+secondaryBackgroundColor = "#141B24"
+textColor = "#E8EEF5"
+font = "sans serif"
+
+[server]
+# Actuals CSV uploads are small (12 rows); this cap only guards the server.
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false

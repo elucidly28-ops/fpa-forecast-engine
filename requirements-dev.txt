@@ -1,0 +1,4 @@
+# Development and verification packages (not needed by Streamlit Community Cloud).
+-r requirements.txt
+pytest==9.0.1
+playwright==1.66.1

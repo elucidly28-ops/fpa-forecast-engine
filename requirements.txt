@@ -1,0 +1,7 @@
+# Runtime packages for the Streamlit app and the pure engine.
+# Versions match the set tested on 2026-12-27.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+plotly==7.2.0
+openpyxl==3.1.5
