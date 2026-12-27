@@ -11,18 +11,18 @@ jobs:
         run: |
           python3 -c "
           import base64,glob
-          n='stock_390_dark.jpg'
-          data=''.join(open(f).read().strip() for f in sorted(glob.glob('docs/proof/_img_parts/'+n+'/*.b64')))
-          pad='='*((4-len(data)%4)%4)
-          open('docs/proof/'+n,'wb').write(base64.urlsafe_b64decode(data+pad))
-          print('decoded', len(base64.urlsafe_b64decode(data+pad)))
+          for n in ['stock_390_dark.jpg','stock_1440_dark.jpg','stock_1440_actuals_dark.jpg']:
+            data=''.join(open(f).read().strip() for f in sorted(glob.glob('docs/proof/_img_parts/'+n+'/*.b64')))
+            pad='='*((4-len(data)%4)%4)
+            open('docs/proof/'+n,'wb').write(base64.urlsafe_b64decode(data+pad))
+            print(n,'decoded', len(base64.urlsafe_b64decode(data+pad)))
           "
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/proof/stock_390_dark.jpg
+          git add docs/proof/stock_390_dark.jpg docs/proof/stock_1440_dark.jpg docs/proof/stock_1440_actuals_dark.jpg
           if git diff --cached --quiet; then echo no change; else
-            git commit -m "assemble stock_390 proof jpeg"
+            git commit -m "assemble stock proof jpegs"
             git push origin HEAD:main
           fi
