@@ -1,0 +1,36 @@
+name: Assemble stock proof images
+on:
+  workflow_dispatch:
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble
+        run: |
+          set -e
+          python3 - <<'PY'
+import json,hashlib,os,shutil,base64
+base='docs/proof/_img_parts'
+manifest=json.load(open(f'{base}/manifest.json'))
+for name,info in manifest.items():
+    chunkdir=f'{base}/{name}'
+    out=f'docs/proof/{name}'
+    chunks=sorted(os.listdir(chunkdir))
+    data=''
+    for c in chunks:
+        data+=open(f'{chunkdir}/{c}').read()
+    raw=base64.b64decode(data)
+    open(out,'wb').write(raw)
+    sha=hashlib.sha256(raw).hexdigest()
+    print(name, sha, info['sha256'], len(raw))
+    assert sha==info['sha256'], f"SHA mismatch for {name}"
+    shutil.rmtree(chunkdir)
+PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add docs/proof
+          git commit -m "Assemble stock proof images from chunks"
+          git push
