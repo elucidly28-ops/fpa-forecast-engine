@@ -1,4 +1,0 @@
-ticker,result,reason
-A,ok,
-AAPL,ok,
-ABNB,ok,

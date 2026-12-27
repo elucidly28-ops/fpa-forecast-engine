@@ -1,9 +1,0 @@
-ancorp, Inc. (SMBC) is a bank or lender (industry: Banks - Regional). Banks report net interest incom"
-SMTC,ok,
-SNES,ok,
-SOCA,clear,no_data: Yahoo Finance returned no usable income statement rows for Solarius Capital Acquisition Corp. (SOCA). This can be a SPAC
-SOWG,clear,no_revenue: Sow Good Inc. (SOWG) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.
-SPNT,clear,"insurer: SiriusPoint Ltd. (SPNT) is an insurer (industry: Insurance - Reinsurance). Insurers report premiums, claims and reserves"
-SQFTP,clear,"reit: Presidio Property Trust, Inc. (SQFTP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds "
-SSAC,clear,"no_data: Yahoo Finance returned no usable income statement rows for SPACSphere Acquisition Corp. (SSAC). This can be a SPAC, shel"
-STBA,clear,"bank: S&T Bancorp, Inc. (STBA) is a bank or lender (indus

@@ -1,9 +1,0 @@
-E,clear,no_revenue: Satellos Bioscience Inc. (MSLE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no
-MTRI,clear,"no_data: Yahoo Finance returned no usable income statement rows for Mentari Therapeutics, Inc. (MTRI). This can be a SPAC, shell "
-MVIS,clear,"missing_rows: MicroVision, Inc. (MVIS) reports a cost of revenue (18,548,000) outside the range 0 to revenue (1,208,000). The cost rat"
-MYSE,clear,"missing_rows: Myseum.AI, Inc. (MYSE) reports a cost of revenue (3,108,633) outside the range 0 to revenue (550). The cost ratio cannot"
-NAMS,clear,missing_rows: NewAmsterdam Pharma Company N.V. (NAMS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The fo
-NBIX,ok,
-NCNA,clear,no_revenue: NuCana plc (NCNA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.
-NEE,ok,
-NEWTH,clear,"no_da
