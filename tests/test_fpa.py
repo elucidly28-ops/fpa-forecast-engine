@@ -362,3 +362,177 @@ def test_build_excel_guards_bad_rolling_count():
     with pytest.raises(ValueError):
         fpa.build_excel(out["runs"], out["summary"], out["sens"], out["variance"],
                         out["flagged"], out["rolling"], 12)
+
+
+# ---- Round 2 bug-hunt additions -------------------------------------------
+
+def test_variance_signs_all_four_cases():
+    budget = fpa.forecast(BASE)
+    # revenue shortfall (actual below budget) is unfavourable
+    a = budget.copy()
+    a["Revenue"] = budget["Revenue"] - 1000
+    a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
+    v = fpa.variance(budget, a, lines=("Revenue",))
+    assert v.iloc[0]["Status"] == "Unfavourable"
+    # revenue upside (actual above budget) is favourable
+    a = budget.copy()
+    a["Revenue"] = budget["Revenue"] + 1000
+    a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
+    v = fpa.variance(budget, a, lines=("Revenue",))
+    assert v.iloc[0]["Status"] == "Favourable"
+    # cost overrun (actual above budget) is unfavourable
+    a = budget.copy()
+    a["COGS"] = budget["COGS"] + 1000
+    a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
+    v = fpa.variance(budget, a, lines=("COGS",))
+    assert v.iloc[0]["Status"] == "Unfavourable"
+    # cost saving (actual below budget) is favourable
+    a = budget.copy()
+    a["COGS"] = budget["COGS"] - 1000
+    a["EBIT"] = a["Revenue"] - a["COGS"] - a["Opex"]
+    v = fpa.variance(budget, a, lines=("COGS",))
+    assert v.iloc[0]["Status"] == "Favourable"
+
+
+def test_rolling_forecast_no_gap_no_double_month():
+    budget = fpa.forecast(BASE)
+    actual = fpa.fake_actuals(budget, cogs_pct=BASE["cogs_pct"])
+    roll = fpa.rolling_forecast(budget, actual, 4)
+    assert len(roll) == fpa.N_MONTHS
+    assert roll.index.duplicated().sum() == 0
+    assert list(roll.index) == list(budget.index)
+    assert str(roll.index[0]) == "2027-01"
+    assert str(roll.index[-1]) == "2027-12"
+    # no gap: month 4 (closed) is actual, month 5 is budget
+    assert np.allclose(roll.iloc[3]["Revenue"], actual.iloc[3]["Revenue"])
+    assert np.allclose(roll.iloc[4]["Revenue"], budget.iloc[4]["Revenue"])
+
+
+def test_breakeven_ebit_crosses_zero():
+    pnl = fpa.forecast(BASE)
+    result = fpa.breakeven_analysis(BASE, pnl)
+    assert result["month"] is not None
+    idx = list(pnl.index).index(result["month"])
+    assert pnl["EBIT"].iloc[idx] > 0
+    if idx > 0:
+        assert pnl["EBIT"].iloc[idx - 1] <= 0
+
+
+def test_headcount_adds_up_to_opex():
+    plan = fpa.DEFAULT_HEADCOUNT
+    hc = fpa.headcount_opex(plan, salary_growth=BASE["opex_growth"])
+    f = fpa.forecast(BASE, headcount=plan)
+    assert np.allclose(f["Fixed opex"].to_numpy(dtype=float), hc)
+
+
+def test_flag_names_real_driver_and_month():
+    budget = fpa.forecast(BASE)
+    actual = fpa.fake_actuals(budget, cogs_pct=BASE["cogs_pct"])
+    v = fpa.variance(budget, actual)
+    flagged = fpa.flag_variances(v)
+    assert len(flagged) > 0
+    assert set(flagged.columns) >= {"Month", "Line"}
+    # every flagged row must carry a real month and a real line
+    for _, row in flagged.iterrows():
+        assert str(row["Month"]) in [str(m) for m in budget.index]
+        assert row["Line"] in ("Revenue", "COGS", "Opex", "EBIT")
+    # and the month/line must match the underlying variance row
+    for _, row in flagged.iterrows():
+        match = v[(v["Month"] == row["Month"]) & (v["Line"] == row["Line"])]
+        assert len(match) == 1
+
+
+def test_commentary_revenue_shortfall_says_below():
+    budget = fpa.forecast(BASE)
+    actual = budget.copy()
+    actual["Revenue"] = budget["Revenue"] * 0.8
+    actual["EBIT"] = actual["Revenue"] - actual["COGS"] - actual["Opex"]
+    v = fpa.variance(budget, actual)
+    flagged = fpa.flag_variances(v)
+    flex = fpa.flexible_budget(budget, actual)
+    text = fpa.write_commentary(v, flagged, flex)
+    assert "below budget" in text
+    assert "above budget" not in text
+
+
+def test_excel_sheet_count():
+    out = fpa.sample_outputs()
+    data = fpa.build_excel(
+        out["runs"], out["summary"], out["sens"], out["variance"], out["flagged"],
+        out["rolling"], 4, flexible=out["flexible"], flexible_annual=out["flexible_annual"],
+        monte_carlo_result=out["monte_carlo"], breakeven=out["breakeven"],
+        headcount=fpa.DEFAULT_HEADCOUNT, headcount_active=False,
+        commentary=out["commentary"], scenarios=fpa.SAMPLE_SCENARIOS,
+    )
+    from openpyxl import load_workbook
+    import io
+    wb = load_workbook(io.BytesIO(data))
+    assert len(wb.sheetnames) == 14
+
+
+def test_edge_zero_headcount_raises():
+    # empty / None plans raise
+    with pytest.raises(ValueError):
+        fpa.headcount_opex([])
+    with pytest.raises(ValueError):
+        fpa.headcount_opex(None)
+    # a zero-cost plan cannot be built: salary must be > 0 and count >= 1,
+    # so the only zero-cost inputs are rejected by validation.
+    with pytest.raises(ValueError):
+        fpa.headcount_opex([{"Role": "X", "Start month": 1, "Monthly salary": 0.0, "Count": 1}])
+
+
+def test_edge_one_month_variance_table():
+    # a single-month variance table works and reports all four lines
+    b = fpa.forecast(BASE).iloc[:1]
+    a = b.copy()
+    v = fpa.variance(b, a)
+    assert len(v) == 4
+    assert set(v["Line"]) == {"Revenue", "COGS", "Opex", "EBIT"}
+
+
+def test_edge_forecast_requires_twelve_seasonality_weights():
+    # a non-12-month forecast is rejected with a clear message rather than a crash
+    with pytest.raises(ValueError, match="Seasonality has"):
+        fpa.forecast(BASE, months=pd.PeriodIndex(["2027-01"], freq="M"))
+
+
+def test_edge_negative_ebit_all_months_tax_zero():
+    drivers = dict(BASE, arpu=1.0)  # tiny revenue -> negative EBIT
+    # arpu too low; force negative EBIT by huge fixed opex
+    drivers = dict(BASE, fixed_opex_start=1_000_000.0)
+    frame = fpa.forecast(drivers)
+    assert (frame["EBIT"] < 0).all()
+    assert (frame["Tax"] == 0).all()
+
+
+def test_edge_seasonality_wrong_length_raises():
+    with pytest.raises(ValueError, match="exactly"):
+        fpa.normalise_seasonality([1.0, 1.0, 1.0])
+    with pytest.raises(ValueError, match="exactly"):
+        fpa.seasonality_report([1.0] * 13)
+
+
+def test_edge_blank_driver_raises():
+    with pytest.raises(ValueError):
+        fpa.forecast(dict(BASE, arpu=None))
+    with pytest.raises(ValueError):
+        fpa.forecast(dict(BASE, monthly_growth=""))
+    with pytest.raises(ValueError):
+        fpa.forecast(dict(BASE, arpu=float("nan")))
+
+
+def test_flag_threshold_names_month():
+    # 5.0% gap must not flag, 5.1% must flag (already covered; re-assert with month check)
+    budget = fpa.forecast(BASE).iloc[3:4].copy()
+    act5 = budget.copy()
+    act5["COGS"] = float(budget["COGS"].iloc[0]) * 1.05
+    t5 = fpa.variance(budget, act5, lines=("COGS",))
+    assert len(fpa.flag_variances(t5)) == 0
+    act51 = budget.copy()
+    act51["COGS"] = float(budget["COGS"].iloc[0]) * 1.0501
+    t51 = fpa.variance(budget, act51, lines=("COGS",))
+    flagged = fpa.flag_variances(t51)
+    assert len(flagged) == 1
+    assert str(flagged.iloc[0]["Month"]) == str(budget.index[0])
+    assert flagged.iloc[0]["Line"] == "COGS"
