@@ -1,0 +1,62 @@
+name: shoot-stock-proof
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install playwright
+          playwright install chromium --with-deps
+
+      - name: Start Streamlit
+        run: |
+          nohup streamlit run app.py --server.headless true --server.port 8501 > /tmp/streamlit.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null -w "%{http_code}" http://localhost:8501 | grep -q 200; then
+              echo "streamlit ready"; break
+            fi
+            sleep 2
+          done
+          cat /tmp/streamlit.log | tail -20
+
+      - name: Shoot screenshots
+        run: python tools/shoot_stock.py
+
+      - name: Print file sizes and pixel widths
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for f in ["stock_1440_top.jpg","stock_1440_forecast.jpg","stock_390_dark.jpg","stock_jpm_clear.jpg"]:
+              p = Path("docs/proof")/f
+              if p.exists():
+                  im = Image.open(p)
+                  print(f, p.stat().st_size, "bytes", im.size[0], "x", im.size[1])
+              else:
+                  print(f, "MISSING")
+          PY
+
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/proof/stock_1440_top.jpg docs/proof/stock_1440_forecast.jpg docs/proof/stock_390_dark.jpg docs/proof/stock_jpm_clear.jpg
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Shoot stock proof screenshots via Playwright"
+            git push origin HEAD:main
+          fi
