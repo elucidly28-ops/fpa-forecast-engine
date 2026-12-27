@@ -12,7 +12,7 @@ jobs:
           set -e
           for p in patches/*.patch; do
             echo "Applying $p"
-            git apply --whitespace=nowarn "$p"
+            git apply -p0 --whitespace=nowarn "$p"
           done
           rm -rf patches
       - name: commit
