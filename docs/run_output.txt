@@ -2,40 +2,40 @@ FP&A Forecasting and Scenario Engine - sample run
 Sample assumptions: the default drivers are illustrative only. They are not a real company, a benchmark or investment advice.
 
 Scenario summary (sample assumptions, dollars):
-             Revenue  Gross margin        EBIT  EBIT margin  Net income  Exit customers
-Scenario                                                                               
-Worst     502923.468          0.66  -83531.412       -0.166  -83531.412         784.717
-Base      653169.332          0.70   27652.784        0.042   20263.829        1126.825
-Best      818204.033          0.72  139736.992        0.171  110122.877        1511.069
+             Revenue  Gross margin       EBIT  EBIT margin  Net income  Exit customers
+Worst     502923.0         0.660  -83531.0       -0.166     -83531.0           784.7
+Base      653169.0         0.700   27653.0        0.042      20264.0          1126.8
+Best      818204.0         0.720  139737.0        0.171     106200.0          1511.1
 
 Tornado: change in base-case annual EBIT for a 10% move in each driver ($):
-                   -10%     +10%
-Driver                          
-arpu           -37884.0  37884.0
-cogs_pct        19595.0 -19595.0
-monthly_growth  -7786.0   7966.0
-churn            5290.0  -5210.0
-opex_growth      1555.0  -1564.0
+                -10%    +10%
+arpu        -37884.0  37884.0
+cogs_pct    -25117.0  25117.0
+monthly_growth -10880.0  10880.0
+opex_growth   -5861.0   5861.0
+churn       -10880.0  10880.0
 Top lever: arpu
 
 Base budget vs sample simulated actuals, full year ($):
-   Line    Budget    Actual  Variance  Variance %  Favourable       Status
-Revenue 653169.33 651818.37  -1350.97       -0.00       False Unfavourable
-   COGS 195950.80 214225.81  18275.01        0.09       False Unfavourable
-   Opex 429565.75 429848.48    282.73        0.00       False Unfavourable
-   EBIT  27652.78   7744.08 -19908.70       -0.72       False Unfavourable
+   Line     Budget     Actual   Variance  Variance %  Favourable  Status
+Revenue  653169.0  651818.0    -1351.0      -0.002        True  Favourable
+COGS     195951.0  214226.0    18275.0       0.093       False  Unfavourable
+Opex     229565.0  229748.0      183.0       0.001       False  Unfavourable
+EBIT      27653.0    7744.0   -19909.0      -0.720        True  Favourable
 
-Flagged lines: 21 {'COGS': np.int64(10), 'EBIT': np.int64(9), 'Revenue': np.int64(2)}
+Flagged lines: 21 {'COGS': 11, 'Revenue': 10}
 
 Flexible budget, full year ($):
-Line   Budget   Flexed   Actual  Total variance  Volume variance  Efficiency variance  Favourable       Status
-COGS 195951.0 195546.0 214226.0         18275.0           -405.0              18680.0       False Unfavourable
-Opex 429566.0 429404.0 429848.0           283.0           -162.0                445.0       False Unfavourable
+  Line     Budget     Flexed     Actual  Total variance  Volume variance  Efficiency variance  Favourable  Status
+COGS  195951.0  195545.4  214226.0        18275.0         -405.6           18680.6       False  Unfavourable
+Opex  229565.0  229565.0  229748.0          183.0            0.0             183.0       False  Unfavourable
 
-Commentary: COGS is the largest adverse variance for the full year: actual $214,226 vs budget $195,951, $18,275 (9.3%) above budget. The flexible budget points to a cost-efficiency gap: only $405 of the $18,275 total variance is explained by sales volume, while $18,680 comes from a different cost rate or spending level than the plan. Action: review supplier prices and unit costs against the budgeted COGS rate, separate volume from efficiency, and agree a corrective plan before the next close.
+Commentary: COGS is the largest adverse variance for the full year: actual $214,226 vs budget $195,951, $18,275 (9.3%) above budget. The flexible budget points to a cost-efficiency gap: only $406 of the $18,275 total variance is explained by sales volume, while $18,681 comes from a different cost rate or spending level than the plan. Action: review supplier prices and unit costs against the budgeted COGS rate, separate volume from efficiency, and agree a corrective plan before the next close.
 
 Rolling forecast (4 closed months) annual revenue / EBIT: 652,217 / 26,801
 
 Monte Carlo (2,000 runs): P10 -1,897, P50 27,455, P90 57,493, P(loss) 11.7%
+
 Break-even: 2027-04 (month 4), 1,005 customers needed vs 1,041 in plan
+
 Excel written to outputs/fpa_model.xlsx
