@@ -1,0 +1,25 @@
+name: Diag4
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e
+          cat docs/proof/_img_parts/stock_390_dark.jpg/*.b64 > /tmp/combined.b64
+          echo "combined bytes: $(wc -c < /tmp/combined.b64)" > /tmp/diag.txt
+          base64 -d /tmp/combined.b64 > /tmp/out.jpg 2>>/tmp/diag.txt
+          echo "out bytes: $(wc -c < /tmp/out.jpg 2>/dev/null || echo 0)" >> /tmp/diag.txt
+          echo "exit: $?" >> /tmp/diag.txt
+          cat /tmp/diag.txt
+      - name: Commit diag
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          cp /tmp/diag.txt docs/proof/_diag.txt
+          git add docs/proof/_diag.txt
+          git commit -m "diag4" || true
+          git push || true
