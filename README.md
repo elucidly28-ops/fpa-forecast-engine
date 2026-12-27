@@ -1,5 +1,7 @@
 # FP&A Forecasting and Scenario Engine
 
+**Live app:** https://fpa-forecast.streamlit.app
+
 **Educational, not investment advice.** All default drivers are sample
 assumptions for an invented subscription business. They are not a real
 company, not a benchmark and not a forecast you should act on.
@@ -202,6 +204,8 @@ Harshad does this himself. No secrets are needed.
 6. Python version: 3.12 (or the default). No advanced settings needed.
 7. Click "Deploy". The first build takes a few minutes.
 8. Share the resulting URL.
+
+The live app runs at <https://fpa-forecast.streamlit.app>.
 
 The app reads no environment variables and needs no database. All inputs
 come from the page.
