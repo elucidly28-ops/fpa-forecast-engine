@@ -1,5 +1,5 @@
---- a/_app_part1.py
-+++ b/_app_part1.py
+--- _app_part1.py
++++ _app_part1.py
 @@ -481,7 +481,7 @@
      _revenue_sub = f"{_stock_result.ticker} reported financials, 12-month projection"
      _customer_label = "Revenue level · Base"
