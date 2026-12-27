@@ -8,3 +8,4 @@ def _load(name):
     exec(compile(code, path, "exec"), globals())
 _load("_app_part1.py")
 _load("_app_part2.py")
+_load("_app_stock.py")
