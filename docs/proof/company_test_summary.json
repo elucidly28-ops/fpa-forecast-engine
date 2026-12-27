@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-27T12:58:57Z",
+  "generated_at_utc": "2026-12-27T11:21:49Z",
   "database_rows": 4700,
   "tested": 4700,
-  "ok": 566,
-  "handled_with_clear_message": 4134,
+  "ok": 2936,
+  "handled_with_clear_message": 1764,
   "unexpected_errors": 0,
   "clear_message_reasons": {
-    "bank": 76,
-    "insurer": 29,
-    "missing_rows": 106,
-    "no_data": 3769,
-    "no_revenue": 100,
+    "bank": 323,
+    "insurer": 96,
+    "missing_rows": 440,
+    "no_data": 243,
+    "no_revenue": 465,
     "not_common_stock": 2,
-    "reit": 52
+    "reit": 195
   },
-  "seconds": 2944.2,
+  "seconds": 158.0,
   "views_checked_per_ok_company": [
     "actuals",
     "assumptions",
