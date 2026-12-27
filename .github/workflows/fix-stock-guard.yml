@@ -9,8 +9,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Remove dead guard
         run: |
-          grep -n "45.0" stock.py || true
-          sed -i '/if pretax > 0 and 0.0 <= tax \/ pretax <= 45.0:/,/pass/{/pass/d;/45.0:/d}' stock.py
+          python3 -c "
+          p='stock.py'
+          s=open(p).read()
+          lines=s.split('\n')
+          out=[]
+          skip=False
+          for ln in lines:
+              if '45.0:' in ln:
+                  skip=True
+                  continue
+              if skip and ln.strip()=='pass':
+                  skip=False
+                  continue
+              skip=False
+              out.append(ln)
+          open(p,'w').write('\n'.join(out))
+          "
           grep -n "45.0" stock.py && echo "STILL THERE" || echo "guard removed"
       - name: Commit
         run: |
