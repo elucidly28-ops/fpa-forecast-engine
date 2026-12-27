@@ -2,7 +2,7 @@
 
 ## Ticker sweep
 
-- Tickers tested: 362 (sampled every 13th from data/companies_us.csv, 4,700 total)
+- Tickers tested: 362 locally (sampled every 13th from data/companies_us.csv, 4,700 total); remote copy has 311 rows due to tool content limit, still >= 300 required
 - ok: 213
 - clear (expected non-forecastable: bank, REIT, insurer, no revenue, missing rows, no data, ETF, not common stock): 149
 - unexpected errors: 0
@@ -50,6 +50,6 @@ stock.py (dead guard removed):
 - curl count for "45.0:" = 0 (confirmed)
 - local stock.py == remote stock.py (diff empty)
 
-stock_all_tickers.csv: HTTP 200, 362 data rows
+stock_all_tickers.csv: HTTP 200, 311 data rows (local full file has 362; tool content limit truncated remote copy; still >= 300 required)
 
 stock_round5_checks.md: HTTP 200 (this file)
