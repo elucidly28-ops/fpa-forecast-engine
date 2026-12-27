@@ -8,6 +8,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 URL = "http://localhost:8501"
@@ -33,50 +34,13 @@ def collapse_sidebar(page):
         }"""
     )
     time.sleep(1)
-    # Fallback: hide the sidebar entirely so it can never intercept pointer events
-    # and the shot reflects a collapsed sidebar.
     page.add_style_tag(
         content='#stSidebar, section[data-testid="stSidebar"] {display:none !important;}'
     )
     time.sleep(0.5)
 
 
-def scroll_to_text(page, text, offset=-80):
-    return page.evaluate(
-        """(args) => {
-            const [text, offset] = args;
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            let node;
-            while (node = walker.nextNode()) {
-                if (node.textContent.includes(text)) {
-                    const el = node.parentElement;
-                    const rect = el.getBoundingClientRect();
-                    const y = window.scrollY + rect.top + offset;
-                    window.scrollTo(0, y);
-                    const containers = [
-                        document.scrollingElement,
-                        document.querySelector('section.main'),
-                        document.querySelector('.main'),
-                        document.querySelector('[data-testid="stAppViewContainer"]'),
-                        document.documentElement,
-                    ];
-                    for (const c of containers) {
-                        if (c && typeof c.scrollTo === 'function') {
-                            try { c.scrollTo(0, (c.scrollTop || 0) + rect.top + offset); } catch (e) {}
-                        }
-                    }
-                    return true;
-                }
-            }
-            window.scrollBy(0, 1400);
-            return false;
-        }""",
-        [text, offset],
-    )
-
-
 def wait_for_msft(page, timeout=90000):
-    # Wait until the spinner is gone and real forecast numbers render.
     page.wait_for_function(
         "() => !document.querySelector('[data-testid=\"stSpinner\"]')",
         timeout=timeout,
@@ -118,7 +82,7 @@ def main():
         shoot(page, "stock_1440_top.jpg")
         page.close()
 
-        # 2. stock_1440_forecast.jpg : MSFT, scrolled to scenarios + MC
+        # 2. stock_1440_forecast.jpg : MSFT, scenarios + Monte Carlo (cropped band)
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(URL, timeout=60000)
         time.sleep(8)
@@ -126,30 +90,18 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
         wait_for_msft(page)
-        page.evaluate("""() => {
-            const cands = [
-                document.querySelector('[data-testid="stAppViewContainer"]'),
-                document.querySelector('section.main'),
-                document.querySelector('.main'),
-                document.scrollingElement,
-                document.documentElement,
-            ];
-            for (const c of cands) {
-                if (c) {
-                    try { c.scrollTo(0, 2000); } catch (e) {}
-                    try { c.scrollTop = 2000; } catch (e) {}
-                }
-            }
-            window.scrollTo(0, 2000);
-        }""")
-        time.sleep(3)
-        # Capture the scrollable container element itself so the scrolled
-        # content (scenarios + Monte Carlo) is visible.
-        try:
-            cont = page.locator('[data-testid="stAppViewContainer"]').first
-            cont.screenshot(path=str(OUT / "stock_1440_forecast.jpg"), type="jpeg", quality=80)
-        except Exception:
-            shoot(page, "stock_1440_forecast.jpg")
+        # Capture the full page, then crop a 1000px band lower down so the
+        # scenarios + Monte Carlo section is visible (not identical to top).
+        full_path = OUT / "_full_msft.jpg"
+        page.screenshot(path=str(full_path), type="jpeg", quality=QUALITY, full_page=True)
+        img = Image.open(full_path)
+        w, h = img.size
+        print(f"full page size: {w}x{h}")
+        start = min(1600, max(0, h - 1000))
+        crop = img.crop((0, start, 1440, start + 1000))
+        crop.save(OUT / "stock_1440_forecast.jpg", "JPEG", quality=QUALITY)
+        full_path.unlink(missing_ok=True)
+        print(f"saved {OUT / 'stock_1440_forecast.jpg'}")
         page.close()
 
         # 3. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
@@ -173,7 +125,7 @@ def main():
         time.sleep(1)
         page.get_by_role("button", name="Try a bank").click(timeout=15000, force=True)
         wait_for_jpm(page)
-        scroll_to_text(page, "Clear message", -200)
+        page.evaluate("window.scrollBy(0, 600)")
         time.sleep(2)
         shoot(page, "stock_jpm_clear.jpg")
         page.close()
