@@ -20,10 +20,10 @@ jobs:
       - name: Rebuild proof CSV from parts
         run: |
           python3 - <<'PY'
-          import base64, glob, hashlib, lzma, pathlib, shutil
+          import base64, glob, gzip, hashlib, pathlib, shutil
           parts = sorted(glob.glob("docs/proof/_parts/*.b64"))
-          raw = "".join(pathlib.Path(p).read_text().replace("\n", "").replace("\r", "").strip() for p in parts)
-          data = lzma.decompress(base64.b64decode(raw))
+          raw = "".join("".join(pathlib.Path(p).read_text().split()) for p in parts)
+          data = gzip.decompress(base64.b64decode(raw))
           sha = hashlib.sha256(data).hexdigest()
           want = pathlib.Path("docs/proof/_parts/full.sha256").read_text().strip()
           assert sha == want, (sha, want)
