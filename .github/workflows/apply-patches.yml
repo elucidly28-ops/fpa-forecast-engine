@@ -9,15 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: fix stock section
         run: python3 tools/fix_stock_section.py
-      - name: apply patches
-        run: |
-          set -e
-          for p in patches/_app_part1.py.patch patches/_app_part2.py.patch patches/test_stock.py.patch; do
-            [ -e "$p" ] || continue
-            echo "Applying $p"
-            git apply --whitespace=nowarn "$p"
-          done
-          rm -rf patches
+      - name: fix test stock
+        run: python3 tools/fix_test_stock.py
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
