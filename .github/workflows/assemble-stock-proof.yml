@@ -1,6 +1,7 @@
 name: Assemble stock proof images
-on:
-  workflow_dispatch:
+on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   assemble:
     runs-on: ubuntu-latest
