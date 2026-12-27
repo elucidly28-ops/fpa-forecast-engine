@@ -1,5 +1,5 @@
---- a/_app_stock.py
-+++ b/_app_stock.py
+--- _app_stock.py
++++ _app_stock.py
 @@ -436,7 +436,7 @@
              line_color=_be_col["good"],
          )
