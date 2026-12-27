@@ -1,0 +1,15 @@
+S,clear,"missing_rows: PicS N.V. (PICS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating E"
+PLBC,clear,bank: Plumas Bancorp (PLBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit prov
+PLSM,ok,
+PMCB,clear,"no_revenue: PharmaCyte Biotech, Inc. (PMCB) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no"
+PNW,ok,
+POWI,ok,
+PPTA,clear,no_revenue: Perpetua Resources Corp. (PPTA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no
+PRK,clear,bank: Park National Corporation (PRK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c
+PRSO,ok,
+PSIX,ok,
+PTON,ok,
+PXED,ok,
+QDEL,ok,
+QRHC,ok,
+QUIT,clear,"no_revenue: Achieve Life Sciences, Inc. (QUIT) reports no revenue in FY2025. A revenue forecast is

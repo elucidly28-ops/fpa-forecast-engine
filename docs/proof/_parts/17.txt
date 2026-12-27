@@ -1,0 +1,16 @@
+oration (OMER) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no reven
+ONEN,clear,"no_data: Yahoo Finance returned no usable income statement rows for ONE Nuclear Energy Inc. (ONEN). This can be a SPAC, shell or "
+OPHC,clear,"bank: OptimumBank Holdings, Inc. (OPHC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and"
+ORBS,ok,
+OSBC,clear,"bank: Old Second Bancorp, Inc. (OSBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c"
+OTLK,ok,
+OXLCL,clear,no_data: Yahoo Finance returned no usable income statement rows for Oxford Lane Capital Corp. 6.75% Notes due 2031 (OXLCL). This 
+PAA,ok,
+PANL,ok,
+PAYO,ok,
+PC,ok,
+PDD,ok,
+PEG,ok,
+PFG,clear,"missing_rows: Principal Financial Group, Inc. (PFG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operatin"
+PGY,ok,
+PIC

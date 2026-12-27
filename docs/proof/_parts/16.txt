@@ -1,0 +1,12 @@
+RIX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast n"
+NTAQ,clear,"no_data: Yahoo Finance returned no usable income statement rows for KRAKacquisition Corp (NTAQ). This can be a SPAC, shell or fun"
+NTRS,clear,"missing_rows: Northern Trust Corporation (NTRS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating In"
+NUWE,ok,
+NVX,ok,
+NXDR,ok,
+NYXH,ok,
+OCCI,clear,"missing_rows: OFS Credit Company, Inc. (OCCI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Inco"
+ODFL,ok,
+OGGWZ,clear,"no_data: Yahoo Finance returned no usable income statement rows for Osisko Gold Group Inc. (OGGWZ). This can be a SPAC, shell or "
+OKYO,clear,no_revenue: OKYO Pharma Limited (OKYO) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no reve
+OMER,clear,no_revenue: Omeros Corp

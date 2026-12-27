@@ -1,0 +1,17 @@
+E Ventures Acquisition Corp. (RREV). This can be a SPAC, sh"
+RUN,ok,
+RXO,ok,
+SAAQ,clear,"no_data: Yahoo Finance returned no usable income statement rows for Space Asset Acquisition Corp. (SAAQ). This can be a SPAC, she"
+SAM,ok,
+SBFG,clear,"bank: SB Financial Group, Inc. (SBFG) is a bank or lender (industry: Banks - Regional). Banks report net interest income and c"
+SCII,clear,"no_data: Yahoo Finance returned no usable income statement rows for SC II Acquisition Corp. (SCII). This can be a SPAC, shell or "
+SD,ok,
+SEIC,ok,
+SFD,ok,
+SGLD,clear,no_revenue: Scorpio Gold Corporation (SGLD) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no
+SHIP,ok,
+SIEB,ok,
+SITM,ok,
+SKYW,ok,
+SLMT,clear,"missing_rows: Solmate Infrastructure Public Limited Company (SLMT) reports a cost of revenue (316,119,294) outside the range 0 to reve"
+SMBC,clear,"bank: Southern Missouri B
