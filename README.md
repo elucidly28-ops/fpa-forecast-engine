@@ -1,1 +1,1 @@
-# placeholder
+PLACEHOLDER_README_CONTENT
