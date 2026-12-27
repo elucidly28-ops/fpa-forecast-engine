@@ -1,0 +1,9 @@
+ot meaningful for a company with no revenue."
+XIII,clear,"no_data: Yahoo Finance returned no usable income statement rows for Churchill Capital Corp XIII (XIII). This can be a SPAC, shell"
+XPOF,ok,
+XXII,ok,
+YHC,ok,
+YSWY,ok,
+ZDAI,clear,"missing_rows: DirectBooking Technology Co., Ltd. (ZDAI) reports a cost of revenue (10,856,424) outside the range 0 to revenue (8,935,0"
+ZKPU,clear,no_data: Yahoo Finance returned no usable income statement rows for Lafayette Digital Acquisition Corp. I (ZKPU). This can be a S
+ZURA,clear,no_revenue: Zura Bio Limited (ZURA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue

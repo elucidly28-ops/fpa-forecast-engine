@@ -1,0 +1,10 @@
+: Banks - Regional). Banks report net interest income and credit provisi"
+WD,ok,
+WFC,clear,bank: Wells Fargo & Company (WFC) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and cr
+WHLRP,clear,"reit: Wheeler Real Estate Investment Trust, Inc. (WHLRP) is a real estate company or REIT (sector: Real Estate). REIT statemen"
+WLDS,clear,"missing_rows: Wearable Devices Ltd. (WLDS) reports a cost of revenue (795,000) outside the range 0 to revenue (647,000). The cost rati"
+WOK,ok,
+WSBCO,clear,"bank: WesBanco, Inc. (WSBCO) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit pro"
+WTFC,clear,bank: Wintrust Financial Corporation (WTFC) is a bank or lender (industry: Banks - Regional). Banks report net interest income
+WWD,ok,
+XCUR,clear,"no_revenue: Exicure, Inc. (XCUR) reports no revenue in FY2025. A revenue forecast is n
