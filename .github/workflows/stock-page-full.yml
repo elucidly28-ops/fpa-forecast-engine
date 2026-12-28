@@ -1,0 +1,36 @@
+name: stock-page-full
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  full-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: run stock page for all tickers
+        run: |
+          python tools/test_all_stock_pages.py \
+            --batch-size 200 \
+            --out docs/proof/stock_page_all_tickers.csv \
+            --resume .cache/stock_page_resume.json
+      - name: commit proof csv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/proof/stock_page_all_tickers.csv
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "Add stock page all-ticker proof CSV"
+            git push origin HEAD:main
+          fi
