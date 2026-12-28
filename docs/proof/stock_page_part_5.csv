@@ -1,0 +1,801 @@
+ticker,status,error_text,seconds
+OTTR,ok,,3.02
+OUST,ok,,2.51
+OUT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>OUTFRONT Media Inc. (OUT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.45
+OVBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ohio Valley Banc Corp. (OVBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model d",4.14
+OVID,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ovid Therapeutics Inc. (OVID) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this c",2.69
+OVLY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oak Valley Bancorp (OVLY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.37
+OWLS,ok,,2.44
+OXBR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxbridge Re Holdings Limited (OXBR) is an insurer (industry: Insurance - Reinsurance). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model doe",2.29
+OXLC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxford Lane Capital Corp. (OXLC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it canno",2.34
+OXLCG,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Oxford Lane Capital Corp. 7.95% Notes due 2032 (OXLCG). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit;",2.33
+OXLCI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Oxford Lane Capital Corp. (OXLCI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.29
+OXLCL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Oxford Lane Capital Corp. 6.75% Notes due 2031 (OXLCL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit;",2.52
+OXLCM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxford Lane Capital Corp. 6.75% Series 2024 Term Preferred Stock (OXLCM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of r",2.31
+OXLCN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxford Lane Capital Corp. (OXLCN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cann",2.24
+OXLCO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxford Lane Capital Corp. (OXLCO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cann",3.1
+OXM,ok,,2.49
+OXSQ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oxford Square Capital Corp. (OXSQ) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it can",2.25
+OXSQG,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Oxford Square Capital Corp. 5.50% Notes due 2028 (OXSQG). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit",2.3
+OXSQH,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Oxford Square Capital Corp. (OXSQH). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.39
+OXY,ok,,2.51
+OYSE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Oyster Enterprises II Acquisition Corp (OYSE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><d",2.38
+OZK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank OZK (OZK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not forecas",2.33
+OZKAP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank OZK (OZKAP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not forec",2.32
+P,ok,,2.72
+PAA,ok,,2.54
+PAAC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Proem Acquisition Corp I (PAAC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try a",2.34
+PACB,ok,,2.52
+PACH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pioneer Acquisition I Corp (PACH) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.35
+PACK,ok,,2.47
+PACS,ok,,2.42
+PAGP,ok,,2.45
+PAGS,ok,,2.47
+PAHC,ok,,2.5
+PAL,ok,,2.42
+PALI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Palisade Bio, Inc. (PALI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-lab",2.33
+PALO,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Paloma Acquisition Corp I (PALO). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.38
+PAMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PAMT CORP (PAMT) reports a cost of revenue (610,350,000) outside the range 0 to revenue (598,056,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-car",2.32
+PANL,ok,,2.45
+PANW,ok,,2.45
+PAR,ok,,2.43
+PARA,ok,,2.37
+PARK,ok,,2.43
+PARR,ok,,2.52
+PASW,ok,,2.43
+PATK,ok,,2.5
+PAVM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PAVmed Inc. (PAVM) reports a cost of revenue (218,000) outside the range 0 to revenue (71,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""><div",2.24
+PAVS,ok,,2.41
+PAX,ok,,2.88
+PAXG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pine Tree Acquisition Corp. (PAXG) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.31
+PAY,ok,,2.82
+PAYO,ok,,2.51
+PAYP,ok,,2.63
+PAYS,ok,,2.48
+PAYX,ok,,2.41
+PBAM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Private Bancorp of America, Inc. (PBAM) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so th",2.34
+PBF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PBF Energy Inc. (PBF) reports a cost of revenue (29,903,300,000) outside the range 0 to revenue (29,332,300,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=",2.35
+PBFS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pioneer Bancorp, Inc. (PBFS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.33
+PBH,ok,,2.45
+PBHC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pathfinder Bancorp, Inc. (PBHC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.29
+PBI,ok,,2.47
+PBLS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Parabilis Medicines, Inc. (PBLS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.34
+PBM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Psyence Biomedical Ltd. (PBM) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.37
+PBYI,ok,,2.59
+PC,ok,,2.54
+PCAP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ProCap Acquisition Corp (PCAP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.37
+PCAR,ok,,2.44
+PCB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PCB Bancorp (PCB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not fore",2.43
+PCG,ok,,2.48
+PCLA,ok,,2.57
+PCSA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Processa Pharmaceuticals, Inc. (PCSA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class",2.38
+PCT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PureCycle Technologies, Inc. (PCT) reports a cost of revenue (109,313,000) outside the range 0 to revenue (8,355,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div c",2.36
+PCTY,ok,,2.55
+PCVX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Vaxcyte, Inc. (PCVX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">B",2.43
+PCYO,ok,,2.44
+PD,ok,,2.44
+PDC,ok,,2.45
+PDD,ok,,2.44
+PDEX,ok,,2.43
+PDFS,ok,,2.4
+PDLB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ponce Financial Group, Inc. (PDLB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.25
+PDM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Piedmont Realty Trust, Inc. (PDM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.35
+PDSB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PDS Biotechnology Corporation (PDSB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.29
+PDYN,ok,,2.44
+PEB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pebblebrook Hotel Trust (PEB) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.33
+PEBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Peoples Bancorp of North Carolina, Inc. (PEBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income",2.38
+PEBO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Peoples Bancorp Inc. (PEBO) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.39
+PECE,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Peace Acquisition Corp (PECE). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try aga",2.49
+PECO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Phillips Edison &amp; Company, Inc. (PECO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-incom",2.37
+PED,ok,,2.54
+PEG,ok,,2.54
+PEGA,ok,,2.59
+PENG,ok,,2.46
+PENN,ok,,2.48
+PEP,ok,,2.45
+PEPG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PepGen Inc. (PEPG) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Bas",2.39
+PERI,ok,,2.44
+PESI,ok,,2.39
+PETS,ok,,2.44
+PETZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>TDH Holdings, Inc. (PETZ) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.31
+PFAI,ok,,2.48
+PFBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Preferred Bank (PFBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.38
+PFE,ok,,2.43
+PFG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Principal Financial Group, Inc. (PFG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and opera",2.4
+PFIS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Peoples Financial Services Corp. (PFIS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so th",2.38
+PFS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Provident Financial Services, Inc. (PFS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so t",2.28
+PFSA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Profusa, Inc. (PFSA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">B",2.32
+PFSI,ok,,2.41
+PFX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PhenixFIN Corporation (PFX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating incom",2.34
+PFXNZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for PhenixFIN Corporation  5.25% Notes due 2028 (PFXNZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wai",2.35
+PG,ok,,2.45
+PGAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pantages Capital Acquisition Corporation (PGAC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card"">",2.41
+PGC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Peapack-Gladstone Financial Corporation (PGC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income,",2.29
+PGEN,ok,,2.5
+PGNY,ok,,2.51
+PGR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The Progressive Corporation (PGR) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this",2.41
+PGY,ok,,2.58
+PH,ok,,2.38
+PHAR,ok,,2.42
+PHAT,ok,,2.4
+PHIN,ok,,2.45
+PHIO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Phio Pharmaceuticals Corp. (PHIO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.33
+PHM,ok,,2.43
+PHOE,ok,,2.41
+PHOS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>First Phosphate Corp. American Depositary Shares (PHOS) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metri",2.35
+PHR,ok,,2.48
+PHUN,ok,,2.44
+PHVS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pharvaris N.V. (PHVS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">",2.34
+PI,ok,,2.44
+PICS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PicS N.V. (PICS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income, so it ca",2.28
+PII,ok,,2.4
+PIII,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>P3 Health Partners Inc. (PIII) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.4
+PINE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alpine Income Property Trust, Inc. (PINE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.33
+PIPR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Piper Sandler Companies (PIPR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating in",2.33
+PJT,ok,,2.59
+PK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Park Hotels &amp; Resorts Inc. (PK) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.36
+PKBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Parke Bancorp, Inc. (PKBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.35
+PKE,ok,,2.38
+PKG,ok,,2.46
+PKOH,ok,,2.42
+PLAB,ok,,2.57
+PLAY,ok,,2.45
+PLBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Plumas Bancorp (PLBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.27
+PLBL,ok,,2.66
+PLBY,ok,,2.37
+PLCI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Pelican Acquisition II Corporation (PLCI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.29
+PLD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prologis, Inc. (PLD) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this mode",2.31
+PLGO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pelagos Insurance Capital Limit (PLGO) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model",2.57
+PLMK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Plum Acquisition Corp. IV (PLMK) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.29
+PLMR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Palomar Holdings, Inc. (PLMR) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this mod",2.35
+PLOW,ok,,2.49
+PLPC,ok,,2.49
+PLRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pliant Therapeutics, Inc. (PLRX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.34
+PLRZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Polyrizon Ltd. (PLRZ) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">",2.33
+PLSE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pulse Biosciences, Inc. (PLSE) reports a cost of revenue (539,000) outside the range 0 to revenue (350,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metr",2.28
+PLSM,ok,,2.71
+PLTK,ok,,2.38
+PLTR,ok,,2.55
+PLUG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Plug Power Inc. (PLUG) reports a cost of revenue (951,959,000) outside the range 0 to revenue (709,919,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metr",2.32
+PLUR,ok,,2.41
+PLUS,ok,,2.38
+PLUT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Plutus Financial Group Limited (PLUT) reports a cost of revenue (14,884,000) outside the range 0 to revenue (10,439,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><di",2.33
+PLX,ok,,2.41
+PLXS,ok,,2.47
+PLYX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Polaryx Therapeutics, Inc. (PLYX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.38
+PM,ok,,2.54
+PMA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PMA Graphene Technology Group Inc. (PMA) reports a cost of revenue (17,318,493) outside the range 0 to revenue (14,628,290). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid"">",2.36
+PMAX,ok,,2.47
+PMCB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PharmaCyte Biotech, Inc. (PMCB) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.32
+PMEC,ok,,2.55
+PMN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ProMIS Neurosciences, Inc. (PMN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.34
+PMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PennyMac Mortgage Investment Trust (PMT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.35
+PMTR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Perimeter Acquisition Corp. I (PMTR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.37
+PMTS,ok,,2.51
+PMVP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PMV Pharmaceuticals, Inc. (PMVP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.31
+PN,ok,,2.42
+PNBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Patriot National Bancorp, Inc. (PNBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.39
+PNC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The PNC Financial Services Group, Inc. (PNC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income,",2.34
+PNR,ok,,2.39
+PNRG,ok,,2.38
+PNTG,ok,,2.43
+PNW,ok,,2.42
+POCI,ok,,2.55
+PODC,ok,,2.41
+PODD,ok,,2.47
+POET,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>POET Technologies Inc. (POET) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this c",2.39
+POLA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Polar Power, Inc. (POLA) reports a cost of revenue (9,460,000) outside the range 0 to revenue (6,304,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.31
+POLE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Andretti Acquisition Corp. II (POLE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.28
+POM,ok,,2.52
+PONO,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Pono Capital Four, Inc. (PONO). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try ag",2.3
+PONY,ok,,2.46
+POOL,ok,,2.52
+POR,ok,,2.39
+POWB,ok,,2.41
+POWI,ok,,2.42
+POWL,ok,,2.41
+POWW,ok,,2.42
+POWWP,ok,,2.46
+PPBT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Purple Biotech Ltd (PPBT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-lab",2.33
+PPC,ok,,2.48
+PPCB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Propanc Biopharma, Inc. (PPCB) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.23
+PPG,ok,,2.39
+PPHC,ok,,2.45
+PPIH,ok,,2.45
+PPL,ok,,2.47
+PPLI,ok,,2.49
+PPSI,ok,,2.47
+PPTA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Perpetua Resources Corp. (PPTA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.24
+PRAA,ok,,2.53
+PRAX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Praxis Precision Medicines, Inc. (PRAX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.26
+PRCH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Porch Group, Inc. (PRCH) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model do",2.27
+PRCT,ok,,2.65
+PRDO,ok,,2.42
+PRE,ok,,2.44
+PRFX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PRF Technologies Ltd. (PRFX) reports a cost of revenue (70,000) outside the range 0 to revenue (17,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-c",2.29
+PRG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PROG Holdings, Inc. (PRG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compa",2.41
+PRGO,ok,,2.59
+PRGS,ok,,2.41
+PRHI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Presurance Holdings, Inc. (PRHI) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this",2.32
+PRHIZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Presurance Holdings, Inc. (PRHIZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.32
+PRK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Park National Corporation (PRK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.27
+PRKS,ok,,2.6
+PRLB,ok,,2.45
+PRLD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prelude Therapeutics Incorporated (PRLD) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built",2.27
+PRM,ok,,2.4
+PRME,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prime Medicine, Inc. (PRME) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this com",2.5
+PROF,ok,,2.65
+PROK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ProKidney Corp. (PROK) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.",2.5
+PROP,ok,,2.4
+PROV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Provident Financial Holdings, Inc. (PROV) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so",2.39
+PRPL,ok,,2.48
+PRPO,ok,,2.38
+PRQR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ProQR Therapeutics N.V. (PRQR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.26
+PRSO,ok,,2.42
+PRSU,ok,,2.62
+PRTA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prothena Corporation plc (PRTA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.26
+PRTH,ok,,2.45
+PRTS,ok,,2.46
+PRU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prudential Financial, Inc. (PRU) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not fore",2.22
+PRVA,ok,,2.5
+PRZO,ok,,2.86
+PSA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Public Storage (PSA) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this mode",2.28
+PSEC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Prospect Capital Corporation (PSEC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it ca",2.27
+PSFE,ok,,2.35
+PSHG,ok,,2.51
+PSIG,ok,,2.54
+PSIX,ok,,2.46
+PSMT,ok,,2.37
+PSNY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Polestar Automotive Holding UK PLC (PSNY) reports a cost of revenue (4,142,019,000) outside the range 0 to revenue (3,058,109,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric",2.27
+PSQL,ok,,2.39
+PSTL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Postal Realty Trust, Inc. (PSTL) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.18
+PSX,ok,,2.72
+PTAC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Patriot Acquisition Corp. (PTAC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.28
+PTC,ok,,2.38
+PTCT,ok,,2.4
+PTEN,ok,,2.32
+PTGX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Protagonist Therapeutics, Inc. (PTGX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built fo",2.26
+PTLO,ok,,2.55
+PTN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Palatin Technologies, Inc. (PTN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.4
+PTON,ok,,2.37
+PTOR,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Praetorian Acquisition Corp. (PTOR). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.23
+PTRN,ok,,2.65
+PUBM,ok,,2.38
+PULM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pulmatrix, Inc. (PULM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.24
+PUMP,ok,,2.66
+PURR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Hyperliquid Strategies Inc. (PURR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for t",2.33
+PUSA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Powerus Corporation (PUSA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this comp",2.27
+PVLA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Palvella Therapeutics, Inc. (PVLA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.25
+PWCM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PowerCompute, Inc. (PWCM) reports a cost of revenue (12,003,237) outside the range 0 to revenue (8,844,733). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metr",2.34
+PWP,ok,,2.51
+PWR,ok,,2.49
+PWRL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Powerlaw Corp. (PWRL) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income, so",2.43
+PXED,ok,,2.48
+PXLW,ok,,2.43
+PXS,ok,,2.51
+PYPD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>PolyPid Ltd. (PYPD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Ba",2.34
+PYPL,ok,,2.53
+PYXS,ok,,2.57
+PZZA,ok,,2.44
+Q,ok,,2.47
+QADR,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for QDRO Acquisition Corp. (QADR). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try aga",2.26
+QBTS,ok,,2.39
+QCLS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Q/C Technologies, Inc. (QCLS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.68
+QCOM,ok,,2.43
+QCRH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>QCR Holdings, Inc. (QCRH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.25
+QDEL,ok,,2.45
+QFIN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Qfin Holdings, Inc. (QFIN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income",2.41
+QH,ok,,2.47
+QLYS,ok,,2.49
+QMCO,ok,,2.4
+QMLS,ok,,2.52
+QNBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>QNB Corp. (QNBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not forec",2.35
+QNME,ok,,2.48
+QNRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Quoin Pharmaceuticals, Ltd. (QNRX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.31
+QNST,ok,,2.44
+QNT,ok,,2.49
+QNTM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Quantum BioPharma Ltd. (QNTM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.39
+QQQX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Nuveen Nasdaq 100 Dynamic Overwrite Fund (QQQX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating inco",2.25
+QRHC,ok,,2.52
+QS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>QuantumScape Corporation (QS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.33
+QSEA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Quartzsea Acquisition Corporati (QSEA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.29
+QSI,ok,,2.43
+QTEX,ok,,2.43
+QTI,ok,,2.45
+QTRX,ok,,2.47
+QTTB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Q32 Bio Inc. (QTTB) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</d",2.26
+QTWO,ok,,2.4
+QUAD,ok,,2.42
+QUBT,ok,,2.38
+QUCY,ok,,2.47
+QUIK,ok,,2.46
+QUIT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Achieve Life Sciences, Inc. (QUIT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.3
+QUMS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Quantumsphere Acquisition Corporation (QUMS) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><di",2.49
+QURE,ok,,2.59
+QVCG,ok,,2.4
+QXL,ok,,2.37
+RACD,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Research Alliance Corporation IV (RACD). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute a",2.26
+RACV,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Research Alliance Corporation V (RACV). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute an",2.29
+RADX,ok,,2.52
+RAIL,ok,,2.45
+RAIN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rain Enhancement Technologies Holdco, Inc. (RAIN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card",2.36
+RAND,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rand Capital Corporation (RAND) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot",2.33
+RANG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Range Capital Acquisition Corp. (RANG) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.28
+RANI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rani Therapeutics Holdings, Inc. (RANI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built",2.3
+RAPP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rapport Therapeutics, Inc. (RAPP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.28
+RARE,ok,,2.42
+RAVE,ok,,2.51
+RAYA,ok,,2.37
+RBB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RBB Bancorp (RBB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not fore",2.26
+RBBN,ok,,2.47
+RBCAA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Republic Bancorp, Inc. (RBCAA) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.28
+RBKB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rhinebeck Bancorp, Inc. (RBKB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.33
+RBNE,ok,,2.48
+RC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ready Capital Corporation (RC) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.25
+RCAT,ok,,2.38
+RCBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>River City Bank (RCBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.27
+RCEL,ok,,2.38
+RCKT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rocket Pharmaceuticals, Inc. (RCKT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.5
+RCKY,ok,,2.45
+RCL,ok,,2.41
+RCMT,ok,,2.49
+RCON,ok,,2.35
+RCT,ok,,2.38
+RCUS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arcus Biosciences, Inc. (RCUS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.23
+RDAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rising Dragon Acquisition Corp. (RDAC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.47
+RDAG,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Republic Digital Acquisition Company (RDAG). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minu",2.25
+RDCM,ok,,2.37
+RDDT,ok,,2.46
+RDGT,ok,,2.38
+RDHL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RedHill Biopharma Ltd. (RDHL) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.31
+RDI,ok,,2.55
+RDIB,ok,,2.43
+RDN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Radian Group Inc. (RDN) is an insurer (industry: Insurance - Specialty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast",2.32
+RDNT,ok,,2.54
+RDNW,ok,,2.43
+RDVT,ok,,2.49
+RDW,ok,,2.63
+RDWR,ok,,2.47
+RDZN,ok,,2.48
+REA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rare Earths Americas, Inc. (REA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.29
+REAL,ok,,2.54
+REAX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Real REMAX Group Inc. (REAX) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so t",2.27
+REBN,ok,,2.37
+RECT,ok,,2.37
+REF,ok,,2.39
+REFI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Chicago Atlantic Real Estate Finance, Inc. (REFI) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operatin",2.3
+REG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regency Centers Corporation (REG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.37
+REGCO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regency Centers Corporation (REGCO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.42
+REGCP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regency Centers Corporation (REGCP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.35
+REGN,ok,,2.39
+REI,ok,,2.44
+REKR,ok,,2.42
+RELL,ok,,2.55
+RELY,ok,,2.4
+RENT,ok,,2.4
+RENX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RenX Enterprises Corp. (RENX) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.35
+REPL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Replimune Group, Inc. (REPL) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-",2.19
+REPX,ok,,2.46
+RES,ok,,2.4
+RETO,ok,,2.5
+REVB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Revelation Biosciences, Inc. (REVB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.36
+REX,ok,,2.42
+REYN,ok,,2.46
+REZI,ok,,2.46
+RF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regions Financial Corporation (RF) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.3
+RFAI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RF Acquisition Corp II (RFAI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.35
+RFAM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RF Acquisition Corp III (RFAM) has no Total Revenue row in its Yahoo Finance income statement, so the forecast cannot be built. This is common for funds, shells and pre-revenue companies.</div> <div cla",2.36
+RFIL,ok,,2.56
+RGC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regencell Bioscience Holdings Limited (RGC) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div",2.41
+RGCO,ok,,2.56
+RGEN,ok,,2.47
+RGLD,ok,,2.36
+RGNX,ok,,2.41
+RGP,ok,,2.4
+RGR,ok,,2.42
+RGS,ok,,2.43
+RGTI,ok,,2.44
+RH,ok,,2.44
+RHLD,ok,,2.38
+RHP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ryman Hospitality Properties, Inc. (RHP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.31
+RIBB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ribbon Acquisition Corp. (RIBB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.27
+RICK,ok,,2.46
+RIG,ok,,2.5
+RIGL,ok,,2.49
+RILY,ok,,2.5
+RILYG,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for B. Riley Financial, Inc. 7.25% Senior Notes due 2027 (RILYG). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate l",2.25
+RILYL,ok,,2.49
+RILYP,ok,,2.5
+RILYT,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for B. Riley Financial, Inc. 6.00% Senior Notes Due 2028 (RILYT). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate l",2.34
+RILYZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for B. Riley Financial, Inc. 7.50% Senior Notes Due 2027 (RILYZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate l",2.38
+RIME,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Algorhythm Holdings, Inc. (RIME) reports a cost of revenue (5,706,000) outside the range 0 to revenue (4,391,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class",2.42
+RIOT,ok,,2.48
+RITR,ok,,2.49
+RIVN,ok,,2.54
+RJET,ok,,2.62
+RJF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Raymond James Financial, Inc. (RJF) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operati",2.35
+RKDA,ok,,2.44
+RKLB,ok,,2.45
+RKT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rocket Companies, Inc. (RKT) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating inco",2.48
+RKTO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rocket One Inc. (RKTO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.47
+RL,ok,,2.51
+RLAY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Relay Therapeutics, Inc. (RLAY) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.28
+RLGT,ok,,2.52
+RLJ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RLJ Lodging Trust (RLJ) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this m",2.28
+RLMD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Relmada Therapeutics, Inc. (RLMD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.29
+RM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Regional Management Corp. (RM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating in",2.35
+RMBI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Richmond Mutual Bancorporation, Inc. (RMBI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, s",2.23
+RMBS,ok,,2.44
+RMCF,ok,,2.44
+RMCO,ok,,2.49
+RMD,ok,,2.4
+RMIX,ok,,2.37
+RML,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Resolution Minerals Ltd (RML) has no Total Revenue row in its Yahoo Finance income statement, so the forecast cannot be built. This is common for funds, shells and pre-revenue companies.</div> <div clas",2.28
+RMNI,ok,,2.45
+RMR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The RMR Group Inc. (RMR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.28
+RMSG,ok,,2.4
+RMTI,ok,,2.46
+RMTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Remix Therapeutics, Inc. (RMTX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.26
+RNA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atrium Therapeutics, Inc. (RNA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.28
+RNAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cartesian Therapeutics, Inc. (RNAC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for",2.37
+RNAQ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rainier Acquisition Corporation (RNAQ) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.27
+RNAZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>TransCode Therapeutics, Inc. (RNAZ) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.33
+RNGR,ok,,2.69
+RNGT,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Range Capital Acquisition Corp II (RNGT). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.28
+RNST,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Renasant Corporation (RNST) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.26
+RNTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rein Therapeutics Inc. (RNTX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.49
+RNTZ,ok,,2.42
+RNW,ok,,2.39
+RNXT,ok,,2.34
+ROAD,ok,,2.42
+ROC,ok,,2.4
+ROCK,ok,,2.4
+ROG,ok,,2.46
+ROIV,ok,,2.42
+ROK,ok,,2.53
+ROL,ok,,2.43
+ROMA,ok,,2.44
+ROOT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Root, Inc. (ROOT) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.25
+ROP,ok,,2.53
+ROST,ok,,2.44
+RPAY,ok,,2.43
+RPC,ok,,2.36
+RPD,ok,,2.36
+RPGL,ok,,2.45
+RPRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Royalty Pharma plc (RPRX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compa",2.39
+RR,ok,,2.46
+RRBI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Red River Bancshares, Inc. (RRBI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mod",2.28
+RREV,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for RRE Ventures Acquisition Corp. (RREV). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.26
+RRGB,ok,,2.38
+RRR,ok,,2.35
+RSG,ok,,2.39
+RSI,ok,,2.4
+RSSS,ok,,2.42
+RSVR,ok,,2.41
+RTAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Renatus Tactical Acquisition Corp I (RTAC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div",2.25
+RTB,ok,,2.41
+RTSN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Retension Pharmaceuticals, Inc. (RTSN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.27
+RTX,ok,,2.41
+RUBI,ok,,2.57
+RUM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>RUM Group Inc. (RUM) reports a cost of revenue (107,383,833) outside the range 0 to revenue (100,622,320). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.23
+RUN,ok,,2.38
+RUSHA,ok,,2.44
+RUSHB,ok,,2.42
+RVLV,ok,,2.4
+RVMD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Revolution Medicines, Inc. (RVMD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.36
+RVSB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Riverview Bancorp, Inc. (RVSB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.31
+RVSN,ok,,2.62
+RVTY,ok,,2.38
+RWAY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Runway Growth Finance Corp. (RWAY) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it can",2.33
+RWAYI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Runway Growth Finance Corp. (RWAYI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.27
+RWAYL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for MSCI ACWI exAU/CONSUMER GRTR US (RWAYL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute a",2.59
+RWAYM,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Runway Growth Finance Corp. 7.75% Notes Due 2031 (RWAYM). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit",2.38
+RWT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Redwood Trust, Inc. (RWT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.39
+RXO,ok,,2.42
+RXRX,ok,,2.43
+RXST,ok,,2.41
+RXT,ok,,2.47
+RYAAY,ok,,2.46
+RYAM,ok,,2.51
+RYM,ok,,2.43
+RYOJ,ok,,2.41
+RYTM,ok,,2.48
+RYZ,ok,,2.44
+RZAI,ok,,2.59
+RZLT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Rezolute, Inc. (RZLT) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">",2.37
+RZLV,ok,,2.44
+SAAQ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Space Asset Acquisition Corp. (SAAQ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.26
+SABR,ok,,2.43
+SABS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SAB Biotherapeutics, Inc. (SABS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.36
+SAEN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Genenta Science S.p.A. (SAEN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.4
+SAFE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Safehold Inc. (SAFE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this mode",2.32
+SAFT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Safety Insurance Group, Inc. (SAFT) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so th",2.28
+SAGT,ok,,2.41
+SAH,ok,,2.42
+SAIA,ok,,2.51
+SAIC,ok,,2.45
+SAIH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SAIHEAT Limited (SAIH) reports a cost of revenue (6,868,000) outside the range 0 to revenue (4,522,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-c",2.36
+SAIL,ok,,2.41
+SAIQ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>WISeSat.Space Holdings Corp. (SAIQ) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for",2.39
+SAM,ok,,2.41
+SAMG,ok,,2.5
+SANA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sana Biotechnology, Inc. (SANA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.4
+SANG,ok,,2.41
+SANM,ok,,2.4
+SATA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Strive, Inc. (SATA) reports a cost of revenue (14,002,000) outside the range 0 to revenue (3,650,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-car",2.25
+SATL,ok,,2.6
+SATS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Strive, Inc. (SATS) reports a cost of revenue (14,002,000) outside the range 0 to revenue (3,650,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-car",2.29
+SB,ok,,2.39
+SBAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SBA Communications Corporation (SBAC) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income lay",2.3
+SBC,ok,,2.54
+SBCF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Seacoast Banking Corporation of Florida (SBCF) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income",2.3
+SBET,ok,,2.45
+SBFG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SB Financial Group, Inc. (SBFG) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.42
+SBFM,ok,,2.53
+SBGI,ok,,2.49
+SBH,ok,,2.44
+SBLK,ok,,2.45
+SBMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Silver Bow Mining Corp. (SBMT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.31
+SBRA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sabra Health Care REIT, Inc. (SBRA) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.36
+SBSI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Southside Bancshares, Inc. (SBSI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mod",2.31
+SBUX,ok,,2.54
+SCAG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Scage Future (SCAG) reports a cost of revenue (11,835,751) outside the range 0 to revenue (11,122,585). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-ca",2.44
+SCAT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Southern Cross Acquisition II Corp (SCAT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div c",2.26
+SCHL,ok,,2.38
+SCHW,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The Charles Schwab Corporation (SCHW) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and opera",2.48
+SCII,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for SC II Acquisition Corp. (SCII). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try ag",2.33
+SCL,ok,,2.49
+SCLX,ok,,2.54
+SCNI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Scinai Immunotherapeutics Ltd. (SCNI) reports a cost of revenue (3,963,000) outside the range 0 to revenue (1,311,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div",2.37
+SCNX,ok,,2.57
+SCOR,ok,,2.48
+SCPQ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Social Commerce Partners Corporation (SCPQ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minu",2.3
+SCQC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for SPACCircle Acquisition Corp. (SCQC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.28
+SCSC,ok,,2.39
+SCTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Scribe Therapeutics Inc. (SCTX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.26
+SCWO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>374Water Inc. (SCWO) reports a cost of revenue (2,566,421) outside the range 0 to revenue (215,037). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""",2.5
+SCYX,ok,,2.38
+SCZM,ok,,2.55
+SD,ok,,2.45
+SDA,ok,,2.41
+SDGR,ok,,2.44
+SDHI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Siddhi Acquisition Corp. (SDHI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.31
+SDOT,ok,,2.43
+SDRL,ok,,2.53
+SEAT,ok,,2.41
+SEDG,ok,,2.4
+SEED,ok,,2.43
+SEER,ok,,2.47
+SEG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Seaport Entertainment Group Inc. (SEG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income la",2.35
+SEGG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sports Entertainment Gaming Global Corporation (SEGG) reports a cost of revenue (774,823) outside the range 0 to revenue (559,590). The cost ratio cannot be used for a forecast.</div> <div class=""metric",2.21
+SEI,ok,,2.52
+SEIC,ok,,2.46
+SELF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Global Self Storage, Inc. (SELF) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.31
+SENEA,ok,,2.5
+SENEB,ok,,2.42
+SENS,ok,,2.51
+SEPN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Septerna, Inc. (SEPN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.<",2.34
+SERA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sera Prognostics, Inc. (SERA) reports a cost of revenue (164,000) outside the range 0 to revenue (81,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.28
+SERV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Serve Robotics Inc. (SERV) reports a cost of revenue (18,033,000) outside the range 0 to revenue (2,651,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""met",2.53
+SEV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aptera Motors Corp. (SEV) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-lab",2.22
+SEVN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Seven Hills Realty Trust (SEVN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, s",2.23
+SEZL,ok,,2.51
+SFBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sound Financial Bancorp, Inc. (SFBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.34
+SFBS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ServisFirst Bancshares, Inc. (SFBS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this m",2.32
+SFD,ok,,2.61
+SFHG,ok,,2.51
+SFIX,ok,,2.6
+SFL,ok,,2.54
+SFM,ok,,2.46
+SFNC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Simmons First National Corporation (SFNC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so",2.41
+SFST,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Southern First Bancshares, Inc. (SFST) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so thi",2.32
+SFWL,ok,,2.4
+SG,ok,,2.47
+SGA,ok,,2.51
+SGC,ok,,2.45
+SGHC,ok,,2.42
+SGHT,ok,,2.46
+SGLD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Scorpio Gold Corporation (SGLD) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.46
+SGLY,ok,,2.43
+SGML,ok,,2.41
+SGMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sagimet Biosciences Inc. (SGMT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.37
+SGP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SpyGlass Pharma, Inc. (SGP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-l",2.39
+SGRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sangrix Inc. (SGRX) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Ba",2.33
+SGRY,ok,,2.36
+SHAK,ok,,2.42
+SHAZ,ok,,2.39
+SHBI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Shore Bancshares, Inc. (SHBI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model d",2.35
+SHC,ok,,2.53
+SHEN,ok,,2.51
+SHIM,ok,,2.5
+SHIP,ok,,2.47
+SHLS,ok,,2.46
+SHMD,ok,,2.45
+SHO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sunstone Hotel Investors, Inc. (SHO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layo",2.29
+SHOE,ok,,2.38
+SHOO,ok,,2.42
+SHOP,ok,,2.48
+SHOT,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for RMG ML Sports Holdings (SHOT). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try aga",2.24
+SHPH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Shuttle Pharmaceuticals Holdings, Inc. (SHPH) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><d",2.32
+SHW,ok,,2.61
+SI,ok,,2.4
+SIBN,ok,,2.48
+SIDU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sidus Space, Inc. (SIDU) reports a cost of revenue (9,076,445) outside the range 0 to revenue (3,383,878). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.31
+SIEB,ok,,2.37
+SIFY,ok,,2.37
+SIG,ok,,2.44
+SIGA,ok,,2.41
+SIGI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Selective Insurance Group, Inc. (SIGI) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so",2.27
+SIGIP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Selective Insurance Group, Inc. (SIGIP) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, s",2.52
+SILC,ok,,2.41
+SILO,ok,,2.5
+SIMA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SIM Acquisition Corp. I (SIMA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.29
+SIMO,ok,,2.54
+SINT,ok,,2.35
+SION,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sionna Therapeutics, Inc. (SION) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.53
+SIRI,ok,,2.44
+SITM,ok,,2.36
+SJ,ok,,2.34
+SJM,ok,,2.44
+SKHY,ok,,2.41
+SKIN,ok,,2.39
+SKT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Tanger Inc. (SKT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this model d",2.27
+SKWD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Skyward Specialty Insurance Group, Inc. (SKWD) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income la",2.17
+SKY,ok,,2.45
+SKYA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SkyAI, Inc. (SKYA) reports a cost of revenue (617,445) outside the range 0 to revenue (204,120). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""><di",2.31
+SKYD,ok,,2.44
+SKYE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Skye Bioscience, Inc. (SKYE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-",2.25
+SKYH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sky Harbour Group Corporation (SKYH) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layo",2.25
+SKYQ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sky Quarry Inc. (SKYQ) reports a cost of revenue (15,589,637) outside the range 0 to revenue (12,491,089). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.57
+SKYW,ok,,2.38
+SKYX,ok,,2.55
+SLAB,ok,,2.47
+SLB,ok,,2.41
+SLBT,ok,,2.48
+SLDB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Solid Biosciences Inc. (SLDB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.31
+SLDE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Slide Insurance Holdings, Inc. (SLDE) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so",2.22
+SLDP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Solid Power, Inc. (SLDP) reports a cost of revenue (20,649,000) outside the range 0 to revenue (17,913,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metr",2.49
+SLG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SL Green Realty Corp. (SLG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so th",2.34
+SLGB,ok,,2.42
+SLGL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sol-Gel Technologies Ltd. (SLGL) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for thi",2.32
+SLM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SLM Corporation (SLM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income, so",2.25
+SLMBP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SLM Corporation (SLMBP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income, s",2.48
+SLMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Solmate Infrastructure Public Limited Company (SLMT) reports a cost of revenue (316,119,294) outside the range 0 to revenue (5,057,980). The cost ratio cannot be used for a forecast.</div> <div class=""m",2.29
+SLN,ok,,2.46
+SLNG,ok,,2.47
+SLNH,ok,,2.39
+SLNHP,ok,,2.42
+SLRC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SLR Investment Corp. (SLRC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot be",2.24
+SLS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SELLAS Life Sciences Group, Inc. (SLS) reports no revenue in FY2023. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div clas",2.29
+SLSN,ok,,2.63
+SLTE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Slate Medicines, Inc. (SLTE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-",2.35
+SLVM,ok,,2.37
+SLXN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Silexion Therapeutics Corp (SLXN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.31
+SM,ok,,2.41
+SMA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SmartStop Self Storage REIT, Inc. (SMA) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income l",2.21
+SMBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Southern Missouri Bancorp, Inc. (SMBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so thi",2.27
+SMBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SmartFinancial, Inc. (SMBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.35
+SMC,ok,,2.47
+SMCI,ok,,2.35
+SMCIP,ok,,2.41
+SMHI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SEACOR Marine Holdings Inc. (SMHI) reports a cost of revenue (230,045,000) outside the range 0 to revenue (227,832,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div",2.29
+SMID,ok,,2.55
+SMMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Summit Therapeutics Inc. (SMMT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.31
+SMP,ok,,2.37
+SMPL,ok,,2.32
+SMR,ok,,2.43
+SMRT,ok,,2.4
+SMSI,ok,,2.49
+SMTC,ok,,2.32
+SMTI,ok,,2.35
+SMTK,ok,,2.49
+SMX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SMX (Security Matters) Public Limited Company (SMX) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-ca",2.22
+SMXT,ok,,2.42
+SN,ok,,2.36
+SNA,ok,,2.43
+SNAL,ok,,2.34
+SND,ok,,2.41
+SNDA,ok,,2.45
+SNDK,ok,,2.43
+SNDL,ok,,2.42
+SNDX,ok,,2.42
+SNES,ok,,2.33
+SNEX,ok,,2.51
+SNFCA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Security National Financial Corporation (SNFCA) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this mode",2.27
+SNGX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Soligenix, Inc. (SNGX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.22
+SNOA,ok,,2.38
+SNPS,ok,,2.43
+SNT,ok,,2.4
+SNTG,ok,,2.34
+SNTI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Senti Biosciences Holdings, Inc. (SNTI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built",2.19
+SNWV,ok,,2.4
+SNY,ok,,2.48
+SO,ok,,2.35
+SOC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sable Offshore Corp. (SOC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-la",2.28
+SOCA,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Solarius Capital Acquisition Corp. (SOCA). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.92
+SOFI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SoFi Technologies, Inc. (SOFI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating in",2.32
+SOGP,ok,,2.47
+SOHU,ok,,2.54
+SOLS,ok,,2.37
+SOLV,ok,,2.38
+SONM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>DNA X, Inc. (SONM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Bas",2.3
+SONO,ok,,2.51
+SOPH,ok,,2.31
+SORA,ok,,2.35
+SORN,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Soren Acquisition Corp. (SORN). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try ag",2.35
+SOTK,ok,,2.46
+SOUN,ok,,2.43
+SOWG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sow Good Inc. (SOWG) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">B",2.31
+SPAI,ok,,2.33
+SPB,ok,,2.68
+SPCB,ok,,2.41
+SPCE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Virgin Galactic Holdings, Inc. (SPCE) reports a cost of revenue (72,769,000) outside the range 0 to revenue (1,544,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div",2.35
+SPCX,ok,,2.42
+SPEG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Silver Pegasus Acquisition Corp. (SPEG) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.28
+SPFI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>South Plains Financial, Inc. (SPFI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this m",2.23
+SPG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Simon Property Group, Inc. (SPG) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.53
+SPGI,ok,,2.49
+SPHL,ok,,2.37
+SPHR,ok,,2.46
+SPIR,ok,,2.45
+SPNT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SiriusPoint Ltd. (SPNT) is an insurer (industry: Insurance - Reinsurance). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not foreca",2.27
+SPOK,ok,,2.38
+SPPL,ok,,2.51
+SPRB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Spruce Biosciences, Inc. (SPRB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.27
+SPRC,ok,,2.46
+SPRO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Spero Therapeutics, Inc. (SPRO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.31
+SPRY,ok,,2.46
+SPSC,ok,,2.44
+SPT,ok,,2.5
+SPTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Seaport Therapeutics, Inc. (SPTX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.23
+SPWH,ok,,2.46
+SPWR,ok,,2.46
+SQFT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Presidio Property Trust, Inc. (SQFT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layo",2.71
+SQFTP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Presidio Property Trust, Inc. (SQFTP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income lay",2.25
+SR,ok,,2.33
+SRAD,ok,,2.4
+SRBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>SR Bancorp, Inc. (SRBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does no",2.27
+SRCE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>1st Source Corporation (SRCE) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model d",2.45
+SRE,ok,,2.8
+SRI,ok,,2.35
+SRPT,ok,,2.29
+SRRK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Scholar Rock Holding Corporation (SRRK) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.26
+SRTA,ok,,2.44
+SRTM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Stratum Holdings Corp. (SRTM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.31
+SRTS,ok,,2.37
+SRZN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Surrozen, Inc. (SRZN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.<",2.49
+SSAC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for SPACSphere Acquisition Corp. (SSAC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.3
+SSBI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Summit State Bank (SSBI) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does n",2.28
+SSEA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Starry Sea Acquisition Corp (SSEA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.23
+SSII,ok,,2.71
+SSM,ok,,2.37
+SSMR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sunshine Silver Mining &amp; Refining Company (SSMR) reports a cost of revenue (1,192,730) outside the range 0 to revenue (501,293). The cost ratio cannot be used for a forecast.</div> <div class=""metri",2.22
+SSNC,ok,,2.34
+SSP,ok,,2.36
+SSRM,ok,,2.44
+SSTK,ok,,2.33
+SSYS,ok,,2.31
+STAA,ok,,2.63
+STAK,ok,,2.37
+STBA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>S&amp;T Bancorp, Inc. (STBA) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.22
+STC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Stewart Information Services Corporation (STC) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income la",2.38
+STE,ok,,2.5
+STEP,ok,,2.47
+STEX,ok,,2.46
+STFS,ok,,2.38
+STGW,ok,,2.39
+STHO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Star Holdings (STHO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this mode",2.38
+STI,ok,,2.4
+STIM,ok,,2.39
+STKE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sol Strategies Inc. (STKE) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this comp",2.31
+STKH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Steakholder Foods Ltd. (STKH) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.22
+STKS,ok,,2.64
+STLD,ok,,2.46
+STLN,ok,,2.47
+STNE,ok,,2.48
+STNG,ok,,2.45
+STOK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Stoke Therapeutics, Inc. (STOK) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.33
+STRA,ok,,2.44
+STRC,ok,,2.35
+STRD,ok,,2.36
+STRF,ok,,2.52
