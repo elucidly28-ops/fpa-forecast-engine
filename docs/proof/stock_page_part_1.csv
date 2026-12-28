@@ -1,0 +1,801 @@
+ticker,status,error_text,seconds
+A,ok,,3.12
+AACG,ok,,2.72
+AACI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Armada Acquisition Corp. III (AACI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.59
+AACO,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Abony Acquisition Corp. I (AACO). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.55
+AACP,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Apogee Acquisition Corp (AACP). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try ag",2.59
+AADX,ok,,2.7
+AAL,ok,,2.78
+AAME,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlantic American Corporation (AAME) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.59
+AAMI,ok,,2.8
+AAOI,ok,,2.75
+AAON,ok,,2.78
+AAP,ok,,2.76
+AAPG,ok,,2.76
+AAPL,ok,,2.68
+AARD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aardvark Therapeutics, Inc. (AARD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.61
+AASE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Agassi Sports Entertainment Corp. (AASE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cl",2.54
+AAT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Assets Trust, Inc. (AAT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.58
+AATD,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Serapha Bio, Inc. (AATD). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try again.</",2.7
+ABAT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Battery Technology Company (ABAT) reports a cost of revenue (24,830,966) outside the range 0 to revenue (21,741,726). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid",2.51
+ABBV,ok,,2.77
+ABCB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ameris Bancorp (ABCB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.65
+ABCL,ok,,2.74
+ABEO,ok,,2.8
+ABG,ok,,2.75
+ABLV,ok,,2.68
+ABM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ABM Industries Incorporated (ABM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating",2.59
+ABNB,ok,,2.75
+ABOS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Acumen Pharmaceuticals, Inc. (ABOS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.5
+ABR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arbor Realty Trust, Inc. (ABR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.53
+ABSI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Absci Corporation (ABSI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compan",2.61
+ABT,ok,,2.77
+ABTC,ok,,2.73
+ABTS,ok,,2.77
+ABUS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arbutus Biopharma Corporation (ABUS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for",2.72
+ABVC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ABVC BioPharma, Inc. (ABVC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-l",2.54
+ABVX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ABIVAX Société Anonyme (ABVX) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.54
+ABX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Abacus Global Management, Inc. (ABX) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.49
+ACAA,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Averin Capital Acquisition Corp. (ACAA). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute a",2.5
+ACAD,ok,,2.75
+ACB,ok,,2.75
+ACCL,ok,,2.69
+ACCO,ok,,2.76
+ACCV,ok,,2.67
+ACDC,ok,,2.72
+ACEL,ok,,2.77
+ACET,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adicet Bio, Inc. (ACET) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label",2.55
+ACFN,ok,,2.89
+ACGC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for ACP Holdings Acquisition Corp. (ACGC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.69
+ACGL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arch Capital Group Ltd. (ACGL) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.69
+ACGLN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arch Capital Group Ltd. (ACGLN) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does no",2.8
+ACGLO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arch Capital Group Ltd. (ACGLO) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does no",2.74
+ACHC,ok,,2.81
+ACHR,ok,,2.85
+ACIC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Coastal Insurance Corporation (ACIC) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income lay",2.7
+ACIU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AC Immune SA (ACIU) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</d",2.67
+ACIW,ok,,2.81
+ACLS,ok,,2.9
+ACMR,ok,,2.91
+ACN,ok,,3.13
+ACNB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ACNB Corporation (ACNB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does no",2.67
+ACNT,ok,,2.88
+ACOG,ok,,2.86
+ACON,ok,,2.88
+ACR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ACRES Commercial Realty Corp. (ACR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.73
+ACRE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ares Commercial Real Estate Corporation (ACRE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-i",2.69
+ACRS,ok,,3.03
+ACRV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Acrivon Therapeutics, Inc. (ACRV) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.69
+ACT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Enact Holdings, Inc. (ACT) is an insurer (industry: Insurance - Specialty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forec",2.73
+ACTG,ok,,2.86
+ACTU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Actuate Therapeutics, Inc. Common stock (ACTU) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><",2.7
+ACU,ok,,2.87
+ACXP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Acurx Pharmaceuticals, Inc. (ACXP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.75
+ADAC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for American Drive Acquisition Company (ADAC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.79
+ADAG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adagene Inc. (ADAG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</d",2.67
+ADAM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adamas Trust, Inc. (ADAM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.79
+ADAMG,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Adamas Trust, Inc. (ADAMG). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try again.",2.69
+ADAMH,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Adamas Trust, Inc. (ADAMH). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try again.",2.76
+ADAMI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for New York Mortgage Trust, Inc. 9.125% Senior Notes Due 2029 (ADAMI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance",2.59
+ADAMK,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Adamas Trust, Inc. 9.600% Senior Notes Due 2031 (ADAMK). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit;",2.6
+ADAML,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adamas Trust, Inc. (ADAML) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.79
+ADAMM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adamas Trust, Inc. (ADAMM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.68
+ADAMN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adamas Trust, Inc. (ADAMN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.73
+ADAMO,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Adamas Trust, Inc. 9.250% Senior Notes Due 2031 (ADAMO). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit;",2.62
+ADAMZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adamas Trust, Inc. (ADAMZ) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.68
+ADBE,ok,,2.84
+ADBT,ok,,2.89
+ADCT,ok,,2.83
+ADEA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adeia Inc. (ADEA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</div",2.82
+ADGM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adagio Medical Holdings, Inc. (ADGM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.7
+ADI,ok,,2.94
+ADIG,ok,,2.86
+ADM,ok,,2.88
+ADMA,ok,,2.86
+ADNT,ok,,2.82
+ADP,ok,,2.87
+ADPT,ok,,2.82
+ADRO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>CHINOOK THERAPEUTICS INC (ADRO) is not a common stock (Yahoo Finance type: NONE). This model only covers operating companies.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-l",2.82
+ADRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ADARx Pharmaceuticals, Inc. (ADRX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for t",2.68
+ADSE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ADS-TEC Energy PLC (ADSE) reports a cost of revenue (47,843,000) outside the range 0 to revenue (31,559,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""met",2.77
+ADSK,ok,,2.85
+ADTN,ok,,2.87
+ADUR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aduro Clean Technologies Inc. (ADUR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for",2.66
+ADUS,ok,,2.97
+ADV,ok,,2.84
+ADVB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Advanced Biomed Inc. (ADVB) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this com",2.76
+ADXN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Addex Therapeutics Ltd (ADXN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this c",2.73
+AEAQ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Activate Energy Acquisition Corp. (AEAQ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.77
+AEBI,ok,,2.86
+AEC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Anfield Energy Inc. (AEC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-lab",2.77
+AEE,ok,,2.99
+AEHL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Antelope Enterprise Holdings Limited (AEHL) reports a cost of revenue (98,899,000) outside the range 0 to revenue (98,773,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-gri",2.69
+AEHR,ok,,2.83
+AEI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alset Inc. (AEI) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this model do",2.68
+AEIS,ok,,2.92
+AEMD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aethlon Medical, Inc. (AEMD) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-",2.69
+AENT,ok,,2.89
+AEO,ok,,2.84
+AEP,ok,,2.84
+AERT,ok,,2.83
+AESI,ok,,2.89
+AESP,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Aeon Acquisition I Corp. (AESP). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try a",2.67
+AETR,ok,,2.95
+AEVA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aeva Technologies, Inc. (AEVA) reports a cost of revenue (18,739,000) outside the range 0 to revenue (18,079,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class",2.66
+AEYE,ok,,2.81
+AFCG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Advanced Flower Capital Inc. (AFCG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operati",2.67
+AFL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aflac Incorporated (AFL) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast it.",2.74
+AFRI,ok,,2.86
+AFRM,ok,,2.92
+AFYA,ok,,2.88
+AGCC,ok,,2.93
+AGEN,ok,,2.93
+AGIO,ok,,2.88
+AGL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>agilon health, inc. (AGL) reports a cost of revenue (6,092,597,000) outside the range 0 to revenue (5,932,576,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div clas",2.6
+AGLT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Agility Robotics, Inc. (AGLT) reports a cost of revenue (4,473,234) outside the range 0 to revenue (1,781,967). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""m",2.65
+AGM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Federal Agricultural Mortgage Corporation (AGM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue",2.61
+AGMB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AgomAb Therapeutics NV (AGMB) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.7
+AGMH,ok,,2.79
+AGNC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNC) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so t",2.66
+AGNCL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCL) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.67
+AGNCM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCM) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.6
+AGNCN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.63
+AGNCO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.66
+AGNCP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.68
+AGNCZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNC Investment Corp. (AGNCZ) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.67
+AGNT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AGNT, Inc (AGNT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this model do",2.76
+AGPU,ok,,2.69
+AGRZ,ok,,2.89
+AGX,ok,,2.9
+AGXI,ok,,2.81
+AGYS,ok,,2.87
+AHCO,ok,,2.85
+AHG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Akso Health Group (AHG) reports a cost of revenue (13,843,219) outside the range 0 to revenue (13,831,904). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metri",2.75
+AHMA,ok,,3.45
+AHRT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AH REALTY TRUST INC (AHRT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.75
+AI,ok,,2.89
+AIAI,ok,,2.82
+AIBZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bitzero Holdings Inc. (AIBZ) reports a cost of revenue (25,189,175) outside the range 0 to revenue (24,895,690). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""",2.77
+AIDX,ok,,2.9
+AIFA,ok,,2.9
+AIFC,ok,,2.8
+AIFF,ok,,2.92
+AIFU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AIFU Inc. (AIFU) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast it.</div>",2.72
+AIG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American International Group, Inc. (AIG) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this mode",2.64
+AII,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Integrity Insurance Group, Inc. (AII) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income la",2.65
+AIIO,ok,,2.75
+AIIR,ok,,2.83
+AIMD,ok,,2.87
+AIN,ok,,2.88
+AIOK,ok,,2.73
+AIOS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AIOS Tech Inc. (AIOS) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">",2.66
+AIOT,ok,,2.85
+AIP,ok,,2.81
+AIR,ok,,2.94
+AIRE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>reAlpha Tech Corp. (AIRE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.58
+AIRG,ok,,2.74
+AIRJ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AirJoule Technologies Corporation (AIRJ) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cl",2.57
+AIRO,ok,,2.85
+AIRS,ok,,2.85
+AIRT,ok,,2.89
+AIRTP,ok,,2.85
+AISP,ok,,2.85
+AIXI,ok,,2.75
+AIZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Assurant, Inc. (AIZ) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does n",2.63
+AJG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arthur J. Gallagher &amp; Co. (AJG) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.55
+AKAM,ok,,2.86
+AKAN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Akanda Corp. (AKAN) reports a cost of revenue (414,098) outside the range 0 to revenue (258,075). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""><d",2.71
+AKBA,ok,,2.88
+AKE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AKERO THERAPEUTICS CVR (AKE) is not a common stock (Yahoo Finance type: NONE). This model only covers operating companies.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-labe",2.78
+AKR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Acadia Realty Trust (AKR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.78
+AKTS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aktis Oncology, Inc. (AKTS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this com",2.83
+AKTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Akari Therapeutics, Plc (AKTX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.72
+ALAB,ok,,2.91
+ALAR,ok,,2.82
+ALB,ok,,2.92
+ALCO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alico, Inc. (ALCO) reports a cost of revenue (236,260,000) outside the range 0 to revenue (44,066,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-ca",2.77
+ALDX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aldeyra Therapeutics, Inc. (ALDX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.73
+ALEC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alector, Inc. (ALEC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</",2.81
+ALF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Centurion Acquisition Corp. (ALF) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.68
+ALG,ok,,2.88
+ALGM,ok,,2.95
+ALGN,ok,,2.79
+ALGS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aligos Therapeutics, Inc. (ALGS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for thi",2.68
+ALGT,ok,,3.0
+ALH,ok,,2.89
+ALHC,ok,,2.92
+ALIT,ok,,2.96
+ALKS,ok,,2.93
+ALKT,ok,,2.86
+ALL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The Allstate Corporation (ALL) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this mo",2.66
+ALLE,ok,,2.9
+ALLO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Allogene Therapeutics, Inc. (ALLO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.81
+ALLR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Allarity Therapeutics, Inc. (ALLR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for t",2.83
+ALLT,ok,,2.92
+ALM,ok,,3.02
+ALMR,ok,,2.98
+ALMS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alumis Inc. (ALMS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</di",2.7
+ALMU,ok,,2.82
+ALNT,ok,,2.95
+ALNY,ok,,2.97
+ALOV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aldabra 4 Liquidity Opportunity Vehicle, Inc. (ALOV) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-c",2.67
+ALOY,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for REalloys Inc. (ALOY). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try again.</div>",2.75
+ALP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alpha Compute Corp (ALP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compan",2.71
+ALPS,ok,,2.86
+ALPX,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Alpex Acquisition Corporation (ALPX). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.73
+ALRM,ok,,2.91
+ALRS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alerus Financial Corporation (ALRS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this m",2.75
+ALT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Altimmune, Inc. (ALT) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.<",2.84
+ALTG,ok,,3.12
+ALTI,ok,,2.95
+ALTO,ok,,2.89
+ALVO,ok,,2.81
+ALX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alexander&#x27;s, Inc. (ALX) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so t",2.77
+ALXO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ALX Oncology Holdings Inc. (ALXO) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.75
+ALZN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alzamend Neuro, Inc. (ALZN) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-l",2.86
+AMAC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for AMR Resources Acquisition Corp (AMAC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.77
+AMAL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Amalgamated Financial Corp. (AMAL) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.79
+AMAN,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Amanat Acquisition Corp (AMAN). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try ag",2.8
+AMAT,ok,,2.95
+AMBA,ok,,2.78
+AMBP,ok,,2.77
+AMBQ,ok,,2.87
+AMBR,ok,,2.77
+AMC,ok,,2.78
+AMCI,ok,,2.9
+AMCR,ok,,2.86
+AMCX,ok,,2.79
+AMD,ok,,2.77
+AME,ok,,2.78
+AMGN,ok,,2.78
+AMIX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Autonomix Medical, Inc. (AMIX) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.67
+AMKR,ok,,2.8
+AMLX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Amylyx Pharmaceuticals, Inc. (AMLX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.62
+AMN,ok,,2.86
+AMOD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alpha Modus Holdings, Inc. (AMOD) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for th",2.72
+AMP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ameriprise Financial, Inc. (AMP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Expense. The forecast needs revenue, cost of revenue and operating income, so it cann",2.64
+AMPG,ok,,2.72
+AMPH,ok,,2.77
+AMPL,ok,,2.83
+AMPX,ok,,2.74
+AMPY,ok,,2.74
+AMR,ok,,2.7
+AMRC,ok,,4.52
+AMRN,ok,,2.81
+AMRO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Amaero Inc. (AMRO) reports a cost of revenue (5,278,963) outside the range 0 to revenue (3,812,978). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""",3.43
+AMRX,ok,,2.85
+AMSC,ok,,2.81
+AMSF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AMERISAFE, Inc. (AMSF) is an insurer (industry: Insurance - Specialty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast",2.63
+AMSS,ok,,2.82
+AMST,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Amesite Inc. (AMST) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</d",2.73
+AMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Tower Corporation (AMT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.68
+AMTB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Amerant Bancorp Inc. (AMTB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.72
+AMTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aemetis, Inc. (AMTX) reports a cost of revenue (208,749,000) outside the range 0 to revenue (197,626,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric",2.56
+AMWL,ok,,2.81
+AMZN,ok,,2.98
+ANAB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AnaptysBio, Inc. (ANAB) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company",2.66
+ANDE,ok,,2.89
+ANET,ok,,2.83
+ANF,ok,,3.63
+ANGH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Anghami Inc. (ANGH) reports a cost of revenue (124,557,665) outside the range 0 to revenue (99,304,526). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-c",2.71
+ANGI,ok,,2.87
+ANGO,ok,,2.95
+ANGX,ok,,2.88
+ANIK,ok,,2.79
+ANIP,ok,,2.78
+ANIX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Anixa Biosciences, Inc. (ANIX) reports no revenue in FY2024. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.62
+ANL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Adlai Nortye Group Ltd. (ANL) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this c",2.62
+ANNA,ok,,2.76
+ANNX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Annexon, Inc. (ANNX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">B",2.59
+ANPA,ok,,2.77
+ANRO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alto Neuroscience, Inc. (ANRO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.59
+ANT,ok,,2.71
+ANTA,ok,,2.72
+ANTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AN2 Therapeutics, Inc. (ANTX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.67
+AOMC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for American Ocean Minerals Corpora (AOMC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute an",2.66
+AOMR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Angel Oak Mortgage REIT, Inc. (AOMR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layo",2.52
+AON,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aon plc (AON) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast it.</div> <di",2.69
+AORT,ok,,2.75
+AOS,ok,,2.7
+AOSL,ok,,2.81
+AOUT,ok,,2.83
+AP,ok,,2.71
+APA,ok,,2.76
+APAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>StoneBridge Acquisition II Corporation (APAC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><d",2.54
+APAM,ok,,2.77
+APC,ok,,2.72
+APD,ok,,2.78
+APEI,ok,,2.7
+APH,ok,,2.76
+API,ok,,2.81
+APLD,ok,,2.8
+APLE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Apple Hospitality REIT, Inc. (APLE) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.54
+APLM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Apollomics, Inc. (APLM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company",2.57
+APMC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for AmperCap Acquisition Company (APMC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.5
+APMD,ok,,2.72
+APO,ok,,2.69
+APOG,ok,,2.72
+APP,ok,,2.71
+APPF,ok,,2.83
+APPN,ok,,2.72
+APPS,ok,,2.74
+APRE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aprea Therapeutics, Inc. (APRE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.56
+APTV,ok,,2.74
+APUR,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Aperture AC (APUR). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try again.</div> <",2.53
+APVO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aptevo Therapeutics Inc. (APVO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.53
+APWC,ok,,2.69
+APXC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Apex Critical Metals Corp. (APXC) reports no revenue in FY2023. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.62
+APXT,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Apex Treasury Corporation (APXT). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.67
+APYX,ok,,2.76
+AQB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AquaBounty Technologies, Inc. (AQB) reports a cost of revenue (15,281,635) outside the range 0 to revenue (2,472,659). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div c",2.49
+AQMS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aqua Metals, Inc. (AQMS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-labe",2.6
+AQST,ok,,2.74
+ARAI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arrive AI Inc. (ARAI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.<",2.53
+ARAY,ok,,2.72
+ARBB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ARB IOT Group Limited (ARBB) reports a cost of revenue (244,797,704) outside the range 0 to revenue (235,368,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class",2.54
+ARBE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arbe Robotics Ltd. (ARBE) reports a cost of revenue (1,828,000) outside the range 0 to revenue (1,026,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metri",2.52
+ARBK,ok,,2.68
+ARCB,ok,,2.77
+ARCC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ares Capital Corporation (ARCC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot",2.6
+ARCI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Archimedes Tech SPAC Partners III Co. (ARCI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a min",2.62
+ARCL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for ARC Group Acquisition I Corp (ARCL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.56
+ARCT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arcturus Therapeutics Holdings Inc. (ARCT) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be bui",2.63
+ARDT,ok,,2.75
+ARDX,ok,,2.77
+AREC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Resources Corporation (AREC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class",2.57
+ARES,ok,,2.93
+ARGX,ok,,2.67
+ARHS,ok,,2.78
+ARKO,ok,,2.72
+ARKR,ok,,2.77
+ARL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Realty Investors, Inc. (ARL) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income lay",2.61
+ARLO,ok,,2.69
+ARLP,ok,,2.79
+ARM,ok,,2.71
+AROC,ok,,2.7
+AROW,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arrow Financial Corporation (AROW) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.65
+ARQ,ok,,2.69
+ARQQ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arqit Quantum Inc. (ARQQ) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating income,",2.55
+ARQT,ok,,2.73
+ARR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ARMOUR Residential REIT, Inc. (ARR) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layou",2.5
+ARRY,ok,,2.73
+ARTC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Art Technology Acquisition Corp. (ARTC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute a",2.51
+ARTL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Artelo Biosciences, Inc. (ARTL) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.54
+ARTNA,ok,,2.84
+ARTV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Artiva Biotherapeutics, Inc. (ARTV) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.56
+ARTW,ok,,2.76
+ARVN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Arvinas, Inc. (ARVN) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</",2.61
+ARWR,ok,,2.79
+ARX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Accelerant Holdings (ARX) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not forecast i",2.53
+ARXS,ok,,2.71
+ASAN,ok,,2.75
+ASB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Associated Banc-Corp (ASB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.54
+ASBH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Savings Bank, National Association (ASBH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating in",2.55
+ASBP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aspire-Lakewood Holdings, Inc. (ASBP) reports a cost of revenue (6,318) outside the range 0 to revenue (6,202). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""m",2.61
+ASC,ok,,2.71
+ASH,ok,,2.8
+ASIC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ategrity Specialty Insurance Co (ASIC) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so",2.51
+ASIX,ok,,2.8
+ASLE,ok,,2.72
+ASMB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Assembly Biosciences, Inc. (ASMB) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for th",2.61
+ASML,ok,,2.69
+ASND,ok,,2.72
+ASO,ok,,2.74
+ASPE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aspen Neuroscience, Inc. (ASPE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.55
+ASPI,ok,,2.73
+ASPN,ok,,2.76
+ASPS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Altisource Portfolio Solutions S.A. (ASPS) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-incom",2.64
+ASPSZ,ok,,2.77
+ASRV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>AmeriServ Financial, Inc. (ASRV) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mode",2.59
+ASST,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Strive, Inc. (ASST) reports a cost of revenue (14,002,000) outside the range 0 to revenue (3,650,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-car",2.73
+ASTC,ok,,2.75
+ASTE,ok,,2.73
+ASTH,ok,,2.71
+ASTI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ascent Solar Technologies, Inc (ASTI) reports a cost of revenue (196,332) outside the range 0 to revenue (76,773). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class",2.56
+ASTL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Algoma Steel Group Inc. (ASTL) reports a cost of revenue (2,750,500,000) outside the range 0 to revenue (2,085,700,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div",2.6
+ASTS,ok,,2.78
+ASUR,ok,,2.7
+ASYS,ok,,2.75
+ATAT,ok,,2.74
+ATCX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlas Critical Minerals Corporation (ATCX) reports a cost of revenue (151,922) outside the range 0 to revenue (92,491). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div",2.53
+ATEC,ok,,2.79
+ATEN,ok,,2.71
+ATER,ok,,2.86
+ATEX,ok,,2.8
+ATGL,ok,,2.69
+ATHE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Alterity Therapeutics Limited (ATHE) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.59
+ATHR,ok,,2.72
+ATLC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlanticus Holdings Corporation (ATLC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and oper",2.54
+ATLCP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlanticus Holdings Corporation (ATLCP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and ope",2.51
+ATLCZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Atlanticus Holdings Corporation 9.25% Senior Notes due 2029 (ATLCZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance",2.6
+ATLO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Ames National Corporation (ATLO) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mode",2.64
+ATLQ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Atlantic Acquisition Corp I (ATLQ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and tr",2.73
+ATLX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlas Lithium Corporation (ATLX) reports a cost of revenue (151,922) outside the range 0 to revenue (92,491). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""met",2.64
+ATMU,ok,,2.78
+ATNI,ok,,2.71
+ATO,ok,,2.74
+ATOM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atomera Incorporated (ATOM) reports a cost of revenue (321,000) outside the range 0 to revenue (65,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-c",2.63
+ATOS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atossa Therapeutics, Inc. (ATOS) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.54
+ATPC,ok,,2.71
+ATRA,ok,,2.72
+ATRC,ok,,2.67
+ATRO,ok,,2.8
+ATTO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Attovia Therapeutics, Inc. (ATTO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for th",2.6
+ATTT,ok,,2.84
+ATXG,ok,,2.7
+ATYR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>aTyr Pharma, Inc. (ATYR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compan",2.59
+AUB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atlantic Union Bankshares Corporation (AUB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, s",2.57
+AUBN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Auburn National Bancorporation, Inc. (AUBN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, s",2.75
+AUC,ok,,2.67
+AUDC,ok,,2.7
+AUGO,ok,,2.77
+AUID,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>authID Inc. (AUID) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this company.</di",2.58
+AUPH,ok,,2.74
+AUR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aurora Innovation, Inc. (AUR) reports a cost of revenue (17,000,000) outside the range 0 to revenue (3,000,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""",2.56
+AURA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aura Biosciences, Inc. (AURA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric",2.65
+AURE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Aurelion Inc. (AURE) reports a cost of revenue (4,108,717) outside the range 0 to revenue (1,785,569). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-car",2.54
+AUTL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Autolus Therapeutics plc (AUTL) reports a cost of revenue (96,369,000) outside the range 0 to revenue (75,388,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div clas",2.52
+AUUD,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Auddia Inc. (AUUD) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Bas",2.51
+AVA,ok,,2.68
+AVAH,ok,,2.73
+AVAT,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Avalanche Treasury Corporation (AVAT). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.6
+AVAV,ok,,2.8
+AVBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Avidia Bancorp, Inc. (AVBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.52
+AVBH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Avidbank Holdings, Inc. (AVBH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.71
+AVBP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ArriVent BioPharma, Inc. (AVBP) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.61
+AVEX,ok,,2.68
+AVGO,ok,,2.71
+AVIR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Atea Pharmaceuticals, Inc. (AVIR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.54
+AVLN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Avalyn Pharma Inc. (AVLN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-lab",2.66
+AVNT,ok,,2.77
+AVNW,ok,,2.76
+AVO,ok,,2.66
+AVPT,ok,,2.77
+AVR,ok,,2.69
+AVRX,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Avere Therapeutics, Inc. (AVRX). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try a",2.63
+AVT,ok,,2.74
+AVTX,ok,,2.71
+AVX,ok,,2.74
+AVXL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Anavex Life Sciences Corp. (AVXL) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.52
+AVY,ok,,2.8
+AVZO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Avenzo Therapeutics, Inc. (AVZO) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.62
+AWK,ok,,2.72
+AWR,ok,,2.77
+AWRE,ok,,2.76
+AX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Axos Financial, Inc. (AX) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.52
+AXG,ok,,2.69
+AXGN,ok,,2.77
+AXIN,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Axiom Intelligence Acquisition Corp 1 (AXIN). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a min",2.55
+AXNX,ok,,2.66
+AXON,ok,,2.83
+AXP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>American Express Company (AXP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operating in",2.49
+AXSM,ok,,2.69
+AXTI,ok,,2.78
+AYA,ok,,2.76
+AZ,ok,,2.76
+AZI,ok,,2.7
+AZIO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Azio AI Holdings, Inc. (AZIO) reports a cost of revenue (19,137,380) outside the range 0 to revenue (5,939,008). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""",2.64
+AZO,ok,,2.81
+AZR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Azora Therapeutics, Inc. (AZR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.56
+AZTA,ok,,5.05
+AZZ,ok,,2.69
+BA,ok,,2.76
+BAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank of America Corporation (BAC) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.57
+BACC,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Blue Acquisition Corp. (BACC). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try aga",2.58
+BAER,ok,,2.64
+BAFN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BayFirst Financial Corp. (BAFN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.58
+BALL,ok,,2.79
+BALY,ok,,2.83
+BANC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Banc of California, Inc. (BANC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.87
+BAND,ok,,2.71
+BANF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BancFirst Corporation (BANF) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.57
+BANFP,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for BFC Capital Trust II PFD TR 7.20% (BANFP). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.53
+BANL,ok,,3.4
+BANR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Banner Corporation (BANR) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.62
+BANX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>ArrowMark Financial Corp. (BANX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it canno",2.63
+BAOS,ok,,2.67
+BATRA,ok,,2.67
+BATRK,ok,,2.71
+BAX,ok,,2.73
+BBAI,ok,,2.74
+BBCI,ok,,2.74
+BBCP,ok,,2.79
+BBGI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Beasley Broadcast Group, Inc. (BBGI) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for",2.52
+BBIO,ok,,2.77
+BBLG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bone Biologics Corporation (BBLG) reports no revenue in FY2022. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.55
+BBNX,ok,,2.77
+BBOT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BridgeBio Oncology Therapeutics, Inc. (BBOT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><di",2.56
+BBSI,ok,,2.76
+BBT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Beacon Financial Corporation (BBT) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.6
+BBTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bambusa Therapeutics, Inc. (BBTX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""me",2.63
+BBUC,ok,,2.73
+BBW,ok,,2.72
+BBY,ok,,2.7
+BCAL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>California BanCorp (BCAL) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.59
+BCAX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bicara Therapeutics Inc. (BCAX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.55
+BCBP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BCB Bancorp, Inc. (BCBP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does n",2.58
+BCC,ok,,2.84
+BCDA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BioCardia, Inc. (BCDA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.56
+BCG,ok,,2.72
+BCIC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BCP Investment Corp. (BCIC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot be",2.6
+BCML,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BayCom Corp (BCML) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not for",2.58
+BCO,ok,,2.78
+BCPC,ok,,2.88
+BCRX,ok,,2.76
+BCTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BriaCell Therapeutics Corp. (BCTX) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.58
+BCTXL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for BriaCell Therapeutics Corp. (BCTXL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.59
+BCTXZ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BriaCell Therapeutics Corp. (BCTXZ) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.64
+BCYC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bicycle Therapeutics plc (BCYC) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.63
+BDAI,ok,,2.71
+BDC,ok,,2.69
+BDCI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BTC Development Corp. (BDCI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-",2.63
+BDMD,ok,,2.75
+BDN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brandywine Realty Trust (BDN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so",2.7
+BDRX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Biodexa Pharmaceuticals Plc (BDRX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.55
+BDSX,ok,,2.67
+BDTX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Black Diamond Therapeutics, Inc. (BDTX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built",2.59
+BDX,ok,,2.72
+BE,ok,,2.7
+BEAG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bold Eagle Acquisition Corp. (BEAG) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""",2.55
+BEAM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Beam Therapeutics Inc. (BEAM) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this c",2.57
+BEAT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>HeartBeam, Inc. (BEAT) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.5
+BEEM,ok,,2.74
+BEEP,ok,,2.7
+BELFA,ok,,2.69
+BELFB,ok,,2.8
+BEN,ok,,2.73
+BENF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Beneficient (BENF) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Bas",2.55
+BETA,ok,,2.8
+BETR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Better Home &amp; Finance Holding Company (BETR) reports a cost of revenue (231,569,000) outside the range 0 to revenue (164,872,000). The cost ratio cannot be used for a forecast.</div> <div class=""met",2.65
+BF-B,ok,,2.66
+BFC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank First Corporation (BFC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.65
+BFH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bread Financial Holdings, Inc. (BFH) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and operat",2.58
+BFLY,ok,,2.76
+BFRG,ok,,2.76
+BFRI,ok,,2.75
+BFS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Saul Centers, Inc. (BFS) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this",2.52
+BFST,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Business First Bancshares, Inc. (BFST) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so thi",2.61
+BG,ok,,2.73
+BGC,ok,,2.77
+BGDE,ok,,2.67
+BGIN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bgin Blockchain Limited (BGIN) reports a cost of revenue (142,988,309) outside the range 0 to revenue (67,395,903). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div clas",2.6
+BGL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blue Gold Limited (BGL) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label",2.69
+BGLC,ok,,2.77
+BGM,ok,,2.75
+BGMS,ok,,2.74
+BGS,ok,,2.84
+BH,ok,,2.7
+BH-A,ok,,2.73
+BHAI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Bhav Acquisition Corp II (BHAI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try a",2.49
+BHAV,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for BHAV Acquisition Corp (BHAV). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try agai",2.56
+BHB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bar Harbor Bankshares (BHB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model doe",2.63
+BHE,ok,,2.81
+BHF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brighthouse Financial, Inc. (BHF) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not for",2.57
+BHFAL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Brighthouse Financial, Inc. (BHFAL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and t",2.7
+BHFAM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brighthouse Financial, Inc. (BHFAM) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not f",2.69
+BHFAN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brighthouse Financial, Inc. (BHFAN) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not f",2.58
+BHFAO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brighthouse Financial, Inc. (BHFAO) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not f",2.52
+BHFAP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brighthouse Financial, Inc. (BHFAP) is an insurer (industry: Insurance - Life). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not f",2.6
+BHRB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Burke &amp; Herbert Financial Services Corp. (BHRB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating i",2.59
+BHST,ok,,2.72
+BHVN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Biohaven Ltd. (BHVN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">B",2.48
+BIAF,ok,,2.83
+BID,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Tribeca Strategic Acquisition Corp. (BID). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute",2.58
+BIDU,ok,,2.75
+BIIB,ok,,2.79
+BILI,ok,,2.7
+BIOA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BioAge Labs, Inc. (BIOA) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this compan",2.52
+BIOT,ok,,2.7
+BIOX,ok,,2.68
+BIP,ok,,2.83
+BIRD,ok,,2.75
+BIVI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BioVie Inc. (BIVI) reports no revenue in FY2026. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label"">Bas",2.6
+BIXI,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Bitcoin Infrastructure Acquisition Corp Ltd. (BIXI). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wai",2.57
+BIYA,ok,,2.83
+BJDX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bluejay Diagnostics, Inc. (BJDX) reports no revenue in FY2023. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.56
+BJRI,ok,,2.76
+BKD,ok,,2.77
+BKE,ok,,2.79
+BKKT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bakkt, Inc. (BKKT) reports a cost of revenue (2,404,162,000) outside the range 0 to revenue (2,335,243,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metr",2.6
+BKNG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Booking Holdings Inc. (BKNG) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this co",2.5
+BKR,ok,,2.75
+BKSY,ok,,2.79
+BKTI,ok,,2.79
+BKU,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BankUnited, Inc. (BKU) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.63
+BKV,ok,,2.7
+BKYI,ok,,2.71
+BL,ok,,2.8
+BLBD,ok,,2.76
+BLDP,ok,,2.73
+BLIN,ok,,2.75
+BLIV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BeLive Holdings (BLIV) reports a cost of revenue (765,619) outside the range 0 to revenue (757,159). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""",2.56
+BLK,ok,,2.78
+BLKB,ok,,2.75
+BLLN,ok,,2.75
+BLMN,ok,,2.75
+BLND,ok,,2.75
+BLNE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Beeline Holdings, Inc. (BLNE) reports a cost of revenue (11,876,000) outside the range 0 to revenue (7,770,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""",2.58
+BLNK,ok,,2.7
+BLRK,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Bluerock Acquisition Corp. (BLRK). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.5
+BLRX,ok,,2.66
+BLSM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BlossomHill Therapeutics, Inc. (BLSM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class",2.54
+BLTE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Belite Bio, Inc (BLTE) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-label""",2.6
+BLUW,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blue Water Acquisition Corp. III (BLUW) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.49
+BLX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bladex Inc. (BLX) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not fore",2.57
+BLZE,ok,,2.7
+BLZR,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Trailblazer Acquisition Corp. (BLZR). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.57
+BMBL,ok,,2.68
+BMEA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Biomea Fusion, Inc. (BMEA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-la",2.55
+BMGL,ok,,2.78
+BMHL,ok,,2.8
+BMI,ok,,2.67
+BMM,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blue Moon Metals Inc. (BMM) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-l",2.59
+BMMX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Black Mammoth Metals Corporation (BMMX) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.67
+BMR,ok,,2.8
+BMRA,ok,,2.73
+BMRC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank of Marin Bancorp (BMRC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.56
+BMRN,ok,,2.71
+BMY,ok,,2.79
+BNAI,ok,,2.66
+BNC,ok,,2.77
+BNCWZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for BNB Standard Corporation (BNCWZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.64
+BNED,ok,,2.69
+BNGO,ok,,2.66
+BNKK,ok,,2.73
+BNL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Broadstone Net Lease, Inc. (BNL) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.55
+BNR,ok,,2.76
+BNTC,ok,,2.74
+BNTX,ok,,2.68
+BNY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The Bank of New York Mellon Corporation (BNY) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating inco",2.53
+BOBS,ok,,2.78
+BOC,ok,,2.68
+BODI,ok,,2.68
+BOF,ok,,2.68
+BOH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank of Hawaii Corporation (BOH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mode",2.53
+BOKF,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BOK Financial Corporation (BOKF) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mode",2.61
+BOLT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bolt Biotherapeutics, Inc. (BOLT) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for th",2.62
+BON,ok,,2.72
+BOOM,ok,,2.76
+BOOT,ok,,2.82
+BORR,ok,,2.78
+BOSC,ok,,2.72
+BOT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Robostrategy, Inc. (BOT) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot be bui",2.58
+BOTJ,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank of the James Financial Group, Inc. (BOTJ) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income",2.55
+BOX,ok,,2.77
+BOXL,ok,,2.68
+BPAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blueport Acquisition Ltd (BPAC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metr",2.61
+BPOP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Popular, Inc. (BPOP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not f",2.63
+BPOPM,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Popular Capital Trust II PFD GTD 6.125% (BPOPM). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a",2.6
+BPRN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Princeton Bancorp, Inc. (BPRN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.6
+BPYPM,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Brookfield Property Preferred L.P. (BPYPM). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minut",2.55
+BPYPN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brookfield Property Partners L.P. (BPYPN) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.56
+BPYPO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brookfield Property Partners L.P. (BPYPO) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.53
+BPYPP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brookfield Property Partners L.P. (BPYPP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income",2.53
+BR,ok,,2.79
+BRAI,ok,,2.72
+BRBI,ok,,2.8
+BRBR,ok,,2.82
+BRBS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blue Ridge Bankshares, Inc. (BRBS) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.57
+BRCB,ok,,2.8
+BRCC,ok,,2.81
+BREZ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Breeze Acquisition Corp. II (BREZ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and tr",2.51
+BRFH,ok,,2.65
+BRID,ok,,2.84
+BRK-B,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Berkshire Hathaway Inc. (BRK-B) is an insurer (industry: Insurance - Diversified). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does no",2.55
+BRKH,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Burtech Acquisition Corp II (BRKH). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and tr",2.58
+BRKR,ok,,2.74
+BRKRP,ok,,2.79
+BRLS,ok,,2.81
+BRLT,ok,,2.75
+BRNX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BrenX Ltd. (BRNX) reports a cost of revenue (3,596,000) outside the range 0 to revenue (387,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card""><d",2.64
+BRO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Brown &amp; Brown, Inc. (BRO) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not foreca",2.71
+BRRK,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Bluerock Acquisition Corp. II (BRRK). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and",2.56
+BRSL,ok,,2.86
+BRSP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BrightSpire Capital, Inc. (BRSP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout,",2.66
+BRT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BRT Apartments Corp. (BRT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so thi",2.68
+BRTM,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for B&amp;R Technology Merger Corp. (BRTM). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute an",2.69
+BRTX,ok,,2.88
+BRUN,ok,,2.78
+BRVE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Braveheart Bio, Inc. (BRVE) has no Total Revenue row in its Yahoo Finance income statement, so the forecast cannot be built. This is common for funds, shells and pre-revenue companies.</div> <div class=",2.73
+BRZE,ok,,2.89
+BSAA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BEST SPAC I Acquisition Corp. (BSAA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=",2.73
+BSBK,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bogota Financial Corp. (BSBK) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model d",2.74
+BSEM,ok,,2.82
+BSET,ok,,2.81
+BSIN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Big Sky Industrial Inc. (BSIN) reports a cost of revenue (9,379,000) outside the range 0 to revenue (7,353,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""",2.85
+BSP,ok,,3.01
+BSRR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Sierra Bancorp (BSRR) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.65
+BSVN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bank7 Corp. (BSVN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not for",2.64
+BSX,ok,,2.93
+BSY,ok,,2.86
+BTBD,ok,,2.8
+BTBT,ok,,2.9
+BTCS,ok,,2.94
+BTCT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BTC Digital Ltd. (BTCT) reports a cost of revenue (17,200,000) outside the range 0 to revenue (14,041,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metri",2.65
+BTDR,ok,,2.87
+BTGO,ok,,2.83
+BTLN,ok,,2.82
+BTMD,ok,,2.93
+BTOC,ok,,2.82
+BTQ,ok,,2.9
+BTSG,ok,,2.83
+BTTC,ok,,2.86
+BTU,ok,,2.91
+BULL,ok,,2.94
+BUR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Burford Capital Limited (BUR) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot b",2.66
+BUSE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>First Busey Corporation (BUSE) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.66
+BUSEP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>First Busey Corporation (BUSEP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.73
+BUUU,ok,,2.88
+BV,ok,,2.86
+BVC,ok,,2.89
+BVFL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BV Financial, Inc. (BVFL) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.77
+BVS,ok,,2.86
+BW,ok,,2.85
+BWAY,ok,,2.89
+BWB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bridgewater Bancshares, Inc. (BWB) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.71
+BWBBP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bridgewater Bancshares, Inc. (BWBBP) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.73
+BWEN,ok,,2.85
+BWFG,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Bankwell Financial Group, Inc. (BWFG) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.69
+BWIN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>The Baldwin Insurance Group, Inc. (BWIN) is an insurer (industry: Insurance Brokers). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does",2.69
+BX,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blackstone Inc. (BX) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income. The forecast needs revenue, cost of revenue and operating income, so it cannot be built f",2.72
+BXBL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Boxabl Inc. (BXBL) reports a cost of revenue (17,314,000) outside the range 0 to revenue (1,514,000). The cost ratio cannot be used for a forecast.</div> <div class=""metric-grid""><div class=""metric-card",2.74
+BXC,ok,,2.83
+BXDC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blackstone Digital Infrastructure Trust Inc. (BXDC) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operat",2.66
+BXMT,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Blackstone Mortgage Trust, Inc. (BXMT) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income la",2.67
+BXP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BXP, Inc. (BXP) is a real estate company or REIT (sector: Real Estate). REIT statements use funds from operations and property gains, not a cost-of-revenue and operating-income layout, so this model doe",2.64
+BY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Byline Bancorp, Inc. (BY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does",2.73
+BYAH,ok,,2.81
+BYFC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Broadway Financial Corporation (BYFC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this",2.66
+BYND,ok,,2.82
+BYRN,ok,,2.79
+BYSI,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>BeyondSpring Inc. (BYSI) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-labe",2.62
+BZ,ok,,2.82
+BZAI,ok,,2.91
+BZFD,ok,,2.87
+BZUN,ok,,2.8
+C,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Citigroup Inc. (C) is a bank or lender (industry: Banks - Diversified). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model does not",2.64
+CAAS,ok,,2.83
+CABA,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cabaletta Bio, Inc. (CABA) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-la",2.6
+CABR,ok,,2.81
+CAC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Camden National Corporation (CAC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mod",2.72
+CACC,ok,,2.76
+CADL,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Candel Therapeutics, Inc. (CADL) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""met",2.66
+CAE,ok,,2.87
+CAES,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cantor Equity Partners VII, Inc. (CAES) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div cla",2.65
+CAH,ok,,3.01
+CAI,ok,,2.82
+CAII,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Collective Acquisition Corp. II (CAII). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute an",2.71
+CAKE,ok,,2.82
+CAL,ok,,2.94
+CALC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>CalciMedica, Inc. (CALC) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metric-labe",2.68
+CALM,ok,,2.87
+CALX,ok,,2.86
+CALY,ok,,2.82
+CAMP,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>CAMP4 THERAPEUTICS CORPORATION (CAMP) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built fo",2.73
+CAMT,ok,,2.82
+CAN,ok,,2.94
+CAPN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cayson Acquisition Corp (CAPN) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""metri",2.72
+CAPR,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Capricor Therapeutics, Inc. (CAPR) reports no revenue in FY2025. A revenue forecast is not meaningful for a company with no revenue.</div> <div class=""metric-grid""><div class=""metric-card""><div class=""m",2.76
+CAPS,ok,,2.82
+CAQ,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Cambridge Acquisition Corp. (CAQ). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.68
+CAR,ok,,2.88
+CARE,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Carter Bankshares, Inc. (CARE) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.75
+CARG,ok,,2.84
+CARL,ok,,2.83
+CARR,ok,,2.97
+CARS,ok,,3.0
+CART,ok,,2.85
+CASH,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Pathward Financial, Inc. (CASH) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.74
+CASK,ok,,2.88
+CASS,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cass Information Systems, Inc. (CASS) is missing these income statement rows on Yahoo Finance: Cost Of Revenue, Operating Income, Operating Expense. The forecast needs revenue, cost of revenue and opera",2.77
+CAST,ok,,2.93
+CASY,ok,,2.84
+CAT,ok,,2.8
+CATL,clear,"clear message: not forecast by the stock model: Yahoo Finance returned no usable income statement rows for Catalyst Acquisition Corp. (CATL). This can be a SPAC, shell or fund with no statements, a delisted or renamed ticker, or a temporary Yahoo Finance rate limit; wait a minute and try",2.61
+CATY,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Cathay General Bancorp (CATY) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model d",2.78
+CB,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Chubb Limited (CB) is an insurer (industry: Insurance - Property &amp; Casualty). Insurers report premiums, claims and reserves, not a cost-of-revenue and operating-income layout, so this model does not",2.75
+CBAN,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Colony Bankcorp, Inc. (CBAN) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model do",2.68
+CBAT,ok,,2.81
+CBC,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Central Bancompany, Inc. (CBC) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this model",2.64
+CBFV,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>CB Financial Services, Inc. (CBFV) is a bank or lender (industry: Banks - Regional). Banks report net interest income and credit provisions, not revenue, cost of revenue and operating income, so this mo",2.65
+CBIO,clear,"clear message: not forecast by the stock model: not forecast by the stock model</span>Crescent Biopharma, Inc. (CBIO) is missing these income statement rows on Yahoo Finance: Cost Of Revenue. The forecast needs revenue, cost of revenue and operating income, so it cannot be built for this",2.75
