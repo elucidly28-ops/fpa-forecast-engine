@@ -60,16 +60,24 @@ jobs:
           git add "$f"
           if git diff --cached --quiet; then
             echo "no changes for part ${{ matrix.part }}"
-          else
-            for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main || true
-              if git commit -m "Add stock page part ${{ matrix.part }} proof CSV"; then
-                if git push origin HEAD:main; then
-                  break
-                fi
-              fi
-              sleep 10
-            done
+            exit 0
+          fi
+          sleep $((RANDOM % 5))
+          pushed=0
+          for attempt in $(seq 1 12); do
+            git pull --rebase origin main || true
+            if ! git diff --cached --quiet; then
+              git commit -m "Add stock page part ${{ matrix.part }} proof CSV" || true
+            fi
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            sleep $((attempt * 3))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "ERROR: could not push part ${{ matrix.part }}" >&2
+            exit 1
           fi
 
   join:
@@ -131,14 +139,21 @@ jobs:
           git add docs/proof/stock_page_all_tickers.csv
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main || true
-              if git commit -m "Add stock page all-ticker proof CSV"; then
-                if git push origin HEAD:main; then
-                  break
-                fi
-              fi
-              sleep 10
-            done
+            exit 0
+          fi
+          pushed=0
+          for attempt in $(seq 1 12); do
+            git pull --rebase origin main || true
+            if ! git diff --cached --quiet; then
+              git commit -m "Add stock page all-ticker proof CSV" || true
+            fi
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            sleep $((attempt * 3))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "ERROR: could not push joined proof CSV" >&2
+            exit 1
           fi
