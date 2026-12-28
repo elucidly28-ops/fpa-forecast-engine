@@ -7,9 +7,32 @@ permissions:
   contents: write
 
 jobs:
-  full-run:
+  parts:
+    name: stock-page-part-${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: 1
+            start: 0
+            end: 800
+          - part: 2
+            start: 800
+            end: 1600
+          - part: 3
+            start: 1600
+            end: 2400
+          - part: 4
+            start: 2400
+            end: 3200
+          - part: 5
+            start: 3200
+            end: 4000
+          - part: 6
+            start: 4000
+            end: 4800
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,18 +42,103 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
-      - name: run stock page for all tickers
+      - name: run stock page part
         run: |
           python tools/test_all_stock_pages.py \
+            --start ${{ matrix.start }} \
+            --end ${{ matrix.end }} \
             --batch-size 200 \
-            --out docs/proof/stock_page_all_tickers.csv \
-            --resume .cache/stock_page_resume.json
-      - name: commit proof csv
+            --timeout 60 \
+            --out docs/proof/stock_page_part_${{ matrix.part }}.csv \
+            --resume .cache/stock_page_part_${{ matrix.part }}.resume.json
+      - name: commit part csv
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          f="docs/proof/stock_page_part_${{ matrix.part }}.csv"
+          git add "$f"
+          if git diff --cached --quiet; then
+            echo "no changes for part ${{ matrix.part }}"
+          else
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || true
+              if git commit -m "Add stock page part ${{ matrix.part }} proof CSV"; then
+                if git push origin HEAD:main; then
+                  break
+                fi
+              fi
+              sleep 10
+            done
+          fi
+
+  join:
+    name: join-stock-page-proof
+    needs: parts
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: join part files
+        run: |
+          python - <<'PY'
+          import csv
+          import os
+
+          fields = ["ticker", "status", "error_text", "seconds"]
+          rows = {}
+          missing = []
+          for part in range(1, 7):
+              path = f"docs/proof/stock_page_part_{part}.csv"
+              if not os.path.exists(path):
+                  missing.append(part)
+                  continue
+              with open(path, newline="", encoding="utf-8") as fh:
+                  for row in csv.DictReader(fh):
+                      rows[row["ticker"]] = {key: row.get(key, "") for key in fields}
+
+          out = "docs/proof/stock_page_all_tickers.csv"
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          with open(out, "w", newline="", encoding="utf-8") as fh:
+              writer = csv.DictWriter(fh, fieldnames=fields)
+              writer.writeheader()
+              for ticker in sorted(rows):
+                  writer.writerow(rows[ticker])
+
+          ok = sum(1 for row in rows.values() if row["status"] == "ok")
+          clear = sum(1 for row in rows.values() if row["status"] == "clear")
+          errors = [row for row in rows.values() if row["status"] == "error"]
+          print(f"tested: {len(rows)}")
+          print(f"ok: {ok}")
+          print(f"clear: {clear}")
+          print(f"errors: {len(errors)}")
+          if missing:
+              print(f"missing parts: {missing}")
+          if errors:
+              print("first errors:")
+              for row in errors[:20]:
+                  print(" ", row["ticker"], row["error_text"][:200])
+          raise SystemExit(1 if (errors or missing) else 0)
+          PY
+      - name: commit joined proof csv
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/proof/stock_page_all_tickers.csv
-          if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "Add stock page all-ticker proof CSV"
-            git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || true
+              if git commit -m "Add stock page all-ticker proof CSV"; then
+                if git push origin HEAD:main; then
+                  break
+                fi
+              fi
+              sleep 10
+            done
           fi
