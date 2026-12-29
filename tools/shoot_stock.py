@@ -173,21 +173,24 @@ def main():
 
         # 2. stock_1440_cash.jpg : MSFT, new cash flow and runway view
         page = open_msft_page(browser, 1440, 1000)
-        page.get_by_text("Cash flow and runway", exact=False).first.wait_for(timeout=60000)
-        scroll_until_found(page, "Cash flow and runway", -60)
-        time.sleep(2)
+        cash_loc = page.get_by_text("Cash flow and runway", exact=False).first
+        cash_loc.wait_for(timeout=60000)
+        cash_loc.scroll_into_view_if_needed()
+        time.sleep(3)
         shoot(page, "stock_1440_cash.jpg")
         page.close()
 
         # 3. stock_1440_memo.jpg : MSFT, board memo section
         page = open_msft_page(browser, 1440, 1000)
-        page.get_by_text("One-page board memo", exact=False).first.wait_for(timeout=60000)
-        scroll_until_found(page, "One-page board memo", -60)
-        time.sleep(2)
+        memo_loc = page.get_by_text("One-page board memo", exact=False).first
+        memo_loc.wait_for(timeout=60000)
+        memo_loc.scroll_into_view_if_needed()
+        time.sleep(3)
         shoot(page, "stock_1440_memo.jpg")
         page.close()
 
         # 4. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
+        page = open_msft_page(browser, 1440, 1000)
         page = open_msft_page(browser, 390, 844)
         page.evaluate("window.scrollTo(0,0)")
         time.sleep(2)
