@@ -136,6 +136,26 @@ elif _stock_result is not None and _stock_result.model is not None:
         unsafe_allow_html=True,
     )
 
+    _heavy_key = f"stock_heavy_{_stock_fin.ticker}"
+    _show_heavy = st.toggle(
+        "Show heavy views (run the 2,000-draw Monte Carlo)",
+        value=bool(st.session_state.get(_heavy_key, False)),
+        key=_heavy_key,
+        help=(
+            "Off keeps the stock page fast: charts and tables render without the simulation. "
+            "On loads the full model with the Monte Carlo range."
+        ),
+    )
+    _industry_preset = _stock_views.get("industry_preset") or ""
+    if _industry_preset:
+        st.markdown(
+            '<div class="note">Suggested business type for this company: '
+            f"<strong>{html_lib.escape(stock_engine.fpa.DRIVER_PRESETS[_industry_preset]['label'])}</strong>. "
+            "The stock model stays on reported financials; the preset is available for the "
+            "sample driver model when no company is picked.</div>",
+            unsafe_allow_html=True,
+        )
+
     _base_sum = _stock_model.summary.loc["Base"]
     _lever_label = stock_engine.tornado_labels().get(
         _stock_model.top_lever, _stock_model.top_lever
@@ -332,55 +352,67 @@ elif _stock_result is not None and _stock_result.model is not None:
         unsafe_allow_html=True,
     )
     _mc = _stock_views["monte_carlo"]
-    st.markdown(
-        metric_grid(
-            [
-                {
-                    "label": "P10 · bad year",
-                    "value": money(_mc["p10"]),
-                    "sub": "10% of runs end below this projected EBIT",
-                    "tone": "neg" if _mc["p10"] < 0 else "",
-                },
-                {
-                    "label": "P50 · median",
-                    "value": money(_mc["p50"]),
-                    "sub": f"Mean {money(_stock_model.mc.mean)} over {_stock_model.mc.n:,} runs",
-                },
-                {
-                    "label": "P90 · good year",
-                    "value": money(_mc["p90"]),
-                    "sub": "10% of runs end above this projected EBIT",
-                    "tone": "pos",
-                },
-                {
-                    "label": "Probability of a loss",
-                    "value": pct(_mc["probability_of_loss"]),
-                    "sub": "Share of runs with projected annual EBIT below zero",
-                    "tone": "neg" if _mc["probability_of_loss"] >= 0.5 else "",
-                },
-            ]
-        ),
-        unsafe_allow_html=True,
-    )
-    with st.container(key="panel_stock_mc_chart"):
-        _fig_stock_mc = mc_figure(
-            _stock_model.mc.samples,
-            _stock_model.mc.p10,
-            _stock_model.mc.p50,
-            _stock_model.mc.p90,
-            dark,
+    if _mc is None:
+        st.markdown(
+            callout_html(
+                "info",
+                "Monte Carlo is paused so the stock page loads fast. Turn on "
+                "<strong>Show heavy views</strong> at the top of this section to run the "
+                "2,000 simulation draws.",
+                "Fast view",
+            ),
+            unsafe_allow_html=True,
         )
-        st.plotly_chart(
-            _fig_stock_mc,
-            width="stretch",
-            config=PLOT_CONFIG,
-            theme=None,
-            key="chart_stock_mc",
+    else:
+        st.markdown(
+            metric_grid(
+                [
+                    {
+                        "label": "P10 · bad year",
+                        "value": money(_mc["p10"]),
+                        "sub": "10% of runs end below this projected EBIT",
+                        "tone": "neg" if _mc["p10"] < 0 else "",
+                    },
+                    {
+                        "label": "P50 · median",
+                        "value": money(_mc["p50"]),
+                        "sub": f"Mean {money(_stock_model.mc.mean)} over {_stock_model.mc.n:,} runs",
+                    },
+                    {
+                        "label": "P90 · good year",
+                        "value": money(_mc["p90"]),
+                        "sub": "10% of runs end above this projected EBIT",
+                        "tone": "pos",
+                    },
+                    {
+                        "label": "Probability of a loss",
+                        "value": pct(_mc["probability_of_loss"]),
+                        "sub": "Share of runs with projected annual EBIT below zero",
+                        "tone": "neg" if _mc["probability_of_loss"] >= 0.5 else "",
+                    },
+                ]
+            ),
+            unsafe_allow_html=True,
         )
-        st.caption(
-            "Histogram of projected annual EBIT. Normal draws around Base growth and revenue "
-            f"level, clipped at zero; seed {_stock_model.mc.seed}. Projection, not investment advice."
-        )
+        with st.container(key="panel_stock_mc_chart"):
+            _fig_stock_mc = mc_figure(
+                _stock_model.mc.samples,
+                _stock_model.mc.p10,
+                _stock_model.mc.p50,
+                _stock_model.mc.p90,
+                dark,
+            )
+            st.plotly_chart(
+                _fig_stock_mc,
+                width="stretch",
+                config=PLOT_CONFIG,
+                theme=None,
+                key="chart_stock_mc",
+            )
+            st.caption(
+                "Histogram of projected annual EBIT. Normal draws around Base growth and revenue "
+                f"level, clipped at zero; seed {_stock_model.mc.seed}. Projection, not investment advice."
+            )
 
     # --- break-even --------------------------------------------------------
     st.markdown(
@@ -487,19 +519,179 @@ elif _stock_result is not None and _stock_result.model is not None:
             "fixed costs divided by contribution margin. Projection, not investment advice."
         )
 
-    # --- commentary --------------------------------------------------------
+    # --- multi-year history and backtest -----------------------------------
     st.markdown(
-        '<div class="commentary"><span class="kicker">Auto-written commentary · '
-        + html_lib.escape(_stock_fin.ticker)
-        + " · real numbers</span>"
-        + html_lib.escape(_stock_views["commentary"])
-        + "</div>",
+        '<div class="subhead">Reported history · last years on file</div>',
         unsafe_allow_html=True,
     )
-    st.caption(
-        "Three sentences generated from the company's reported financials and its Base projection: "
-        "actual results, the main assumption and lever, and the simulated range. Check it before you use it."
+    _hist = _stock_views["history"]
+    if _hist is not None and len(_hist):
+        st.markdown(
+            html_table(
+                list(_hist.columns),
+                [[str(v) for v in row] for row in _hist.itertuples(index=False, name=None)],
+                numeric_cols=tuple(range(1, len(_hist.columns))),
+                table_class="compact",
+            ),
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown('<div class="note">No multi-year history is available for this company.</div>', unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="subhead">Backtest · forecast each year from the year before</div>',
+        unsafe_allow_html=True,
     )
+    _bt = _stock_views["backtest"]
+    if _bt is not None and len(_bt):
+        st.markdown(
+            html_table(
+                list(_bt.columns),
+                [[str(v) for v in row] for row in _bt.itertuples(index=False, name=None)],
+                numeric_cols=tuple(range(2, len(_bt.columns))),
+                table_class="compact",
+            ),
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="note">Each row rebuilds the model using only the prior year and the '
+            "growth history before it, then compares the next-year revenue and EBIT with the "
+            "reported result. Error = forecast / actual - 1. A positive revenue error means the "
+            "model was too high. Small history means few rows; this is a sanity check, not proof.</div>",
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="note">A backtest needs at least two complete years of revenue, cost of '
+            "revenue and operating income. Not enough history is available here.</div>",
+            unsafe_allow_html=True,
+        )
+
+    # --- data quality ------------------------------------------------------
+    st.markdown(
+        '<div class="subhead">Data quality and freshness checks</div>',
+        unsafe_allow_html=True,
+    )
+    _dq = _stock_views["data_quality"]
+    _dq_rows = []
+    for _r in _dq.itertuples(index=False, name=None):
+        _dq_rows.append(
+            [
+                f"<strong>{html_lib.escape(str(_r[0]))}</strong>",
+                chip(str(_r[1]).upper()),
+                html_lib.escape(str(_r[2])),
+            ]
+        )
+    st.markdown(
+        html_table(["Check", "Status", "Detail"], _dq_rows, table_class="compact"),
+        unsafe_allow_html=True,
+    )
+
+    # --- cash flow ---------------------------------------------------------
+    st.markdown(
+        '<div class="subhead">Cash flow and runway · assumed working capital</div>',
+        unsafe_allow_html=True,
+    )
+    _cs = _stock_views["cash_summary"]
+    _stock_cf = _stock_views["cash"]
+    if _cs is not None and _stock_cf is not None and len(_stock_cf):
+        _runway_txt = (
+            month_label(_cs["runway_month"]) if _cs["runway_month"] is not None else "No shortfall in 12 months"
+        )
+        st.markdown(
+            metric_grid(
+                [
+                    {
+                        "label": "Starting cash (assumed)",
+                        "value": money(_cs["starting_cash"]),
+                        "sub": "10% of reported revenue, a labelled assumption",
+                    },
+                    {
+                        "label": "Closing cash · month 12",
+                        "value": money(_cs["end_cash"]),
+                        "sub": "Base projection",
+                        "tone": "pos" if _cs["end_cash"] >= 0 else "neg",
+                    },
+                    {
+                        "label": "Runway",
+                        "value": _runway_txt,
+                        "sub": "First month closing cash is below zero",
+                        "tone": "neg" if _cs["runway_month"] is not None else "pos",
+                    },
+                    {
+                        "label": "Months of cash",
+                        "value": (
+                            f"{_cs['months_of_cash']:.1f} months"
+                            if _cs["months_of_cash"] is not None
+                            else "No average burn"
+                        ),
+                        "sub": "Starting cash / average monthly cash burn",
+                    },
+                ]
+            ),
+            unsafe_allow_html=True,
+        )
+        _cs_rows = []
+        for _m, _row in _stock_cf.iterrows():
+            _cs_rows.append(
+                [
+                    month_label(_m),
+                    money(_row["Collections"]),
+                    money(-_row["Cash paid for revenue costs"]),
+                    money(-_row["Fixed opex paid"]),
+                    money(-_row["Tax paid"]),
+                    money(-_row["Capex"]),
+                    money_span(_row["Net cash change"]),
+                    f"<strong>{money(_row['Closing cash'])}</strong>",
+                ]
+            )
+        st.markdown(
+            html_table(
+                ["Month", "Collections", "Revenue costs paid", "Fixed opex", "Tax", "Capex", "Net change", "Closing cash"],
+                _cs_rows,
+                numeric_cols=range(1, 8),
+                table_class="compact",
+            ),
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="note">Assumptions: 45 collection days, 45 payment days, starting cash '
+            "at 10% of revenue, capex at 3% of revenue per year, paid monthly. Statements are "
+            "yearly, so these are labelled assumptions rather than reported balance-sheet "
+            "figures.</div>",
+            unsafe_allow_html=True,
+        )
+
+    # --- commentary --------------------------------------------------------
+    st.markdown(
+        '<div class="subhead">Commentary · edit it before you use it · '
+        + html_lib.escape(_stock_fin.ticker)
+        + " · real numbers</div>",
+        unsafe_allow_html=True,
+    )
+    _stock_cm_key = f"commentary_edit_stock_{_stock_fin.ticker}"
+    if _stock_cm_key not in st.session_state:
+        st.session_state[_stock_cm_key] = _stock_views["commentary"]
+    _stock_cm_text = st.text_area(
+        "Stock commentary (auto-written from reported numbers; edit freely)",
+        key=_stock_cm_key,
+        height=120,
+    )
+    if st.button("Reset stock commentary to auto text", key="stock_commentary_reset"):
+        st.session_state[_stock_cm_key] = _stock_views["commentary"]
+        st.rerun()
+    _stock_grounding_rows = [
+        [
+            f"<strong>{html_lib.escape(_g['Sentence'])}</strong>",
+            html_lib.escape(_g["Basis"]),
+        ]
+        for _g in _stock_views["commentary_grounding"]
+    ]
+    with st.expander("Where each commentary sentence comes from", expanded=False):
+        st.markdown(
+            html_table(["Part", "Basis in the numbers"], _stock_grounding_rows, table_class="compact"),
+            unsafe_allow_html=True,
+        )
     st.markdown(
         '<div class="footer-note"><strong>Projection, not investment advice.</strong> '
         "Actuals from Yahoo Finance via yfinance; the mapped drivers and all assumptions are listed "
