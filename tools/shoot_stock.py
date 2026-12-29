@@ -112,11 +112,12 @@ def shoot(page, name):
 
 def open_msft_page(browser, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
-    page.goto(URL, timeout=60000)
-    time.sleep(8)
+    page.goto(URL, timeout=90000, wait_until="domcontentloaded")
+    page.get_by_role("button", name="Try Microsoft").first.wait_for(
+        state="visible", timeout=90000
+    )
     collapse_sidebar(page)
-    time.sleep(1)
-    page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
+    page.get_by_role("button", name="Try Microsoft").first.click(timeout=30000, force=True)
     wait_for_msft(page)
     return page
 
@@ -151,6 +152,7 @@ def main():
 
         # 2. stock_1440_cash.jpg : MSFT, new cash flow and runway view
         page = open_msft_page(browser, 1440, 1000)
+        page.get_by_text("Cash flow and runway", exact=False).first.wait_for(timeout=60000)
         scroll_until_found(page, "Cash flow and runway", -60)
         time.sleep(2)
         shoot(page, "stock_1440_cash.jpg")
@@ -158,6 +160,7 @@ def main():
 
         # 3. stock_1440_memo.jpg : MSFT, board memo section
         page = open_msft_page(browser, 1440, 1000)
+        page.get_by_text("One-page board memo", exact=False).first.wait_for(timeout=60000)
         scroll_until_found(page, "One-page board memo", -60)
         time.sleep(2)
         shoot(page, "stock_1440_memo.jpg")
