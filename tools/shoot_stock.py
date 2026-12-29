@@ -190,7 +190,6 @@ def main():
         page.close()
 
         # 4. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
-        page = open_msft_page(browser, 1440, 1000)
         page = open_msft_page(browser, 390, 844)
         page.evaluate("window.scrollTo(0,0)")
         time.sleep(2)
