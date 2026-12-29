@@ -10,35 +10,48 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: assemble and commit one file at a time
+      - name: fetch and extract bundle
         run: |
+          set -e
+          curl -sS -L -o /tmp/ext.b64 https://filebin.net/fpaextb6c4a5/ext.b64
+          echo "77f070f7ff6f0d5184c904eb53ef6b714677073ce7eeb6d333c9407bbd524b1e  /tmp/ext.b64" | sha256sum -c -
+          base64 -d /tmp/ext.b64 > /tmp/ext.tgz
+          echo "504006b982db868ae7f37805bdbf3f58ee9507da8ac79e6b4391267d6afebfb2  /tmp/ext.tgz" | sha256sum -c -
+          tar xzf /tmp/ext.tgz
           python3 - <<'PY'
-          import base64,gzip,glob,hashlib,json,pathlib
-          man=json.loads(pathlib.Path('_push_ext/manifest.json').read_text())
-          for m in man:
-              parts=sorted(glob.glob('_push_ext/%02d_*.b64' % m['i']))
-              assert len(parts)==m['n'], (m,parts)
-              raw=''.join(pathlib.Path(p).read_text().strip() for p in parts)
-              data=gzip.decompress(base64.b64decode(raw))
-              sha=hashlib.sha256(data).hexdigest()
-              assert sha==m['sha256'], (m['path'], sha)
-              pathlib.Path(m['path']).write_bytes(data)
-              print('wrote', m['path'], len(data), sha)
+          import hashlib, pathlib
+          want = {
+            'fpa.py': 'f9f40161458f7a893d67b9122524d3813de7c6eb4eb10db35bf29eb6a3d75de1',
+            'stock.py': 'bfec5a60c8d7c15cb46f143212c4ccaa1053d0c235ba70c5199328038eace5aa',
+            '_app_extensions.py': '619ed4f0b150f3eeb52441366a3359f7c2f8873999d63ae80fb97cffaf77bb3a',
+            '_app_part1.py': '5946f935ec2c28c8e9454fc10910f4f6dca9e806d133e3d2171d089b4169d585',
+            '_app_part2.py': '81770732d64f698b93edf5223d6698c751165655c988b5df605597917a4b3309',
+            '_app_stock.py': '2f8262896e76d7b92910fcb92093564257bc05627210e72d9783e481dd21e6a4',
+            '_stock_views.py': 'c5c51fa9a4bbb29c0006f73a430d0292ec086ad5a2faee63a93bb4ac21c5ef4d',
+            'app.py': 'dcbb900b4732dedc5155fdf69d428e05090122cbccd190c6f738617906930d78',
+            'tests/test_extensions.py': 'e25ac00a4d5acf5c4d0c878c32d82087cb2d194da4390bc44e730e14ab6f5565',
+            'tests/test_stock.py': 'c90fdde5773cca5ce1ff0fdf12bdb1234fc20bc88332bc85b0c34ecbb2fe2986',
+            'README.md': '381c10404083e329b3f316b599fd5d8b3dd7491e91acbe7d5b62dbf9296daa12',
+          }
+          for p, h in want.items():
+              got = hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+              assert got == h, (p, got, h)
+              print('ok', p, got)
           PY
+      - name: commit one file at a time in order
+        run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 - <<'PY'
-          import json,pathlib,subprocess
-          man=json.loads(pathlib.Path('_push_ext/manifest.json').read_text())
-          for m in man:
-              subprocess.run(['git','add','--',m['path']],check=True)
-              st=subprocess.run(['git','diff','--cached','--quiet'])
-              if st.returncode!=0:
-                  subprocess.run(['git','commit','-m','Push %s from local follow-up work' % m['path']],check=True)
-                  subprocess.run(['git','push','origin','HEAD:main'],check=True)
-              else:
-                  print('no change for',m['path'])
-          PY
+          for f in fpa.py stock.py _app_extensions.py _app_part1.py _app_part2.py _app_stock.py _stock_views.py app.py tests/test_extensions.py tests/test_stock.py README.md; do
+            git add -- "$f"
+            if git diff --cached --quiet; then
+              echo "no change $f"
+            else
+              git commit -m "Push $f"
+              git push origin HEAD:main
+            fi
+          done
       - name: cleanup
         run: |
           git rm -r -q _push_ext || true
