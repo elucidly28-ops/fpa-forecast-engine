@@ -102,7 +102,7 @@ else:
                 {
                     "label": "Runway",
                     "value": _cf_runway,
-                    "sub": "First month closing cash is below zero",
+                    "sub": "First month closing cash is at or below zero",
                     "tone": "neg" if _cfs["runway_month"] is not None else "pos",
                 },
                 {
@@ -475,21 +475,36 @@ if _uploaded_snapshot is not None:
             unsafe_allow_html=True,
         )
     if _loaded is not None:
-        if st.button("Apply uploaded snapshot to the drivers", key="snap_apply"):
-            for _sname, _drv in _loaded["scenarios"].items():
+        st.session_state["_snap_loaded"] = _loaded
+
+        def _apply_uploaded_snapshot() -> None:
+            _snap_data = st.session_state.get("_snap_loaded")
+            if not _snap_data:
+                return
+            for _sname, _drv in _snap_data["scenarios"].items():
                 if _sname not in fpa.SCENARIO_ORDER:
                     continue
                 for _k in fpa.DRIVER_KEYS:
                     st.session_state[f"drv_{_sname}_{_k}"] = float(_drv[_k]) * SLIDER_BY_KEY[_k][6]
-            if _loaded.get("seasonality"):
+            if _snap_data.get("seasonality"):
                 st.session_state["season_text"] = ", ".join(
-                    f"{float(w):.4f}" for w in _loaded["seasonality"]
+                    f"{float(w):.4f}" for w in _snap_data["seasonality"]
                 )
-            st.rerun()
+
+        st.button(
+            "Apply uploaded snapshot to the drivers",
+            key="snap_apply",
+            on_click=_apply_uploaded_snapshot,
+        )
 
 if _saved:
     _cmp_rows = []
-    _cmp_entries: list[tuple[str, dict[str, float]]] = [("Current page", summary)]
+    try:
+        _cur_cmp_runs = fpa.run_scenarios(scenarios, seasonality=season_weights)
+        _cur_cmp_sum = fpa.scenario_summary(_cur_cmp_runs)
+    except ValueError:
+        _cur_cmp_sum = summary
+    _cmp_entries: list[tuple[str, dict[str, float]]] = [("Current page", _cur_cmp_sum)]
     for _label, _snap_text in _saved.items():
         try:
             _snap = fpa.scenarios_from_json(_snap_text)
@@ -520,8 +535,9 @@ if _saved:
         unsafe_allow_html=True,
     )
     st.caption(
-        "Snapshots saved in this session only; download the JSON to keep one. Saved snapshots "
-        "are compared with their own saved seasonality and without the headcount plan."
+        "Snapshots saved in this session only; download the JSON to keep one. Every row, "
+        "including Current page, is compared on the same basis: drivers and seasonality "
+        "without the headcount plan."
     )
 else:
     st.markdown(
