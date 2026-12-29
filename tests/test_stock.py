@@ -275,6 +275,13 @@ def test_real_company_model_builds_every_fpa_view():
         "monte_carlo",
         "breakeven",
         "commentary",
+        "data_quality",
+        "history",
+        "backtest",
+        "cash",
+        "cash_summary",
+        "commentary_grounding",
+        "industry_preset",
     }
     # Forecast: 12 monthly rows from real annual revenue, all finite.
     forecast = views["forecast"]
