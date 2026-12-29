@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install playwright
+          pip install playwright pillow
           playwright install chromium --with-deps
 
       - name: Start Streamlit
@@ -35,43 +35,36 @@ jobs:
       - name: Shoot screenshots
         run: python tools/shoot_stock.py
 
-      - name: Print file sizes and pixel widths
+      - name: Print sizes, dimensions, md5 and check they are distinct
         run: |
           python - <<'PY'
-          from PIL import Image
+          import hashlib
           from pathlib import Path
-          for f in ["stock_1440_top.jpg","stock_1440_forecast.jpg","stock_390_dark.jpg","stock_jpm_clear.jpg"]:
-              p = Path("docs/proof")/f
-              if p.exists():
-                  im = Image.open(p)
-                  print(f, p.stat().st_size, "bytes", im.size[0], "x", im.size[1])
-              else:
-                  print(f, "MISSING")
-          PY
+          from PIL import Image
 
-      - name: Check screenshots are distinct
-        run: |
-          python - <<'PY'
-          import hashlib, pathlib, sys
-          files = ["stock_1440_top.jpg", "stock_1440_forecast.jpg", "stock_390_dark.jpg", "stock_jpm_clear.jpg"]
-          digests = {}
-          for f in files:
-              p = pathlib.Path("docs/proof") / f
-              if not p.exists():
-                  print(f"MISSING {f}")
-                  sys.exit(1)
-              digests[f] = hashlib.md5(p.read_bytes()).hexdigest()
-              print(f, digests[f])
-          if digests["stock_1440_top.jpg"] == digests["stock_1440_forecast.jpg"]:
-              print("ERROR: stock_1440_top.jpg and stock_1440_forecast.jpg are duplicates")
-              sys.exit(1)
+          expected = {
+              "stock_1440_top.jpg": (1440, 1000),
+              "stock_1440_cash.jpg": (1440, 1000),
+              "stock_1440_memo.jpg": (1440, 1000),
+              "stock_390_dark.jpg": (390, 844),
+          }
+          seen = {}
+          for f, size in expected.items():
+              p = Path("docs/proof") / f
+              assert p.exists(), f"MISSING {f}"
+              im = Image.open(p)
+              assert im.size == size, f"{f} size {im.size} != {size}"
+              md5 = hashlib.md5(p.read_bytes()).hexdigest()
+              assert md5 not in seen, f"duplicate md5 {f} == {seen[md5]} ({md5})"
+              seen[md5] = f
+              print(f"{f} | {p.stat().st_size} bytes | {im.size[0]}x{im.size[1]} | md5 {md5}")
           PY
 
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/proof/stock_1440_top.jpg docs/proof/stock_1440_forecast.jpg docs/proof/stock_390_dark.jpg docs/proof/stock_jpm_clear.jpg
+          git add docs/proof/stock_1440_top.jpg docs/proof/stock_1440_cash.jpg docs/proof/stock_1440_memo.jpg docs/proof/stock_390_dark.jpg
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
