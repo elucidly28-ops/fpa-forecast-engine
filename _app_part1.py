@@ -126,9 +126,40 @@ def _stock_pick_quick(ticker: str) -> None:
     st.session_state["_stock_auto_pick"] = True
 
 
+def _apply_preset() -> None:
+    """Copy a business-type preset into every scenario slider."""
+    _name = str(st.session_state.get("preset_choice", "subscription"))
+    try:
+        _scen = fpa.preset_scenarios(_name)
+    except ValueError:
+        return
+    for _sname, _drv in _scen.items():
+        for _k, _v in _drv.items():
+            st.session_state[f"drv_{_sname}_{_k}"] = float(_v) * SLIDER_BY_KEY[_k][6]
+
+
+def _make_share_link() -> None:
+    """Put the current inputs into the URL query text (?s=...)."""
+    try:
+        _scen = {name: scenario_from_state(name) for name in fpa.SCENARIO_ORDER}
+        _payload = {
+            "scenarios": _scen,
+            "season_text": str(st.session_state.get("season_text", DEFAULT_SEASON_TEXT)),
+            "n_actual": int(st.session_state.get("n_actual", 4)),
+            "budget_scenario": str(st.session_state.get("budget_scenario", "Base")),
+        }
+        _picked = str(st.session_state.get("stock_pick") or "").strip()
+        if _picked:
+            _payload["ticker"] = _picked.split(" · ")[0].strip().upper()
+        st.query_params["s"] = fpa.encode_state(_payload)
+        st.session_state["_share_ready"] = True
+    except Exception:
+        st.session_state["_share_ready"] = False
+
+
 @st.cache_data(show_spinner=False, max_entries=64, ttl=3600)
-def cached_stock_analysis(ticker: str):
-    return stock_engine.analyse_ticker(ticker)
+def cached_stock_analysis(ticker: str, heavy: bool = False):
+    return stock_engine.analyse_ticker(ticker, heavy=heavy)
 
 
 # ---------------------------------------------------------------------------
@@ -156,6 +187,42 @@ def cached_monte_carlo(base_items, n, seed, g_sd, c_sd, a_sd, season_tuple, hc_k
         headcount=headcount,
     )
 
+
+# ---------------------------------------------------------------------------
+# Share link: apply inputs from ?s=... once per token, before widgets are drawn
+# ---------------------------------------------------------------------------
+
+try:
+    _shared_token = st.query_params.get("s")
+except Exception:
+    _shared_token = None
+if isinstance(_shared_token, list):
+    _shared_token = _shared_token[0] if _shared_token else None
+if _shared_token and st.session_state.get("_share_applied") != _shared_token:
+    try:
+        _shared = fpa.decode_state(str(_shared_token))
+        _shared_scen = _shared.get("scenarios") or {}
+        for _sname, _drv in _shared_scen.items():
+            if _sname not in fpa.SCENARIO_ORDER or not isinstance(_drv, dict):
+                continue
+            for _k in fpa.DRIVER_KEYS:
+                if _k in _drv:
+                    st.session_state[f"drv_{_sname}_{_k}"] = float(_drv[_k]) * SLIDER_BY_KEY[_k][6]
+        if isinstance(_shared.get("season_text"), str):
+            st.session_state["season_text"] = _shared["season_text"]
+        try:
+            st.session_state["n_actual"] = min(11, max(1, int(_shared.get("n_actual", 4))))
+        except (TypeError, ValueError):
+            pass
+        if _shared.get("budget_scenario") in fpa.SCENARIO_ORDER:
+            st.session_state["budget_scenario"] = _shared["budget_scenario"]
+        if isinstance(_shared.get("ticker"), str) and _shared["ticker"].strip():
+            st.session_state["stock_query"] = _shared["ticker"].strip().upper()
+            st.session_state.pop("stock_pick", None)
+            st.session_state["_stock_auto_pick"] = True
+        st.session_state["_share_applied"] = _shared_token
+    except Exception:
+        pass
 
 # ---------------------------------------------------------------------------
 # Read widget state (before widgets are drawn, so every section uses today's values)
@@ -207,6 +274,23 @@ with st.sidebar:
         "Resets drivers, seasonality, headcount, actuals choice and Monte Carlo settings "
         "to the sample values. Dark mode and animations stay as they are."
     )
+    st.markdown('<div class="side-label">Share this view</div>', unsafe_allow_html=True)
+    st.button(
+        "Put share link in address bar",
+        on_click=_make_share_link,
+        key="share_link_btn",
+        use_container_width=True,
+    )
+    if st.session_state.get("_share_ready"):
+        st.caption(
+            "The drivers, seasonality and closed months are now in the address bar as "
+            "?s=... . Copy the full URL to share it."
+        )
+    else:
+        st.caption(
+            "Puts the drivers, seasonality and closed months into the URL as ?s=... . "
+            "Nothing leaves this page."
+        )
     st.markdown('<div class="side-label">About</div>', unsafe_allow_html=True)
     st.caption(
         "Project 3 from the 3 Finance Projects guide. Educational, not investment advice. "
@@ -319,7 +403,8 @@ if _stock_picked:
     _stock_ticker = str(_stock_picked).split(" · ")[0].strip()
     try:
         with st.spinner(f"Loading real financials for {_stock_ticker} from Yahoo Finance..."):
-            _stock_result = cached_stock_analysis(_stock_ticker)
+            _stock_heavy = bool(st.session_state.get(f"stock_heavy_{_stock_ticker}", False))
+            _stock_result = cached_stock_analysis(_stock_ticker, heavy=_stock_heavy)
     except Exception as _stock_exc:
         st.markdown(
             callout_html(
@@ -550,6 +635,25 @@ st.markdown(
 left, right = st.columns([1.02, 1.15], gap="medium")
 with left:
     with st.container(key="panel_drivers_inputs"):
+        _preset_names = list(fpa.DRIVER_PRESETS)
+        _preset_labels = {k: fpa.DRIVER_PRESETS[k]["label"] for k in _preset_names}
+        _preset_choice = st.selectbox(
+            "Business type preset",
+            _preset_names,
+            index=0,
+            format_func=lambda k: _preset_labels[k],
+            key="preset_choice",
+            disabled=stock_mode,
+            help="A ready-made driver set for a business type. Apply it, then edit the sliders freely.",
+        )
+        st.caption(fpa.DRIVER_PRESETS[_preset_choice]["description"])
+        st.button(
+            "Apply preset to all scenarios",
+            on_click=_apply_preset,
+            key="apply_preset",
+            disabled=stock_mode,
+            use_container_width=True,
+        )
         selected = st.radio(
             "Scenario to edit",
             fpa.SCENARIO_ORDER,
