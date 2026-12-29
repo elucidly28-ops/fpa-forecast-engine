@@ -39,6 +39,7 @@ st.markdown(
 _cm_grounding = fpa.commentary_grounding(
     var_table, flagged, flex, period_label=period_label_text
 )
+st.session_state["_commentary_auto"] = commentary
 if "commentary_edit" not in st.session_state:
     st.session_state["commentary_edit"] = commentary
 _cm_text = st.text_area(
@@ -47,9 +48,14 @@ _cm_text = st.text_area(
     height=130,
     help="Three sentences generated from the numbers above. Edit them, or reset to the auto text.",
 )
-if st.button("Reset to auto-written commentary", key="commentary_reset"):
-    st.session_state["commentary_edit"] = commentary
-    st.rerun()
+def _reset_commentary() -> None:
+    st.session_state["commentary_edit"] = st.session_state.get("_commentary_auto", "")
+
+st.button(
+    "Reset to auto-written commentary",
+    key="commentary_reset",
+    on_click=_reset_commentary,
+)
 commentary = _cm_text if str(_cm_text).strip() else commentary
 _cm_rows = []
 for _cm_g in _cm_grounding:
