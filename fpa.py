@@ -2247,8 +2247,8 @@ def cash_summary(cf: pd.DataFrame, starting_cash: float = 0.0) -> dict[str, Any]
     if not isinstance(cf, pd.DataFrame) or len(cf) == 0 or "Closing cash" not in cf.columns:
         raise ValueError("Cash summary needs a cash flow table from cash_flow().")
     closing = cf["Closing cash"].astype(float)
-    negative = closing[closing < 0]
-    runway_month = negative.index[0] if len(negative) else None
+    shortfall = closing[closing <= 0]
+    runway_month = shortfall.index[0] if len(shortfall) else None
     net = cf["Net cash change"].astype(float)
     avg_burn = max(0.0, -float(net.mean()))
     lowest_month = closing.idxmin()
@@ -2402,16 +2402,18 @@ def cohort_analysis(
     )
     rev = data["cohort_revenue"]
     cust = data["cohort_customers"]
-    first_rev = float(rev.iloc[0, 0])
-    last_rev = float(rev.iloc[0, -1])
     first_cust = float(cust[0, 0])
     last_cust = float(cust[0, -1])
-    nrr = last_rev / first_rev if first_rev else float("nan")
+    rise_from = int(round(float(drivers["price_rise_month"]))) - 1
+    price_rise = max(float(drivers["price_rise"]), 0.0)
+    last_mult = 1.0 + (price_rise if (cust.shape[1] - 1) >= rise_from else 0.0)
+    # Seasonality is left out of NRR so it measures retention and price only.
+    nrr = (last_cust * last_mult) / first_cust if first_cust else float("nan")
     grr = last_cust / first_cust if first_cust else float("nan")
     summary = pd.DataFrame(
         [
             {"Metric": "Net revenue retention (NRR)", "Value": nrr,
-             "Meaning": "Start cohort's month-12 revenue / its month-1 revenue, including price changes"},
+             "Meaning": "Start cohort's month-12 revenue / its month-1 revenue at constant seasonality, including price changes"},
             {"Metric": "Gross revenue retention (GRR)", "Value": grr,
              "Meaning": "Start cohort's month-12 customers / its month-1 customers"},
         ]
