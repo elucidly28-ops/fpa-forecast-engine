@@ -9,3 +9,4 @@ def _load(name):
 _load("_app_part1.py")
 _load("_app_part2.py")
 _load("_app_stock.py")
+_load("_app_extensions.py")
