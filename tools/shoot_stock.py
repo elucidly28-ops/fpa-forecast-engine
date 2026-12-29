@@ -1,18 +1,28 @@
 """Capture full-size stock proof screenshots via Playwright.
 
 Run by .github/workflows/shoot-stock-proof.yml against a running Streamlit app
-on http://localhost:8501. Writes JPEGs (quality 80) into docs/proof/.
+on http://localhost:8501. Writes JPEGs (quality 80) into docs/proof/ and checks
+that all required shots exist, have the right pixel size and distinct md5s.
 """
 from __future__ import annotations
 
+import hashlib
 import time
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 URL = "http://localhost:8501"
 OUT = Path("docs/proof")
 QUALITY = 80
+
+SHOTS = {
+    "stock_1440_top.jpg": (1440, 1000),
+    "stock_1440_cash.jpg": (1440, 1000),
+    "stock_1440_memo.jpg": (1440, 1000),
+    "stock_390_dark.jpg": (390, 844),
+}
 
 
 def launch(p):
@@ -75,6 +85,15 @@ def scroll_to_text(page, text, offset=-80):
     )
 
 
+def scroll_until_found(page, text, offset=-80, timeout=60):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if scroll_to_text(page, text, offset):
+            return True
+        time.sleep(1)
+    raise RuntimeError(f"Could not find text on page: {text}")
+
+
 def wait_for_msft(page, timeout=90000):
     # Wait until the spinner is gone and real forecast numbers render.
     page.wait_for_function(
@@ -85,19 +104,37 @@ def wait_for_msft(page, timeout=90000):
     time.sleep(2)
 
 
-def wait_for_jpm(page, timeout=90000):
-    page.wait_for_function(
-        "() => !document.querySelector('[data-testid=\"stSpinner\"]')",
-        timeout=timeout,
-    )
-    page.get_by_text("Clear message", exact=False).first.wait_for(timeout=timeout)
-    time.sleep(2)
-
-
 def shoot(page, name):
     path = OUT / name
     page.screenshot(path=str(path), type="jpeg", quality=QUALITY, full_page=False)
     print(f"saved {path} ({path.stat().st_size} bytes)")
+
+
+def open_msft_page(browser, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.goto(URL, timeout=60000)
+    time.sleep(8)
+    collapse_sidebar(page)
+    time.sleep(1)
+    page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
+    wait_for_msft(page)
+    return page
+
+
+def verify_shots():
+    digests = {}
+    for name, expected_size in SHOTS.items():
+        path = OUT / name
+        if not path.exists():
+            raise RuntimeError(f"Missing required shot: {path}")
+        with Image.open(path) as im:
+            if im.size != expected_size:
+                raise RuntimeError(f"{name}: size {im.size} != expected {expected_size}")
+        digest = hashlib.md5(path.read_bytes()).hexdigest()
+        if digest in digests:
+            raise RuntimeError(f"Duplicate md5: {name} and {digests[digest]} = {digest}")
+        digests[digest] = name
+        print(f"ok {name}: {path.stat().st_size} bytes {expected_size[0]}x{expected_size[1]} md5 {digest}")
 
 
 def main():
@@ -106,58 +143,35 @@ def main():
         browser = launch(p)
 
         # 1. stock_1440_top.jpg : MSFT, top of stock section
-        page = browser.new_page(viewport={"width": 1440, "height": 1000})
-        page.goto(URL, timeout=60000)
-        time.sleep(8)
-        collapse_sidebar(page)
-        time.sleep(1)
-        page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
-        wait_for_msft(page)
+        page = open_msft_page(browser, 1440, 1000)
         page.evaluate("window.scrollTo(0,0)")
         time.sleep(2)
         shoot(page, "stock_1440_top.jpg")
         page.close()
 
-        # 2. stock_1440_forecast.jpg : MSFT, P&L + scenario summary
-        page = browser.new_page(viewport={"width": 1440, "height": 1300})
-        page.goto(URL, timeout=60000)
-        time.sleep(8)
-        collapse_sidebar(page)
-        time.sleep(1)
-        page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
-        wait_for_msft(page)
-        scroll_to_text(page, "Revenue units", -120)
-        time.sleep(3)
-        shoot(page, "stock_1440_forecast.jpg")
+        # 2. stock_1440_cash.jpg : MSFT, new cash flow and runway view
+        page = open_msft_page(browser, 1440, 1000)
+        scroll_until_found(page, "Cash flow and runway", -60)
+        time.sleep(2)
+        shoot(page, "stock_1440_cash.jpg")
         page.close()
 
-        # 3. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
-        page = browser.new_page(viewport={"width": 390, "height": 844})
-        page.goto(URL, timeout=60000)
-        time.sleep(8)
-        collapse_sidebar(page)
-        time.sleep(1)
-        page.get_by_role("button", name="Try Microsoft").click(timeout=15000, force=True)
-        wait_for_msft(page)
+        # 3. stock_1440_memo.jpg : MSFT, board memo section
+        page = open_msft_page(browser, 1440, 1000)
+        scroll_until_found(page, "One-page board memo", -60)
+        time.sleep(2)
+        shoot(page, "stock_1440_memo.jpg")
+        page.close()
+
+        # 4. stock_390_dark.jpg : MSFT, 390 viewport, sidebar closed, page top
+        page = open_msft_page(browser, 390, 844)
         page.evaluate("window.scrollTo(0,0)")
         time.sleep(2)
         shoot(page, "stock_390_dark.jpg")
         page.close()
 
-        # 4. stock_jpm_clear.jpg : JPM, clear message visible
-        page = browser.new_page(viewport={"width": 1440, "height": 1000})
-        page.goto(URL, timeout=60000)
-        time.sleep(8)
-        collapse_sidebar(page)
-        time.sleep(1)
-        page.get_by_role("button", name="Try a bank").click(timeout=15000, force=True)
-        wait_for_jpm(page)
-        scroll_to_text(page, "Clear message", -200)
-        time.sleep(2)
-        shoot(page, "stock_jpm_clear.jpg")
-        page.close()
-
         browser.close()
+    verify_shots()
     print("Done")
 
 
