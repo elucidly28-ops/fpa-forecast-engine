@@ -189,15 +189,16 @@ Not reachable when contribution per customer is zero or negative.
   collection days / 30. Cash paid for revenue costs (COGS + variable
   opex) follows payment days the same way. Fixed opex and tax are paid in
   month; capex is a flat monthly outflow. Closing cash = starting cash +
-  cumulative net change. Runway is the first month closing cash is below
+  cumulative net change. Runway is the first month closing cash is at or below
   zero. These working-capital inputs are assumptions.
 - **Cohort churn and retention (section 13).** Turn the switch on to rerun
   the Base scenario with retention by customer age (12 monthly rates) and
   a price-churn link. A price rise adds price-churn link x price rise to
   monthly churn from the price-rise month onward. Net revenue retention
   (NRR) is the starting cohort's month-12 revenue divided by its month-1
-  revenue, including price changes. Gross revenue retention (GRR) counts
-  only surviving customers. With a flat retention rate the cohort model
+  revenue at constant seasonality, including price changes. Gross revenue
+  retention (GRR) counts only surviving customers. Flat retention gives
+  NRR equal to GRR (before any price rise). With a flat retention rate the cohort model
   gives the same numbers as the standard forecast.
 - **Revenue variance bridge (section 14).** Volume = (actual customers -
   budget customers) x budget revenue per customer. Price/mix = actual
@@ -238,7 +239,7 @@ Not reachable when contribution per customer is zero or negative.
 
 ## Tests and proof
 
-- 103 pytest tests in `tests/test_fpa.py`, `tests/test_stock.py`, `tests/test_app_streamlit.py` and `tests/test_extensions.py`, all passing.
+- 108 pytest tests in `tests/test_fpa.py`, `tests/test_stock.py`, `tests/test_app_streamlit.py` and `tests/test_extensions.py`, all passing.
 - `python fpa.py` prints the sample numbers and writes
   `outputs/fpa_model.xlsx`.
 - Headless browser checks at 1440 and 390 wide, in dark and light mode,
@@ -312,7 +313,7 @@ _app_stock.py   Streamlit page, Stock edition section
 _app_extensions.py  page sections 12-16 (cash, cohorts, bridge, snapshots, memo)
 ui_theme.py     CSS and Plotly colours
 ui_charts.py    chart and HTML helpers
-fpa.py + _fpa_part*.py  engine (fpa.py loads the parts)
+fpa.py          standalone engine (all maths and Excel export)
 data/           companies_us.csv
 tools/          build_company_db.py and test_all_companies.py
 tests/          pytest suite
@@ -328,5 +329,5 @@ Streamlit: 12-month P&L for three scenarios, tornado sensitivity, Monte
 Carlo, flexible budget, rolling forecast, exception flags, cash flow and
 runway, cohort retention, a revenue bridge, saved scenarios, share links,
 a board memo, an Excel export and a real-stock edition using Yahoo Finance
-data for 4,700 US-listed companies, with 103 automated tests plus an
+data for 4,700 US-listed companies, with 108 automated tests plus an
 all-company proof run."
