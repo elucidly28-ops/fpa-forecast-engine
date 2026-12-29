@@ -31,17 +31,39 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- auto commentary ------------------------------------------------------
+# --- auto commentary, editable and grounded -------------------------------
 st.markdown(
-    '<div class="commentary"><span class="kicker">Auto-written commentary</span>'
-    + html_lib.escape(commentary)
-    + "</div>",
+    '<div class="subhead">Commentary · edit it before you send it</div>',
     unsafe_allow_html=True,
 )
-st.caption(
-    "Three sentences generated from the numbers above: the biggest variance, its likely "
-    "cause and an action. Review it before you send it."
+_cm_grounding = fpa.commentary_grounding(
+    var_table, flagged, flex, period_label=period_label_text
 )
+if "commentary_edit" not in st.session_state:
+    st.session_state["commentary_edit"] = commentary
+_cm_text = st.text_area(
+    "Commentary text (auto-written; edit freely)",
+    key="commentary_edit",
+    height=130,
+    help="Three sentences generated from the numbers above. Edit them, or reset to the auto text.",
+)
+if st.button("Reset to auto-written commentary", key="commentary_reset"):
+    st.session_state["commentary_edit"] = commentary
+    st.rerun()
+commentary = _cm_text if str(_cm_text).strip() else commentary
+_cm_rows = []
+for _cm_g in _cm_grounding:
+    _cm_rows.append(
+        [
+            f"<strong>{html_lib.escape(_cm_g['Sentence'])}</strong>",
+            html_lib.escape(_cm_g["Basis"]),
+        ]
+    )
+with st.expander("Where each commentary sentence comes from", expanded=False):
+    st.markdown(
+        html_table(["Part", "Basis in the numbers"], _cm_rows, table_class="compact"),
+        unsafe_allow_html=True,
+    )
 
 # --- exception flags ------------------------------------------------------
 st.markdown(
@@ -308,6 +330,11 @@ base_items = tuple(sorted((k, float(v)) for k, v in scenarios["Base"].items()))
 mc_error: str | None = None
 if globals().get("stock_mode"):
     mc_result = _stock_result.model.mc
+    if mc_result is None:
+        mc_error = (
+            "Monte Carlo is paused in the fast stock view. Turn on 'Show heavy views' "
+            "in the Stock edition section below to run the 2,000 simulation draws."
+        )
 else:
     try:
         mc_result = cached_monte_carlo(
@@ -779,7 +806,7 @@ WATCH_GROUPS = [
             "<strong>Timing can fake a flag.</strong> A bill booked a month early can reverse next month; flags ignore accruals and one-offs.",
             "<strong>Tax flags follow profit.</strong> They are not an independent operating problem.",
             "<strong>Budgets can be stale or padded.</strong> A miss against a soft budget can hide a real problem.",
-            "<strong>Flags do not show cash.</strong> Receivables, payables, capex, churn and customer cohorts are outside this model.",
+            "<strong>Flags do not show cash.</strong> The cash flow section adds a simple cash bridge with assumed collection days, payment days and capex; it is not a full balance sheet.",
             "<strong>Zero budget means no percentage.</strong> Variance % is n/a when the budget is zero and is never flagged.",
             "<strong>Sample actuals are invented.</strong> Replace them with real data before you claim a variance.",
         ],
@@ -798,11 +825,11 @@ WATCH_GROUPS = [
         "Model limits",
         [
             "Tax is charged only on positive EBIT. Losses get no tax refund and no loss carry-forward.",
-            "A price rise does not change churn here. Real price rises often lose customers.",
-            "Churn is one constant rate. Real churn depends on cohort age and plan.",
+            "By default a price rise does not change churn. The cohort section can link a price rise to extra churn.",
+            "The default churn is one constant rate. The cohort section uses retention by customer age.",
             "Drivers are deterministic except in the Monte Carlo, which uses independent normal draws.",
             "Headcount salaries grow at the scenario's fixed-opex growth rate; there are no one-off bonuses or benefits.",
-            "This is a profit forecast, not a cash flow or balance sheet forecast.",
+            "The cash view uses assumed collection and payment days and flat capex. It is not a full balance sheet forecast.",
             "All default drivers are sample assumptions, not a real company or a benchmark.",
         ],
     ),
