@@ -7,7 +7,10 @@ company, not a benchmark and not a forecast you should act on.
 A driver-based 12-month profit and loss model with three scenarios
 (Worst, Base, Best), a tornado sensitivity chart, budget-versus-actual
 variance with exception flags, a rolling forecast, Monte Carlo, a
-flexible budget, break-even and a headcount plan. Built from Project 3 of
+flexible budget, break-even and a headcount plan. It also has a cash flow
+and runway view, a cohort churn and retention model, a revenue variance
+bridge, business-type presets, saved scenario snapshots, share links, a
+printable board memo and a one-page Excel export. Built from Project 3 of
 "3 Finance Projects for Your Resume: Complete Build Guide".
 
 ## Run it
@@ -166,20 +169,76 @@ Not reachable when contribution per customer is zero or negative.
 
 - Tax is charged only on positive EBIT. Losses get no tax refund and no
   loss carry-forward.
-- A price rise does not change churn. Real price rises often lose
-  customers.
-- Churn is one constant rate. Real churn depends on cohort age and plan.
+- By default a price rise does not change churn. The cohort section can
+  link a price rise to extra churn.
+- The default churn is one constant rate. The cohort section uses
+  retention by customer age.
 - Drivers are deterministic except in the Monte Carlo, which uses
   independent normal draws.
 - Headcount salaries grow at the scenario's fixed-opex growth rate. There
   are no one-off bonuses or benefits.
-- This is a profit forecast, not a cash flow or balance sheet forecast.
+- The cash view uses assumed collection days, payment days and flat
+  capex. It is not a full balance sheet forecast.
 - All default drivers are sample assumptions, not a real company or a
   benchmark.
 
+## Follow-up features
+
+- **Cash flow and runway (section 12).** Collections = Revenue + opening
+  receivables - closing receivables, with closing receivables = Revenue x
+  collection days / 30. Cash paid for revenue costs (COGS + variable
+  opex) follows payment days the same way. Fixed opex and tax are paid in
+  month; capex is a flat monthly outflow. Closing cash = starting cash +
+  cumulative net change. Runway is the first month closing cash is below
+  zero. These working-capital inputs are assumptions.
+- **Cohort churn and retention (section 13).** Turn the switch on to rerun
+  the Base scenario with retention by customer age (12 monthly rates) and
+  a price-churn link. A price rise adds price-churn link x price rise to
+  monthly churn from the price-rise month onward. Net revenue retention
+  (NRR) is the starting cohort's month-12 revenue divided by its month-1
+  revenue, including price changes. Gross revenue retention (GRR) counts
+  only surviving customers. With a flat retention rate the cohort model
+  gives the same numbers as the standard forecast.
+- **Revenue variance bridge (section 14).** Volume = (actual customers -
+  budget customers) x budget revenue per customer. Price/mix = actual
+  customers x (actual revenue per customer - budget revenue per
+  customer). The two add up to actual revenue - budget revenue. When
+  actuals have no Customers column, actual customers are taken as the
+  budget plan and the whole gap shows as price/mix.
+- **Business type presets (section 01).** Subscription (sample), Enterprise
+  software, Retail and Manufacturing driver sets. Press Apply to copy a
+  preset into all three scenarios, then edit freely. Banks, insurers and
+  REITs still get a clear message in the Stock edition.
+- **Saved scenarios and comparison (section 15).** Save the current drivers
+  as a named snapshot for the session, download it as JSON, load one back
+  and compare snapshots in one table. Snapshots keep their own
+  seasonality; they do not include the headcount plan in the comparison.
+- **One-page board memo (section 16).** A single printable HTML file with
+  key numbers, scenarios, variance, revenue bridge, cash facts and the
+  edited commentary. Open it in a browser and print to PDF.
+- **Multi-year history and backtest (Stock edition).** Yahoo Finance
+  history now keeps revenue, cost of revenue, operating expense, operating
+  income, tax and net income for each year on file. The backtest forecasts
+  each reported year from the year before (using only earlier data) and
+  compares revenue and EBIT with the real result. Error = forecast /
+  actual - 1; positive revenue error means the model was too high.
+- **Data quality and freshness checks (Stock edition).** Fiscal year end,
+  data age (warn above 18 months), currency (warn when not USD),
+  revenue history length, operating expense and tax-rate basis.
+- **Editable, grounded commentary.** The auto-written commentary is a text
+  box you can edit. An expander lists the number or rule behind each of
+  the three sentences. The reset button puts the auto text back.
+- **Faster stock page.** The Stock edition loads a fast model without the
+  2,000-draw Monte Carlo. Turn on "Show heavy views" in the Stock edition
+  section to run it and show the P10 / P50 / P90 range.
+- **Share links.** The sidebar button puts the scenarios, seasonality,
+  closed months and picked ticker into the URL as `?s=...`. Opening that
+  link loads the same inputs. The token is compressed JSON; nothing is
+  stored on a server.
+
 ## Tests and proof
 
-- 77 pytest tests in `tests/test_fpa.py` and `tests/test_stock.py`, all passing.
+- 103 pytest tests in `tests/test_fpa.py`, `tests/test_stock.py`, `tests/test_app_streamlit.py` and `tests/test_extensions.py`, all passing.
 - `python fpa.py` prints the sample numbers and writes
   `outputs/fpa_model.xlsx`.
 - Headless browser checks at 1440 and 390 wide, in dark and light mode,
@@ -231,13 +290,15 @@ investment advice.
 - **Clear messages, no crash:** banks, insurers, REITs, funds, companies with
 no revenue and companies missing statement rows get a plain message.
 - **All-company proof:** `tools/test_all_companies.py` runs every ticker
-through every view and writes `docs/proof/company_test_results.csv`
-(`ticker,list,result,reason`) and `docs/proof/company_test_summary.json`.
-- **Stock page proof:** `tools/test_all_stock_pages.py` renders the real-stock
-page for every ticker through Streamlit AppTest and writes
-`docs/proof/stock_page_all_tickers.csv`
-(`ticker,status,error_text,seconds`): 4,700 tested, 2,930 ok, 1,770 clear,
-0 errors (per-part files `stock_page_part_1.csv` ... `part_6.csv`).
+  through every view and writes `docs/proof/company_test_results.csv`
+  (`ticker,list,result,reason`) and `docs/proof/company_test_summary.json`.
+- **History, backtest, data quality and cash:** the Stock edition shows the
+  multi-year reported history, a backtest of each year from the year
+  before, freshness checks and a monthly cash bridge with assumed working
+  capital (10% starting cash of revenue, 45 collection days, 45 payment
+  days, capex 3% of revenue a year).
+- **Fast first load:** the model skips the Monte Carlo until "Show heavy
+  views" is turned on. Every other stock view loads first.
 
 ## Repo layout
 
@@ -247,7 +308,8 @@ stock.py        Stock edition: company database, Yahoo Finance, real-company mod
 app.py          Streamlit page loader
 _app_part1.py   Streamlit page, part 1 (inputs, forecast, scenarios, tornado)
 _app_part2.py   Streamlit page, part 2 (variance, flexible budget, Monte Carlo, export)
-_app_stock.py   Stock edition section
+_app_stock.py   Streamlit page, Stock edition section
+_app_extensions.py  page sections 12-16 (cash, cohorts, bridge, snapshots, memo)
 ui_theme.py     CSS and Plotly colours
 ui_charts.py    chart and HTML helpers
 fpa.py + _fpa_part*.py  engine (fpa.py loads the parts)
@@ -263,6 +325,8 @@ requirements.txt
 
 "Built a driver-based FP&A forecasting and scenario engine in Python and
 Streamlit: 12-month P&L for three scenarios, tornado sensitivity, Monte
-Carlo, flexible budget, rolling forecast, exception flags, an Excel export
-and a real-stock edition using Yahoo Finance data for 4,700 US-listed
-companies, with 77 automated tests plus an all-company proof run."
+Carlo, flexible budget, rolling forecast, exception flags, cash flow and
+runway, cohort retention, a revenue bridge, saved scenarios, share links,
+a board memo, an Excel export and a real-stock edition using Yahoo Finance
+data for 4,700 US-listed companies, with 103 automated tests plus an
+all-company proof run."
