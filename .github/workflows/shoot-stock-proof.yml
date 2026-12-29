@@ -35,6 +35,17 @@ jobs:
       - name: Shoot screenshots
         run: python tools/shoot_stock.py
 
+      - name: Save error note
+        if: failure()
+        run: |
+          if [ -f docs/proof/shoot_error.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/proof/shoot_error.txt
+            git commit -m "Record screenshot error note" || true
+            git push origin HEAD:main || true
+          fi
+
       - name: Print sizes, dimensions, md5 and check they are distinct
         run: |
           python - <<'PY'
