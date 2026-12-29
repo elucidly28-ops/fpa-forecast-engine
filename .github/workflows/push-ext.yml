@@ -1,0 +1,48 @@
+name: push-ext
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: assemble and commit one file at a time
+        run: |
+          python3 - <<'PY'
+          import base64,gzip,glob,hashlib,json,pathlib
+          man=json.loads(pathlib.Path('_push_ext/manifest.json').read_text())
+          for m in man:
+              parts=sorted(glob.glob('_push_ext/%02d_*.b64' % m['i']))
+              assert len(parts)==m['n'], (m,parts)
+              raw=''.join(pathlib.Path(p).read_text().strip() for p in parts)
+              data=gzip.decompress(base64.b64decode(raw))
+              sha=hashlib.sha256(data).hexdigest()
+              assert sha==m['sha256'], (m['path'], sha)
+              pathlib.Path(m['path']).write_bytes(data)
+              print('wrote', m['path'], len(data), sha)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          man=json.loads(pathlib.Path('_push_ext/manifest.json').read_text())
+          for m in man:
+              subprocess.run(['git','add','--',m['path']],check=True)
+              st=subprocess.run(['git','diff','--cached','--quiet'])
+              if st.returncode!=0:
+                  subprocess.run(['git','commit','-m','Push %s from local follow-up work' % m['path']],check=True)
+                  subprocess.run(['git','push','origin','HEAD:main'],check=True)
+              else:
+                  print('no change for',m['path'])
+          PY
+      - name: cleanup
+        run: |
+          git rm -r -q _push_ext || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove push chunks" || true
+          git push origin HEAD:main || true
