@@ -615,7 +615,7 @@ elif _stock_result is not None and _stock_result.model is not None:
                     {
                         "label": "Runway",
                         "value": _runway_txt,
-                        "sub": "First month closing cash is below zero",
+                        "sub": "First month closing cash is at or below zero",
                         "tone": "neg" if _cs["runway_month"] is not None else "pos",
                     },
                     {
@@ -670,6 +670,8 @@ elif _stock_result is not None and _stock_result.model is not None:
         unsafe_allow_html=True,
     )
     _stock_cm_key = f"commentary_edit_stock_{_stock_fin.ticker}"
+    _stock_auto_key = f"_stock_cm_auto_{_stock_fin.ticker}"
+    st.session_state[_stock_auto_key] = _stock_views["commentary"]
     if _stock_cm_key not in st.session_state:
         st.session_state[_stock_cm_key] = _stock_views["commentary"]
     _stock_cm_text = st.text_area(
@@ -677,9 +679,14 @@ elif _stock_result is not None and _stock_result.model is not None:
         key=_stock_cm_key,
         height=120,
     )
-    if st.button("Reset stock commentary to auto text", key="stock_commentary_reset"):
-        st.session_state[_stock_cm_key] = _stock_views["commentary"]
-        st.rerun()
+    def _reset_stock_commentary() -> None:
+        st.session_state[_stock_cm_key] = st.session_state.get(_stock_auto_key, "")
+
+    st.button(
+        "Reset stock commentary to auto text",
+        key="stock_commentary_reset",
+        on_click=_reset_stock_commentary,
+    )
     _stock_grounding_rows = [
         [
             f"<strong>{html_lib.escape(_g['Sentence'])}</strong>",
