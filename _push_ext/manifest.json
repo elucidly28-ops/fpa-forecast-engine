@@ -1,0 +1,79 @@
+[
+ {
+  "i": 0,
+  "path": "fpa.py",
+  "sha256": "f9f40161458f7a893d67b9122524d3813de7c6eb4eb10db35bf29eb6a3d75de1",
+  "size": 115736,
+  "n": 5
+ },
+ {
+  "i": 1,
+  "path": "stock.py",
+  "sha256": "bfec5a60c8d7c15cb46f143212c4ccaa1053d0c235ba70c5199328038eace5aa",
+  "size": 27293,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "path": "_app_extensions.py",
+  "sha256": "619ed4f0b150f3eeb52441366a3359f7c2f8873999d63ae80fb97cffaf77bb3a",
+  "size": 24884,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "path": "_app_part1.py",
+  "sha256": "5946f935ec2c28c8e9454fc10910f4f6dca9e806d133e3d2171d089b4169d585",
+  "size": 46743,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "path": "_app_part2.py",
+  "sha256": "81770732d64f698b93edf5223d6698c751165655c988b5df605597917a4b3309",
+  "size": 32833,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "path": "_app_stock.py",
+  "sha256": "2f8262896e76d7b92910fcb92093564257bc05627210e72d9783e481dd21e6a4",
+  "size": 27310,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "path": "_stock_views.py",
+  "sha256": "c5c51fa9a4bbb29c0006f73a430d0292ec086ad5a2faee63a93bb4ac21c5ef4d",
+  "size": 21560,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "path": "app.py",
+  "sha256": "dcbb900b4732dedc5155fdf69d428e05090122cbccd190c6f738617906930d78",
+  "size": 404,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "path": "tests/test_extensions.py",
+  "sha256": "e25ac00a4d5acf5c4d0c878c32d82087cb2d194da4390bc44e730e14ab6f5565",
+  "size": 16607,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "path": "tests/test_stock.py",
+  "sha256": "c90fdde5773cca5ce1ff0fdf12bdb1234fc20bc88332bc85b0c34ecbb2fe2986",
+  "size": 20887,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "path": "README.md",
+  "sha256": "381c10404083e329b3f316b599fd5d8b3dd7491e91acbe7d5b62dbf9296daa12",
+  "size": 15122,
+  "n": 2
+ }
+]
