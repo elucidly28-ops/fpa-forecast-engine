@@ -60,7 +60,7 @@ SLIDER_SPECS = [
      "New customers added each month as a share of the customer base."),
     ("churn", "Monthly churn", 0.0, 10.0, 0.1, "%.1f%%", 100.0,
      "Customers lost each month as a share of the customer base."),
-    ("arpu", "ARPU ($ per customer per month)", 10.0, 200.0, 1.0, "$%.0f", 1.0,
+    ("arpu", "ARPU ($ per customer per month)", 10.0, 1000.0, 1.0, "$%.0f", 1.0,
      "Revenue per customer per month, before any price rise."),
     ("price_rise", "Price rise", 0.0, 25.0, 0.5, "%.1f%%", 100.0,
      "One-off ARPU increase that lands in the price-rise month."),
