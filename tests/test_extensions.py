@@ -371,3 +371,144 @@ def test_page_loads_shared_state_and_stock_heavy_toggle(monkeypatch):
     heavy_text = _markdown(at)
     assert "P10" in heavy_text
     assert "Fast view" not in heavy_text
+    from streamlit.testing.v1 import AppTest as _AT
+
+    # Stock commentary edits and resets without the widget-state crash.
+    auto_key = "_stock_cm_auto_MSFT"
+    auto = at.session_state[auto_key]
+    at.text_area(key="commentary_edit_stock_MSFT").set_value("Edited stock note.")
+    at.run()
+    at.button(key="stock_commentary_reset").click()
+    at.run()
+    assert not list(at.exception), at.exception[0].value
+    assert at.session_state["commentary_edit_stock_MSFT"] == auto
+
+
+# ---- Fault-hunt regression tests -------------------------------------------
+
+def test_flat_95_retention_nrr_equals_grr_without_seasonality_distortion():
+    drivers = dict(BASE, churn=0.05, price_rise=0.0)
+    standard = fpa.forecast(drivers, seasonality=fpa.RAW_SEASONALITY)
+    cohort = fpa.cohort_forecast(drivers, seasonality=fpa.RAW_SEASONALITY, retention=[0.95] * 12)
+    assert np.allclose(standard["Revenue"], cohort["Revenue"], atol=1e-6)
+    analysis = fpa.cohort_analysis(drivers, seasonality=fpa.RAW_SEASONALITY, retention=[0.95] * 12)
+    summary = analysis["summary"].set_index("Metric")["Value"]
+    nrr = float(summary["Net revenue retention (NRR)"])
+    grr = float(summary["Gross revenue retention (GRR)"])
+    assert nrr == pytest.approx(0.95 ** 11)
+    assert grr == pytest.approx(0.95 ** 11)
+    # With a price rise, NRR scales with the price change and GRR does not.
+    priced = dict(BASE, churn=0.05, price_rise=0.10, price_rise_month=1)
+    analysis2 = fpa.cohort_analysis(priced, seasonality=fpa.RAW_SEASONALITY, retention=[0.95] * 12)
+    summary2 = analysis2["summary"].set_index("Metric")["Value"]
+    assert float(summary2["Net revenue retention (NRR)"]) == pytest.approx(float(summary2["Gross revenue retention (GRR)"]) * 1.10)
+
+
+def test_runway_detects_exact_zero_cash_month():
+    idx = pd.period_range("2027-01", periods=3, freq="M")
+    cf = pd.DataFrame(
+        {
+            "Net cash change": [-100.0, -100.0, -100.0],
+            "Closing cash": [0.0, -100.0, -200.0],
+        },
+        index=idx,
+    )
+    summary = fpa.cash_summary(cf, starting_cash=100.0)
+    assert summary["runway_month"] == idx[0]
+
+
+def test_all_presets_apply_and_render_every_scenario(monkeypatch):
+    monkeypatch.setattr(stock, "fetch_financials", lambda t: _fake_fin(t))
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+    at.run()
+    for name, expected_base_arpu in (
+        ("subscription", 50.0),
+        ("software", 200.0),
+        ("retail", 38.0),
+        ("manufacturing", 250.0),
+    ):
+        at.selectbox(key="preset_choice").set_value(name)
+        at.run()
+        at.button(key="apply_preset").click()
+        at.run()
+        assert not list(at.exception), (name, at.exception[0].value)
+        assert at.session_state["drv_Base_arpu"] == pytest.approx(expected_base_arpu)
+        for scenario in ("Worst", "Base", "Best"):
+            at.radio(key="edit_scenario").set_value(scenario)
+            at.run()
+            assert not list(at.exception), (name, scenario, at.exception[0].value)
+        at.radio(key="edit_scenario").set_value("Base")
+        at.run()
+
+
+def test_commentary_edit_and_reset_do_not_crash(monkeypatch):
+    monkeypatch.setattr(stock, "fetch_financials", lambda t: _fake_fin(t))
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+    at.run()
+    auto = at.session_state["commentary_edit"]
+    assert str(auto).strip()
+    at.text_area(key="commentary_edit").set_value("My edited commentary.")
+    at.run()
+    assert at.session_state["commentary_edit"] == "My edited commentary."
+    at.button(key="commentary_reset").click()
+    at.run()
+    assert not list(at.exception), at.exception[0].value
+    assert at.session_state["commentary_edit"] == auto
+    # The grounding expander stays tied to the computed variance table.
+    text = _markdown(at)
+    assert "Variance table" in text
+    assert "Flexible budget" in text
+
+
+def test_snapshots_compare_and_share_round_trip_every_driver(monkeypatch):
+    monkeypatch.setattr(stock, "fetch_financials", lambda t: _fake_fin(t))
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+    at.run()
+    at.text_input(key="snap_label").set_value("Plan A")
+    at.run()
+    at.button(key="snap_save").click()
+    at.run()
+    for scenario in fpa.SCENARIO_ORDER:
+        at.session_state[f"drv_{scenario}_arpu"] = 99.0
+    at.text_input(key="snap_label").set_value("Plan B")
+    at.run()
+    at.button(key="snap_save").click()
+    at.run()
+    assert not list(at.exception)
+    text = _markdown(at)
+    assert "Plan A" in text and "Plan B" in text and "Current page" in text
+    saved = at.session_state["saved_scenarios"]
+    loaded_a = fpa.scenarios_from_json(saved["Plan A"])
+    loaded_b = fpa.scenarios_from_json(saved["Plan B"])
+    assert loaded_a["scenarios"]["Base"]["arpu"] == pytest.approx(BASE["arpu"])
+    assert loaded_b["scenarios"]["Base"]["arpu"] == pytest.approx(99.0)
+    cmp_a = fpa.scenario_summary(fpa.run_scenarios(loaded_a["scenarios"], seasonality=loaded_a["seasonality"]))
+    cmp_b = fpa.scenario_summary(fpa.run_scenarios(loaded_b["scenarios"], seasonality=loaded_b["seasonality"]))
+    assert cmp_a.loc["Base", "Revenue"] != pytest.approx(cmp_b.loc["Base", "Revenue"])
+
+    # Share link keeps every driver, seasonality, closed months and budget.
+    at.session_state["season_text"] = "1, 1.1, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+    at.session_state["n_actual"] = 3
+    at.session_state["budget_scenario"] = "Worst"
+    at.run()
+    at.button(key="share_link_btn").click()
+    at.run()
+    token = at.query_params["s"]
+    at2 = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+    at2.query_params["s"] = token
+    at2.run()
+    assert not list(at2.exception)
+    for scenario in fpa.SCENARIO_ORDER:
+        for key in fpa.DRIVER_KEYS:
+            assert at2.session_state[f"drv_{scenario}_{key}"] == pytest.approx(
+                at.session_state[f"drv_{scenario}_{key}"]
+            )
+    assert at2.session_state["season_text"] == at.session_state["season_text"]
+    assert at2.session_state["n_actual"] == 3
+    assert at2.session_state["budget_scenario"] == "Worst"
