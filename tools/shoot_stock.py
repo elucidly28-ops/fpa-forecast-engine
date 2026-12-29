@@ -7,15 +7,34 @@ that all required shots exist, have the right pixel size and distinct md5s.
 from __future__ import annotations
 
 import hashlib
+import sys
 import time
+import traceback
 from pathlib import Path
+from urllib.parse import quote
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import fpa  # noqa: E402
+
 URL = "http://localhost:8501"
 OUT = Path("docs/proof")
 QUALITY = 80
+LOG: list[str] = []
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+    LOG.append(str(message))
+
+
+def msft_url() -> str:
+    token = fpa.encode_state({"scenarios": fpa.SAMPLE_SCENARIOS, "ticker": "MSFT"})
+    return f"{URL}/?s={quote(token, safe='')}"
 
 SHOTS = {
     "stock_1440_top.jpg": (1440, 1000),
@@ -107,18 +126,20 @@ def wait_for_msft(page, timeout=90000):
 def shoot(page, name):
     path = OUT / name
     page.screenshot(path=str(path), type="jpeg", quality=QUALITY, full_page=False)
-    print(f"saved {path} ({path.stat().st_size} bytes)")
+    log(f"saved {path} ({path.stat().st_size} bytes)")
 
 
 def open_msft_page(browser, width, height):
+    log(f"open page {width}x{height}")
     page = browser.new_page(viewport={"width": width, "height": height})
-    page.goto(URL, timeout=90000, wait_until="domcontentloaded")
-    page.get_by_role("button", name="Try Microsoft").first.wait_for(
-        state="visible", timeout=90000
+    page.goto(msft_url(), timeout=90000, wait_until="domcontentloaded")
+    page.wait_for_function(
+        "() => !document.querySelector('[data-testid=\"stSpinner\"]')",
+        timeout=90000,
     )
     collapse_sidebar(page)
-    page.get_by_role("button", name="Try Microsoft").first.click(timeout=30000, force=True)
-    wait_for_msft(page)
+    wait_for_msft(page, timeout=120000)
+    log("page ready")
     return page
 
 
@@ -135,7 +156,7 @@ def verify_shots():
         if digest in digests:
             raise RuntimeError(f"Duplicate md5: {name} and {digests[digest]} = {digest}")
         digests[digest] = name
-        print(f"ok {name}: {path.stat().st_size} bytes {expected_size[0]}x{expected_size[1]} md5 {digest}")
+        log(f"ok {name}: {path.stat().st_size} bytes {expected_size[0]}x{expected_size[1]} md5 {digest}")
 
 
 def main():
@@ -179,4 +200,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        OUT.mkdir(parents=True, exist_ok=True)
+        detail = traceback.format_exc() + "\n--- log ---\n" + "\n".join(LOG)
+        (OUT / "shoot_error.txt").write_text(detail, encoding="utf-8")
+        raise
