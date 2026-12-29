@@ -86,6 +86,8 @@ class Financials:
     tax: float | None = None
     net_income: float | None = None
     revenue_history: list[tuple[str, float]] = field(default_factory=list)
+    fiscal_year_end: str = ""
+    history: list[dict[str, Any]] = field(default_factory=list)
     source: str = SOURCE_URL
 
 
@@ -107,11 +109,13 @@ class StockModel:
     runs: dict[str, pd.DataFrame]
     summary: pd.DataFrame
     tornado: pd.DataFrame
-    mc: fpa.MonteCarloResult
+    mc: fpa.MonteCarloResult | None
     breakeven: dict[str, Any]
     be_revenue_monthly: list[float]
     commentary: str
     top_lever: str
+    cash_flow: pd.DataFrame | None = None
+    cash_summary: dict[str, Any] | None = None
 
 
 @dataclass
@@ -271,6 +275,10 @@ def extract_financials(ticker: str, info: dict, income: pd.DataFrame) -> Financi
     latest = cols[selected_idx]
     prior = cols[selected_idx + 1] if len(cols) > selected_idx + 1 else None
     fin.fiscal_year = _fiscal_label(latest)
+    try:
+        fin.fiscal_year_end = pd.Timestamp(latest).strftime("%Y-%m-%d")
+    except Exception:
+        fin.fiscal_year_end = ""
     fin.prior_fiscal_year = _fiscal_label(prior) if prior is not None else ""
     fin.revenue = _row_value(income, REVENUE_ROWS, latest)
     fin.cogs = _row_value(income, COGS_ROWS, latest)
@@ -284,11 +292,36 @@ def extract_financials(ticker: str, info: dict, income: pd.DataFrame) -> Financi
     if fin.opex is None and None not in (fin.revenue, fin.cogs, fin.operating_income):
         fin.opex = fin.revenue - fin.cogs - fin.operating_income
     history: list[tuple[str, float]] = []
+    full_history: list[dict[str, Any]] = []
     for col in reversed(cols[selected_idx:]):
         rev = _row_value(income, REVENUE_ROWS, col)
-        if rev is not None:
-            history.append((_fiscal_label(col), rev))
+        if rev is None:
+            continue
+        history.append((_fiscal_label(col), rev))
+        row_cogs = _row_value(income, COGS_ROWS, col)
+        row_opinc = _row_value(income, OPINC_ROWS, col)
+        row_opex = _row_value(income, OPEX_ROWS, col)
+        if row_opex is None and row_opinc is not None and row_cogs is not None:
+            row_opex = rev - row_cogs - row_opinc
+        try:
+            end_text = pd.Timestamp(col).strftime("%Y-%m-%d")
+        except Exception:
+            end_text = ""
+        full_history.append(
+            {
+                "year": _fiscal_label(col),
+                "fiscal_year_end": end_text,
+                "revenue": rev,
+                "cogs": row_cogs,
+                "opex": row_opex,
+                "operating_income": row_opinc,
+                "pretax_income": _row_value(income, PRETAX_ROWS, col),
+                "tax": _row_value(income, TAX_ROWS, col),
+                "net_income": _row_value(income, NET_ROWS, col),
+            }
+        )
     fin.revenue_history = history
+    fin.history = full_history
     return fin
 
 
@@ -492,8 +525,12 @@ def _clean_number(value: float | None, default: float) -> float:
     return float(value)
 
 
-def build_model(fin: Financials) -> StockModel:
-    """Build scenarios, forecast, tornado, Monte Carlo, break-even and commentary."""
+def build_model(fin: Financials, heavy: bool = True) -> StockModel:
+    """Build scenarios, forecast, tornado, Monte Carlo, break-even, cash and commentary.
+
+    Set heavy=False to skip the Monte Carlo simulation (2,000 runs). The page
+    loads the fast model first and runs the simulation only when asked.
+    """
     reason, message = classify(fin)
     if reason != "ok":
         raise ValueError(message or f"{fin.ticker} cannot be modelled.")
@@ -568,21 +605,33 @@ def build_model(fin: Financials) -> StockModel:
     if len(growth_hist) >= 2:
         hist_sd = float(np.std(growth_hist[-4:], ddof=1)) / math.sqrt(fpa.N_MONTHS)
         growth_sd = max(0.003, min(0.03, hist_sd))
-    mc = fpa.monte_carlo(
-        scenarios["Base"],
-        n=fpa.MONTE_CARLO_RUNS,
-        seed=fpa.MONTE_CARLO_SEED,
-        growth_sd=growth_sd,
-        churn_sd=0.0,
-        arpu_sd=0.03,
-        seasonality=FLAT_SEASONALITY,
-    )
+    mc = None
+    if heavy:
+        mc = fpa.monte_carlo(
+            scenarios["Base"],
+            n=fpa.MONTE_CARLO_RUNS,
+            seed=fpa.MONTE_CARLO_SEED,
+            growth_sd=growth_sd,
+            churn_sd=0.0,
+            arpu_sd=0.03,
+            seasonality=FLAT_SEASONALITY,
+        )
     be = fpa.breakeven_analysis(scenarios["Base"], runs["Base"], seasonality=FLAT_SEASONALITY)
     be_monthly: list[float] = []
     for month in range(1, fpa.N_MONTHS + 1):
         be_monthly.append(
             fpa.breakeven_customers(scenarios["Base"], month, seasonality=FLAT_SEASONALITY)
         )
+
+    cash_start = revenue * 0.10
+    stock_cf = fpa.cash_flow(
+        runs["Base"],
+        starting_cash=cash_start,
+        collection_days=45.0,
+        payment_days=45.0,
+        capex_monthly=revenue * 0.03 / fpa.N_MONTHS,
+    )
+    stock_cash_summary = fpa.cash_summary(stock_cf, starting_cash=cash_start)
 
     model = StockModel(
         ticker=fin.ticker,
@@ -606,12 +655,14 @@ def build_model(fin: Financials) -> StockModel:
         be_revenue_monthly=be_monthly,
         commentary="",
         top_lever=top_lever,
+        cash_flow=stock_cf,
+        cash_summary=stock_cash_summary,
     )
     model.commentary = build_commentary(fin, model, growth_note)
     return model
 
 
-def analyse_financials(fin: Financials) -> StockResult:
+def analyse_financials(fin: Financials, heavy: bool = True) -> StockResult:
     """Classify and model one set of Financials. Never raises."""
     lists = ""
     exchange = ""
@@ -639,7 +690,7 @@ def analyse_financials(fin: Financials) -> StockResult:
                 exchange=exchange,
                 financials=fin,
             )
-        model = build_model(fin)
+        model = build_model(fin) if heavy else build_model(fin, heavy=False)
         return StockResult(
             ticker=fin.ticker,
             name=fin.name,
@@ -667,7 +718,7 @@ def analyse_financials(fin: Financials) -> StockResult:
         )
 
 
-def analyse_ticker(ticker: str) -> StockResult:
+def analyse_ticker(ticker: str, heavy: bool = True) -> StockResult:
     """Fetch real financials and build the full stock model. Never raises."""
     ticker = normalise_ticker(ticker)
     try:
@@ -690,7 +741,7 @@ def analyse_ticker(ticker: str) -> StockResult:
             lists="",
             exchange="",
         )
-    return analyse_financials(fin)
+    return analyse_financials(fin, heavy=heavy)
 
 
 # ---------------------------------------------------------------------------
