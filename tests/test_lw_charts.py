@@ -173,10 +173,9 @@ def test_attribution_logo_is_disabled_and_credit_link_is_present():
     assert "attributionLogo: false" in chart.html
     assert "lightweight-charts@5.4.0" in chart.html
     assert "cdn.jsdelivr.net/npm/lightweight-charts@5.4.0" in chart.html
-    for name in ("_app_part2.py", "_app_stock.py"):
-        text = (ROOT / name).read_text(encoding="utf-8")
-        assert 'href="https://www.tradingview.com/"' in text, name
-        assert "Lightweight Charts by TradingView" in text, name
+    app_text = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert 'href="https://www.tradingview.com/"' in app_text
+    assert "Lightweight Charts by TradingView" in app_text
 
 
 def test_pane_seam_gap_and_entire_text_only_axis_labels():
