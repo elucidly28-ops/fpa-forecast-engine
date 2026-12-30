@@ -264,7 +264,6 @@ def scenario_revenue_figure(runs: dict[str, pd.DataFrame], selected: str, dark: 
             }
         )
     pane = {
-        "title": "Monthly revenue by scenario",
         "show_time": True,
         "price_format": "money",
         "time_labels": labels,
