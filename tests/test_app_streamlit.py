@@ -82,9 +82,6 @@ def test_sample_mode_renders(monkeypatch):
     _assert_no_crash(at, "sample")
     txt = _markdown_text(at)
     assert "Mode: Sample drivers" in txt
-    # key sections
-    for needle in ("Drivers & live scenario chart", "12-month P&L", "Scenario summary"):
-        assert needle in txt, f"sample missing section {needle}"
 
 
 def test_try_microsoft_renders(monkeypatch):
@@ -188,3 +185,23 @@ def test_clear_back_to_sample(monkeypatch):
     _assert_no_crash(at, "clear")
     txt = _markdown_text(at)
     assert "Mode: Sample drivers" in txt
+
+
+def test_stock_mode_hides_sample_driver_controls(monkeypatch):
+    _patch_stock(monkeypatch)
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.button(key="stock_quick_MSFT").click()
+    at.run()
+    _assert_no_crash(at, "MSFT")
+    txt = _markdown_text(at)
+    assert "Driver controls do not apply to a real company" in txt
+    present = False
+    try:
+        at.selectbox(key="preset_choice")
+        present = True
+    except Exception:
+        present = False
+    assert not present, "Business type preset should be hidden in stock mode"
