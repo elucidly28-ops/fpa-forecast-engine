@@ -125,6 +125,18 @@ _TEMPLATE = r"""<!DOCTYPE html>
     return;
   }
   var LC = window.LightweightCharts;
+  function fitPadded(chart) {
+    chart.timeScale().fitContent();
+    try {
+      var range = chart.timeScale().getVisibleLogicalRange();
+      if (range && isFinite(range.from) && isFinite(range.to)) {
+        var span = range.to - range.from;
+        if (span > 0) {
+          chart.timeScale().setVisibleLogicalRange({ from: range.from - 0.6, to: range.to + 0.6 });
+        }
+      }
+    } catch (e) {}
+  }
   function compactMoney(v) {
     if (v === null || v === undefined || !isFinite(v)) return "n/a";
     var sign = v < 0 ? "-" : "";
@@ -295,7 +307,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
         empty.textContent = "No data to chart";
         paneEl.appendChild(empty);
       }
-      chart.timeScale().fitContent();
+      fitPadded(chart);
       entries.push({ chart: chart, host: host });
     });
     function resizeAll() {
@@ -307,7 +319,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
     }
     function finish() {
       resizeAll();
-      entries.forEach(function (item) { item.chart.timeScale().fitContent(); });
+      entries.forEach(function (item) { fitPadded(item.chart); });
       loading.style.display = "none";
       panesHost.style.display = "flex";
       wrap.dataset.lwChartReady = "1";
