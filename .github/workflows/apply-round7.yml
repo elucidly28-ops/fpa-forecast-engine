@@ -1,0 +1,50 @@
+name: Apply round 7
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-round7.yml
+      - .round7/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild and check patch
+        run: |
+          set -euo pipefail
+          {
+            cat .round7/r7p.00
+            for f in .round7/r7p.01 .round7/r7p.02 .round7/r7p.03; do
+              base64 -d "$f"
+            done
+          } > /tmp/round7.patch.gz
+          md5sum /tmp/round7.patch.gz
+          gzip -dc /tmp/round7.patch.gz > /tmp/round7.patch
+          md5sum /tmp/round7.patch
+          git apply --check /tmp/round7.patch
+      - name: Commit each changed file
+        run: |
+          set -euo pipefail
+          git apply /tmp/round7.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in requirements.txt .github/workflows/shoot-stock-proof.yml README.md lw_charts.py ui_charts.py _app_part1.py _app_part2.py _app_stock.py tests/test_app_streamlit.py tests/test_lw_charts.py tools/shoot_stock.py; do
+            git add -- "$f"
+            git commit -m "Update $f for Lightweight Charts round 7"
+            git push origin HEAD:main
+          done
+      - name: Remove temporary apply files
+        run: |
+          set -euo pipefail
+          git rm -q .round7/r7p.00 .round7/r7p.01 .round7/r7p.02 .round7/r7p.03 .github/workflows/apply-round7.yml
+          git commit -m "Remove temporary round 7 apply files"
+          git push origin HEAD:main
