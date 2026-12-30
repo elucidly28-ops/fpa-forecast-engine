@@ -239,10 +239,40 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
             continue
         box.evaluate("el => el.scrollIntoView({block: 'center'})")
         time.sleep(0.4)
-        combo.click()
-        page.wait_for_selector(
-            '[data-baseweb="popover"] [role="option"]', state="visible", timeout=15000
-        )
+        target = box.locator('[data-baseweb="select"]').first
+        if target.count() == 0:
+            target = combo
+        target.click()
+        opened = False
+        try:
+            page.wait_for_selector(
+                '[data-baseweb="popover"] [role="option"]', state="visible", timeout=4000
+            )
+            opened = True
+        except Exception:
+            opened = False
+        if not opened:
+            combo.focus()
+            page.keyboard.press("ArrowDown")
+            try:
+                page.wait_for_selector(
+                    '[data-baseweb="popover"] [role="option"]', state="visible", timeout=6000
+                )
+                opened = True
+            except Exception:
+                opened = False
+        if not opened:
+            diag = page.evaluate(
+                """() => ({
+                    popovers: document.querySelectorAll('[data-baseweb="popover"]').length,
+                    listboxes: document.querySelectorAll('[role="listbox"]').length,
+                    options: document.querySelectorAll('[role="option"]').length,
+                    selects: document.querySelectorAll('[data-testid="stSelectbox"]').length,
+                    active: document.activeElement ? document.activeElement.tagName + ':' +
+                        (document.activeElement.getAttribute('role') || '') : ''
+                })"""
+            )
+            raise RuntimeError(f"Dropdown did not open at {label}: {diag}")
         time.sleep(0.5)
         cbox = combo.bounding_box()
         if not cbox:
