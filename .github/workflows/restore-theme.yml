@@ -1,0 +1,43 @@
+name: Restore theme file
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Put back the last good ui_theme.py
+        run: |
+          set -e
+          git checkout 38558e8d38dc356536a083f1a8690baa277cae7e -- ui_theme.py
+          wc -c ui_theme.py
+          head -3 ui_theme.py
+
+      - name: Remove the test files
+        run: |
+          set -e
+          rm -f test_push.txt test_small.txt test_large.txt
+          rm -f docs/proof/_alphanumtest.txt docs/proof/_chunktest.txt docs/proof/_chunktest2.txt \
+                docs/proof/_diag.txt docs/proof/_payload_test.txt docs/proof/_plustest.txt \
+                docs/proof/_sizetest2.txt docs/proof/_sizetest5k.txt docs/proof/_sizetest9k.txt \
+                docs/proof/_tripleplus.txt docs/proof/_test_single.jpg docs/proof/test_390.jpg
+          rm -rf docs/proof/_testbatch
+          rm -f .github/workflows/diag2.yml .github/workflows/diag3.yml
+          ls docs/proof
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "fpa-restore"
+          git config user.email "fpa-restore@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore ui_theme.py and remove test files" || echo "nothing to commit"
+          git push
