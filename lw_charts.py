@@ -132,7 +132,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
       if (range && isFinite(range.from) && isFinite(range.to)) {
         var span = range.to - range.from;
         if (span > 0) {
-          chart.timeScale().setVisibleLogicalRange({ from: range.from - 0.6, to: range.to + 0.6 });
+          chart.timeScale().setVisibleLogicalRange({ from: range.from - 1.0, to: range.to + 1.0 });
         }
       }
     } catch (e) {}
