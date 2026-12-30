@@ -261,3 +261,9 @@ def test_empty_and_single_point_series_do_not_throw():
     )
     assert zero_chart.spec["panes"][0]["series"][0]["data"] == []
     assert "No data to chart" in zero_chart.html
+
+
+def test_stray_sidebar_expand_glyph_is_hidden():
+    css = theme_css(True)
+    assert '[data-testid="stExpandSidebarButton"]' in css
+    assert 'display: none !important' in css
