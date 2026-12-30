@@ -1,3 +1,5 @@
+from ui_theme import chart_colors
+
 # --- variance summary -----------------------------------------------------
 st.markdown(
     f'<div class="subhead">Variance summary · {period_label_text} · {budget_scenario} budget</div>',
@@ -209,9 +211,7 @@ st.markdown(
 )
 with st.container(key="panel_rolling_chart"):
     fig_roll = rolling_figure(rolling, roll_sources, dark)
-    st.plotly_chart(
-        fig_roll, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_rolling"
-    )
+    fig_roll.render()
     st.caption(
         "Top: monthly revenue · bottom: monthly EBIT. Accent bars are closed months at "
         f"actual; muted bars are budget months. Closed months: {n_eff} of {fpa.N_MONTHS}."
@@ -368,18 +368,21 @@ else:
             [
                 {
                     "label": "P10 · bad year",
-                    "value": money(mc_result.p10),
+                    "value": money_compact(mc_result.p10),
+                    "title": money(mc_result.p10),
                     "sub": "10% of runs end below this annual EBIT",
                     "tone": "neg" if mc_result.p10 < 0 else "",
                 },
                 {
                     "label": "P50 · median",
-                    "value": money(mc_result.p50),
+                    "value": money_compact(mc_result.p50),
+                    "title": money(mc_result.p50),
                     "sub": f"Mean {money(mc_result.mean)} over {mc_result.n:,} runs",
                 },
                 {
                     "label": "P90 · good year",
-                    "value": money(mc_result.p90),
+                    "value": money_compact(mc_result.p90),
+                    "title": money(mc_result.p90),
                     "sub": "10% of runs end above this annual EBIT",
                     "tone": "pos",
                 },
@@ -397,12 +400,10 @@ else:
         fig_mc = mc_figure(
             mc_result.samples, mc_result.p10, mc_result.p50, mc_result.p90, dark
         )
-        st.plotly_chart(
-            fig_mc, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_mc"
-        )
+        fig_mc.render()
         st.caption(
-            "Histogram of annual EBIT across the runs; dotted lines are P10 and P90, the solid "
-            "line is the median. Independent normal draws around Base growth, churn and ARPU, "
+            "Histogram of annual EBIT across the runs; markers show P10, P50 and P90. "
+            "Independent normal draws around Base growth, churn and ARPU, "
             f"clipped at zero; seed {mc_result.seed}. Sample assumptions only."
         )
 
@@ -468,7 +469,7 @@ if be["month"] is not None:
 else:
     turn_card = {
         "label": "First EBIT-positive month",
-        "value": "Not in 12 months",
+        "value": "Not in 12 mo",
         "sub": "Base EBIT stays at or below zero under these drivers",
         "tone": "neg",
     }
@@ -508,12 +509,10 @@ st.markdown(
 )
 with st.container(key="panel_breakeven_chart"):
     fig_be = breakeven_figure(base_pnl, be_customers_monthly, dark, be["month"])
-    st.plotly_chart(
-        fig_be, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_breakeven"
-    )
+    fig_be.render()
     st.caption(
         "Base plan customers (solid) against the customers needed to break even each month "
-        "(dashed). The dotted vertical line marks the first EBIT-positive month."
+        "(dashed). The dot marker shows the first EBIT-positive month."
     )
 st.markdown(
     '<div class="note">Customers needed_t = fixed opex_t / (ARPU_t × Season_t × (1 - COGS% - '
