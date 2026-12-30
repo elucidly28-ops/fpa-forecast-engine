@@ -245,9 +245,7 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
         target.click()
         opened = False
         try:
-            page.wait_for_selector(
-                '[data-baseweb="popover"] [role="option"]', state="visible", timeout=4000
-            )
+            page.wait_for_selector('[role="option"]', state="visible", timeout=4000)
             opened = True
         except Exception:
             opened = False
@@ -255,9 +253,7 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
             combo.focus()
             page.keyboard.press("ArrowDown")
             try:
-                page.wait_for_selector(
-                    '[data-baseweb="popover"] [role="option"]', state="visible", timeout=6000
-                )
+                page.wait_for_selector('[role="option"]', state="visible", timeout=6000)
                 opened = True
             except Exception:
                 opened = False
@@ -285,12 +281,13 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
                     return r.width > 0 && r.height > 0 && s.display !== 'none' &&
                         s.visibility !== 'hidden' && s.opacity !== '0';
                 };
-                const pop = Array.from(document.querySelectorAll('[data-baseweb="popover"]'))
-                    .find(visible);
-                if (!pop) return {error: 'no visible popover'};
-                const pr = pop.getBoundingClientRect();
-                const list = pop.querySelector('[role="listbox"]') || pop.querySelector('ul') || pop;
-                const opts = Array.from(pop.querySelectorAll('[role="option"]'));
+                const list = Array.from(document.querySelectorAll('[role="listbox"]'))
+                    .find(visible) ||
+                    Array.from(document.querySelectorAll('[data-baseweb="popover"]'))
+                        .find(visible);
+                if (!list) return {error: 'no visible listbox'};
+                const pr = list.getBoundingClientRect();
+                const opts = Array.from(list.querySelectorAll('[role="option"]'));
                 const rgb = (c) => {
                     const m = String(c).match(/rgba?\\(([^)]+)\\)/);
                     if (!m) return null;
@@ -330,17 +327,17 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
                         bg: lum(os.backgroundColor)
                     };
                 });
+                const parentBg = [list, list.parentElement, list.parentElement ? list.parentElement.parentElement : null]
+                    .filter(Boolean).map((el) => lum(getComputedStyle(el).backgroundColor));
                 return {
                     error: null,
                     pop: {top: pr.top, bottom: pr.bottom, left: pr.left, right: pr.right},
                     vw: window.innerWidth, vh: window.innerHeight,
-                    popBg: lum(getComputedStyle(pop).backgroundColor),
+                    popBg: parentBg[1] === undefined ? null : parentBg[1],
                     listBg: lum(getComputedStyle(list).backgroundColor),
                     optionCount: opts.length,
                     badOptions: optionInfo.filter((x) => x.cut || x.clipped || x.ellipsis),
-                    whiteBg: [lum(getComputedStyle(pop).backgroundColor),
-                        lum(getComputedStyle(list).backgroundColor),
-                        ...optionInfo.map((x) => x.bg)]
+                    whiteBg: [...parentBg, ...optionInfo.map((x) => x.bg)]
                         .filter((v) => v !== null && v > 110),
                     texts: optionInfo.slice(0, 4).map((x) => x.text)
                 };
