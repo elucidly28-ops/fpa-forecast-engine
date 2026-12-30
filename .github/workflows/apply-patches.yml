@@ -7,20 +7,99 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: apply patches
+      - name: apply edits and deletions
         run: |
           set -e
-          for p in patches/*.patch; do
-            echo "Applying $p"
-            git apply --whitespace=nowarn "$p"
-          done
-          rm -rf patches
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("_app_part1.py")
+          s = p.read_text(encoding="utf-8")
+          old = '''st.markdown(
+    section_head_html(
+        "01",
+        "Drivers & live scenario chart",
+        _section01_desc,
+    ),
+    unsafe_allow_html=True,
+)'''
+          new = '''if stock_mode:
+    _section01_heading = "Model & live scenario chart"
+else:
+    _section01_heading = "Drivers & live scenario chart"
+st.markdown(
+    section_head_html(
+        "01",
+        _section01_heading,
+        _section01_desc,
+    ),
+    unsafe_allow_html=True,
+)'''
+          assert old in s, "heading block not found"
+          p.write_text(s.replace(old, new, 1), encoding="utf-8")
+
+          p = Path("ui_theme.py")
+          s = p.read_text(encoding="utf-8")
+          old = '[data-testid="stSliderThumbValue"] { background-color: var(--fpa-surface) !important; color: var(--fpa-text) !important; border: 1px solid var(--fpa-border) !important; font-size: 11.5px !important; border-radius: 8px !important; z-index: 1 !important; }'
+          new = old + '\n/* Hide a slider floating value pill while any dropdown list is open, so a bare value can never float without its label. */\nbody:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"] { display: none !important; }'
+          assert old in s, "slider pill rule not found"
+          p.write_text(s.replace(old, new, 1), encoding="utf-8")
+
+          p = Path("tests/test_app_streamlit.py")
+          s = p.read_text(encoding="utf-8")
+          marker = "def test_stock_mode_section01_uses_one_column():"
+          assert marker in s
+          addition = '''
+
+def test_stock_mode_heading_says_model_not_drivers(monkeypatch):
+    _patch_stock(monkeypatch)
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.button(key="stock_quick_MSFT").click()
+    at.run()
+    _assert_no_crash(at, "MSFT")
+    txt = _markdown_text(at)
+    assert "Model & live scenario chart" in txt
+    assert "Drivers & live scenario chart" not in txt
+
+
+def test_dropdown_value_pill_hides_when_list_open():
+    css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
+    assert 'body:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"]' in css
+    assert "display: none !important" in css
+
+
+def test_dead_duplicate_files_are_gone():
+    for rel in (
+        "_fpa_part1.py",
+        "_fpa_part2.py",
+        "_fpa_part3.py",
+        "_fpa_shim.py",
+        "_app_shim.py",
+        "tools/fix_stock_section.py",
+        "tools/fix_test_stock.py",
+    ):
+        assert not (ROOT / rel).exists(), f"dead file still present: {rel}"
+'''
+          if "test_stock_mode_heading_says_model_not_drivers" not in s:
+              s = s.rstrip() + "\n" + addition
+          p.write_text(s, encoding="utf-8")
+          PY
+          rm -f _fpa_part1.py _fpa_part2.py _fpa_part3.py _fpa_shim.py _app_shim.py tools/fix_stock_section.py tools/fix_test_stock.py
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo no changes; else
-            git commit -m "Apply layout move patches"
+            git commit -m "Round 9: heading, dropdown pill, dead files, tests"
             git push origin HEAD:main
           fi
+      - name: remove self
+        run: |
+          rm -f .github/workflows/r9-apply.yml .github/workflows/apply-patches.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -m "Remove r9-apply and apply-patches workflows"; git push origin HEAD:main; }
