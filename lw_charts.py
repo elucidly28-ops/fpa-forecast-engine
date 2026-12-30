@@ -125,15 +125,10 @@ _TEMPLATE = r"""<!DOCTYPE html>
     return;
   }
   var LC = window.LightweightCharts;
-  function fitPadded(chart) {
-    chart.timeScale().fitContent();
+  function fitPadded(chart, count) {
     try {
-      var range = chart.timeScale().getVisibleLogicalRange();
-      if (range && isFinite(range.from) && isFinite(range.to)) {
-        var span = range.to - range.from;
-        if (span > 0) {
-          chart.timeScale().setVisibleLogicalRange({ from: range.from - 1.0, to: range.to + 1.0 });
-        }
+      if (count > 0) {
+        chart.timeScale().setVisibleLogicalRange({ from: -1, to: count });
       }
     } catch (e) {}
   }
@@ -259,6 +254,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
       panesHost.appendChild(paneEl);
       var chart = LC.createChart(host, buildOptions(pane));
       var paneHasData = false;
+      var maxLen = 0;
       (pane.series || []).forEach(function (s) {
         var data = (s.data || []).map(function (pt) {
           var out = { time: pt.time, value: pt.value };
@@ -270,6 +266,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
         });
         if (!data.length) return;
         paneHasData = true;
+        if (data.length > maxLen) maxLen = data.length;
         var def = s.type === "histogram" ? LC.HistogramSeries : LC.LineSeries;
         var opts = {
           color: s.color || theme.accent,
@@ -307,8 +304,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
         empty.textContent = "No data to chart";
         paneEl.appendChild(empty);
       }
-      fitPadded(chart);
-      entries.push({ chart: chart, host: host });
+      entries.push({ chart: chart, host: host, count: maxLen });
     });
     function resizeAll() {
       entries.forEach(function (item) {
@@ -320,7 +316,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
     function finish() {
       panesHost.style.display = "flex";
       resizeAll();
-      entries.forEach(function (item) { fitPadded(item.chart); });
+      entries.forEach(function (item) { fitPadded(item.chart, item.count); });
       loading.style.display = "none";
       wrap.dataset.lwChartReady = "1";
     }
