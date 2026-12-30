@@ -424,8 +424,8 @@ if stock_mode:
         callout_html(
             "ok",
             f"<strong>Mode: Real stock: {html_lib.escape(_stock_result.ticker)}</strong>. "
-            "Reported financials drive every forecast view below. Sample driver sliders are "
-            "ignored in this mode.",
+            "Reported financials drive every forecast view below. Driver controls do not "
+            "apply to a real company and are hidden below.",
             "Active mode",
         ),
         unsafe_allow_html=True,
