@@ -1,11 +1,11 @@
 Traceback (most recent call last):
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 755, in <module>
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 771, in <module>
     main()
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 689, in main
-    check_dropdowns(page, "stock 1440 company pick")
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 298, in check_dropdowns
-    raise RuntimeError(f"Dropdown did not open at {label}: {diag}")
-RuntimeError: Dropdown did not open at stock 1440 company pick: {'popovers': 0, 'listboxes': 0, 'options': 0, 'selects': 2, 'active': 'MAIN:', 'html': '<div class="stSelectbox" data-testid="stSelectbox"><label data-testid="stWidgetLabel" class="st-emotion-cache-mjwbh5 eyxlljl0"><span aria-hidden="true"><div class="st-emotion-cache-8qtt9j e1ctih3t0" data-testid="stMarkdownContainer"><p>Pick a company</p></div></span><div class="st-emotion-cache-7e7wz2 eyxlljl1"><span class="stTooltipIcon st-emotion-cache-jrdzum ef3bkur1" data-testid="stTooltipIcon"><span data-testid="stTooltipHoverTarget" class="stTooltipHoverTarget" style="display: flex; flex-direction: row; justify-content: flex-end; width: auto;"><button type="button" aria-label="Help for Pick a company" class="st-emotion-cache-13513ok ef3bkur0"><svg xmlns="http://www.w3.org/2000/svg" width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button></span></span></div></label><template><div class="st-emotion-cache-bayjp8 equpb2c0" data-rac="" role="group"></div></template><div class="react-aria-Co', 'inertPath': ['DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11']}
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 712, in main
+    check_axis_labels(page, "stock 1440")
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 495, in check_axis_labels
+    raise RuntimeError(
+RuntimeError: Chart canvas edge/logo fault at stock 1440: bad=[{'kind': 'price', 'w': 56, 'h': 148, 'edges': {'top': 19, 'bottom': 0, 'left': 0, 'right': 0}}] logoPixels=0
 
 --- log ---
 open page 1440x1000 sample
@@ -16,9 +16,11 @@ dropdown ok at sample 1440 preset #0: 4 options, below, dark list
 saved docs/proof/lw_dropdown_1440.jpg (115101 bytes)
 dropdowns ok at sample 1440 preset: 1
 axis labels and logo clean at sample 1440: 7 chart frames
-saved docs/proof/lw_sample_1440.jpg (118942 bytes)
+saved docs/proof/lw_sample_1440.jpg (118936 bytes)
 open page 1440x1000 stock
 page ready · 9 Lightweight Charts panels ready
 kpi tiles ok at stock 1440
 no page horizontal scroll at stock 1440
 dropdown ok at stock 1440 company pick #0: 1 options, below, dark list
+dropdowns ok at stock 1440 company pick: 1
+saved docs/proof/stock_1440_top.jpg (121872 bytes)
