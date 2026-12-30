@@ -635,97 +635,95 @@ st.markdown(
 left, right = st.columns([1.02, 1.15], gap="medium")
 with left:
     with st.container(key="panel_drivers_inputs"):
-        _preset_names = list(fpa.DRIVER_PRESETS)
-        _preset_labels = {k: fpa.DRIVER_PRESETS[k]["label"] for k in _preset_names}
-        _preset_choice = st.selectbox(
-            "Business type preset",
-            _preset_names,
-            index=0,
-            format_func=lambda k: _preset_labels[k],
-            key="preset_choice",
-            disabled=stock_mode,
-            help="A ready-made driver set for a business type. Apply it, then edit the sliders freely.",
-        )
-        st.caption(fpa.DRIVER_PRESETS[_preset_choice]["description"])
-        st.button(
-            "Apply preset to all scenarios",
-            on_click=_apply_preset,
-            key="apply_preset",
-            disabled=stock_mode,
-            use_container_width=True,
-        )
-        selected = st.radio(
-            "Scenario to edit",
-            fpa.SCENARIO_ORDER,
-            index=1,
-            horizontal=True,
-            key="edit_scenario",
-            label_visibility="collapsed",
-        )
-        st.caption(
-            f"Editing: {selected}. Changes stay in this scenario only; all three scenarios "
-            "re-run together."
-        )
         if stock_mode:
             st.markdown(
-                '<div class="note">Sample driver sliders are disabled in stock mode: the '
-                'real company financials drive the forecast. Clear the company above to '
-                'return to the sample sliders.</div>',
+                '<div class="note">Driver controls do not apply to a real company: '
+                'the stock model uses reported financials. Clear the company above to '
+                'return to the sample driver sliders.</div>',
                 unsafe_allow_html=True,
             )
-        for key, label, lo, hi, step, fmt, scale, help_text in SLIDER_SPECS:
-            widget_key = f"drv_{selected}_{key}"
-            default_display = float(fpa.SAMPLE_SCENARIOS[selected][key]) * scale
-            current = st.session_state.get(widget_key, default_display)
-            try:
-                current = float(current)
-            except (TypeError, ValueError):
-                current = float(default_display)
-            current = min(max(current, lo), hi)
-            st.slider(
-                label,
-                min_value=float(lo),
-                max_value=float(hi),
-                value=float(current),
-                step=float(step),
-                format=fmt,
-                key=widget_key,
-                help=help_text,
-                disabled=stock_mode,
+            selected = "Base"
+        else:
+            _preset_names = list(fpa.DRIVER_PRESETS)
+            _preset_labels = {k: fpa.DRIVER_PRESETS[k]["label"] for k in _preset_names}
+            _preset_choice = st.selectbox(
+                "Business type preset",
+                _preset_names,
+                index=0,
+                format_func=lambda k: _preset_labels[k],
+                key="preset_choice",
+                help="A ready-made driver set for a business type. Apply it, then edit the sliders freely.",
             )
-        with st.expander("Seasonality weights (12 months)", expanded=False):
-            st.text_input(
-                "Monthly weights, comma separated (Jan to Dec)",
-                value=season_text,
-                key="season_text",
-                disabled=stock_mode,
-                help=(
-                    "Weights are normalised to average 1.000, so seasonality moves revenue "
-                    "between months but never changes the annual total."
-                ),
+            st.caption(fpa.DRIVER_PRESETS[_preset_choice]["description"])
+            st.button(
+                "Apply preset to all scenarios",
+                on_click=_apply_preset,
+                key="apply_preset",
+                use_container_width=True,
             )
-            if season_error:
-                st.markdown(
-                    callout_html(
-                        "danger",
-                        "<strong>Using the sample seasonality weights.</strong> "
-                        + html_lib.escape(season_error),
-                    ),
-                    unsafe_allow_html=True,
+            selected = st.radio(
+                "Scenario to edit",
+                fpa.SCENARIO_ORDER,
+                index=1,
+                horizontal=True,
+                key="edit_scenario",
+                label_visibility="collapsed",
+            )
+            st.caption(
+                f"Editing: {selected}. Changes stay in this scenario only; all three scenarios "
+                "re-run together."
+            )
+            for key, label, lo, hi, step, fmt, scale, help_text in SLIDER_SPECS:
+                widget_key = f"drv_{selected}_{key}"
+                default_display = float(fpa.SAMPLE_SCENARIOS[selected][key]) * scale
+                current = st.session_state.get(widget_key, default_display)
+                try:
+                    current = float(current)
+                except (TypeError, ValueError):
+                    current = float(default_display)
+                current = min(max(current, lo), hi)
+                st.slider(
+                    label,
+                    min_value=float(lo),
+                    max_value=float(hi),
+                    value=float(current),
+                    step=float(step),
+                    format=fmt,
+                    key=widget_key,
+                    help=help_text,
                 )
-            else:
-                st.markdown(
-                    callout_html(
-                        "info" if season["normalised"] else "ok",
-                        html_lib.escape(season["message"]),
+            with st.expander("Seasonality weights (12 months)", expanded=False):
+                st.text_input(
+                    "Monthly weights, comma separated (Jan to Dec)",
+                    value=season_text,
+                    key="season_text",
+                    help=(
+                        "Weights are normalised to average 1.000, so seasonality moves revenue "
+                        "between months but never changes the annual total."
                     ),
-                    unsafe_allow_html=True,
                 )
-            pills = "".join(
-                f'<span class="weight-pill">{month_short(m)} {w:.3f}</span>'
-                for m, w in zip(fpa.MONTHS, season_weights)
-            )
-            st.markdown(f'<div class="weights-list">{pills}</div>', unsafe_allow_html=True)
+                if season_error:
+                    st.markdown(
+                        callout_html(
+                            "danger",
+                            "<strong>Using the sample seasonality weights.</strong> "
+                            + html_lib.escape(season_error),
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    st.markdown(
+                        callout_html(
+                            "info" if season["normalised"] else "ok",
+                            html_lib.escape(season["message"]),
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                pills = "".join(
+                    f'<span class="weight-pill">{month_short(m)} {w:.3f}</span>'
+                    for m, w in zip(fpa.MONTHS, season_weights)
+                )
+                st.markdown(f'<div class="weights-list">{pills}</div>', unsafe_allow_html=True)
 
 with right:
     with st.container(key="panel_live_chart"):
@@ -1235,4 +1233,3 @@ st.markdown(
     ),
     unsafe_allow_html=True,
 )
-
