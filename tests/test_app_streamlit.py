@@ -156,6 +156,21 @@ def test_zzzz_no_match(monkeypatch):
     assert "No company in the database" in txt
 
 
+def test_lightweight_chart_panels_render_in_sample_and_stock_mode(monkeypatch):
+    _patch_stock(monkeypatch)
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    _assert_no_crash(at, "sample-charts")
+    assert len(at.get("iframe")) >= 7, "sample mode should draw every chart panel"
+
+    at.button(key="stock_quick_MSFT").click()
+    at.run()
+    _assert_no_crash(at, "stock-charts")
+    assert len(at.get("iframe")) >= 9, "stock mode should draw every chart panel"
+
+
 def test_clear_back_to_sample(monkeypatch):
     _patch_stock(monkeypatch)
     from streamlit.testing.v1 import AppTest
