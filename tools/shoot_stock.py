@@ -239,18 +239,40 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
             continue
         box.evaluate("el => el.scrollIntoView({block: 'center'})")
         time.sleep(0.4)
+        cbox0 = combo.bounding_box()
         target = box.locator('[data-baseweb="select"]').first
-        if target.count() == 0:
-            target = combo
-        target.click()
         opened = False
+        try:
+            if target.count() > 0:
+                target.click(timeout=5000)
+            else:
+                combo.click(timeout=5000)
+        except Exception:
+            if cbox0:
+                page.mouse.click(
+                    cbox0["x"] + cbox0["width"] / 2,
+                    cbox0["y"] + cbox0["height"] / 2,
+                )
         try:
             page.wait_for_selector('[role="option"]', state="visible", timeout=4000)
             opened = True
         except Exception:
             opened = False
+        if not opened and cbox0:
+            page.mouse.click(
+                cbox0["x"] + cbox0["width"] / 2,
+                cbox0["y"] + cbox0["height"] / 2,
+            )
+            try:
+                page.wait_for_selector('[role="option"]', state="visible", timeout=4000)
+                opened = True
+            except Exception:
+                opened = False
         if not opened:
-            combo.focus()
+            try:
+                combo.focus(timeout=2000)
+            except Exception:
+                pass
             page.keyboard.press("ArrowDown")
             try:
                 page.wait_for_selector('[role="option"]', state="visible", timeout=6000)
@@ -265,7 +287,12 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
                     options: document.querySelectorAll('[role="option"]').length,
                     selects: document.querySelectorAll('[data-testid="stSelectbox"]').length,
                     active: document.activeElement ? document.activeElement.tagName + ':' +
-                        (document.activeElement.getAttribute('role') || '') : ''
+                        (document.activeElement.getAttribute('role') || '') : '',
+                    html: document.querySelector('[data-testid="stSelectbox"]')
+                        ? document.querySelector('[data-testid="stSelectbox"]').outerHTML.slice(0, 1200)
+                        : '',
+                    inertPath: Array.from(document.querySelectorAll('[inert]'))
+                        .map((el) => el.tagName + '.' + String(el.className || '').slice(0, 60))
                 })"""
             )
             raise RuntimeError(f"Dropdown did not open at {label}: {diag}")
