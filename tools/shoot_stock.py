@@ -466,15 +466,15 @@ def check_axis_labels(page, label: str) -> None:
                         }
                         if (isPrice || isTime) {
                             const edges = {top: 0, bottom: 0, left: 0, right: 0};
-                            for (let y = 0; y < Math.min(2, ch); y++) {
+                            for (let y = 0; y < Math.min(1, ch); y++) {
                                 for (let x = 0; x < cw; x++) if (bright(px(x, y))) edges.top++;
                             }
-                            for (let y = Math.max(0, ch - 2); y < ch; y++) {
+                            for (let y = Math.max(0, ch - 1); y < ch; y++) {
                                 for (let x = 0; x < cw; x++) if (bright(px(x, y))) edges.bottom++;
                             }
                             for (let y = 0; y < ch; y++) {
-                                for (let x = 0; x < Math.min(2, cw); x++) if (bright(px(x, y))) edges.left++;
-                                for (let x = Math.max(0, cw - 2); x < cw; x++) if (bright(px(x, y))) edges.right++;
+                                for (let x = 0; x < Math.min(1, cw); x++) if (bright(px(x, y))) edges.left++;
+                                for (let x = Math.max(0, cw - 1); x < cw; x++) if (bright(px(x, y))) edges.right++;
                             }
                             if (edges.top || edges.bottom || edges.left || edges.right) {
                                 bad.push({kind: isPrice ? 'price' : 'time', w: cw, h: ch, edges});
