@@ -1,0 +1,34 @@
+name: Apply KPI compact fix
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-kpi-fix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch and commit each file
+        run: |
+          set -euo pipefail
+          git apply --check .round7/kpi_fix.patch
+          git apply .round7/kpi_fix.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in _app_part1.py _app_part2.py; do
+            git add -- "$f"
+            git commit -m "Compact wide KPI money values for 390 layout"
+            git push origin HEAD:main
+          done
+          git rm -q .round7/kpi_fix.patch .github/workflows/apply-kpi-fix.yml
+          git commit -m "Remove temporary KPI fix apply files"
+          git push origin HEAD:main
