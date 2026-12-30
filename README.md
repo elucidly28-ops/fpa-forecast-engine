@@ -30,7 +30,7 @@ Run the tests:
 ```
 
 The pure maths lives in `fpa.py`. The page is `app.py`. Styling is in
-`ui_theme.py` and `ui_charts.py`.
+`ui_theme.py`, `ui_charts.py` and `lw_charts.py`. Every chart is drawn with Lightweight Charts v5.4.0 from a pinned standalone CDN build.
 
 ## Sample numbers (default drivers)
 
@@ -239,7 +239,7 @@ Not reachable when contribution per customer is zero or negative.
 
 ## Tests and proof
 
-- 112 pytest tests in `tests/test_fpa.py`, `tests/test_stock.py`, `tests/test_app_streamlit.py` and `tests/test_extensions.py`, all passing.
+- 115 pytest tests in `tests/test_fpa.py`, `tests/test_stock.py`, `tests/test_app_streamlit.py`, `tests/test_extensions.py` and `tests/test_lw_charts.py`, all passing.
 - `python fpa.py` prints the sample numbers and writes
   `outputs/fpa_model.xlsx`.
 - Headless browser checks at 1440 and 390 wide, in dark and light mode,
@@ -311,8 +311,9 @@ _app_part1.py   Streamlit page, part 1 (inputs, forecast, scenarios, tornado)
 _app_part2.py   Streamlit page, part 2 (variance, flexible budget, Monte Carlo, export)
 _app_stock.py   Streamlit page, Stock edition section
 _app_extensions.py  page sections 12-16 (cash, cohorts, bridge, snapshots, memo)
-ui_theme.py     CSS and Plotly colours
+ui_theme.py     CSS and chart colours
 ui_charts.py    chart and HTML helpers
+lw_charts.py    Lightweight Charts v5.4.0 panel helper
 data/           companies_us.csv
 tools/          build_company_db.py and test_all_companies.py
 tests/          pytest suite
@@ -328,5 +329,5 @@ Streamlit: 12-month P&L for three scenarios, tornado sensitivity, Monte
 Carlo, flexible budget, rolling forecast, exception flags, cash flow and
 runway, cohort retention, a revenue bridge, saved scenarios, share links,
 a board memo, an Excel export and a real-stock edition using Yahoo Finance
-data for 4,700 US-listed companies, with 112 automated tests plus an
+data for 4,700 US-listed companies, with 115 automated tests plus an
 all-company proof run."
