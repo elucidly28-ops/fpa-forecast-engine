@@ -220,7 +220,7 @@ def check_no_stray_glyph(page, label: str) -> None:
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
             let n;
             while ((n = walker.nextNode())) {
-                if (n.nodeValue && n.nodeValue.includes('>>')) {
+                if (n.nodeValue && n.nodeValue.includes('>>') && !(n.parentElement && (n.parentElement.tagName === 'STYLE' || n.parentElement.tagName === 'SCRIPT'))) {
                     const el = n.parentElement;
                     const r = el ? el.getBoundingClientRect() : null;
                     out.push({text: n.nodeValue.trim().slice(0, 40),

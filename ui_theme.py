@@ -60,7 +60,7 @@ html { font-size: 14.5px !important; }
 [data-testid="stHeader"] { background-color: transparent !important; }
 [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stStatusWidget"] { display: none !important; }
 /* Hide the collapsed-sidebar expand control: its material-icon glyph renders as a
-   stray " >> " on top of page content at narrow widths. */
+   stray chevron glyph on top of page content at narrow widths. */
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"] { display: none !important; }
 footer { display: none !important; }
