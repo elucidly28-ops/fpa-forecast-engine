@@ -1,6 +1,10 @@
 from pathlib import Path
-import hashlib, re
+import subprocess, hashlib, re
 
+# Restore _app_part1.py from the known-good round-8 base commit first.
+subprocess.run(["git", "checkout", "38558e8d38dc356536a083f1a8690baa277cae7e", "--", "_app_part1.py"], check=True)
+
+# 1. Stock-mode heading
 p = Path("_app_part1.py")
 s = p.read_text(encoding="utf-8")
 old = '''st.markdown(
@@ -26,14 +30,16 @@ st.markdown(
 assert old in s, "heading block not found"
 p.write_text(s.replace(old, new, 1), encoding="utf-8")
 
+# 2. Dropdown value-pill hide rule
 p = Path("ui_theme.py")
 s = p.read_text(encoding="utf-8")
 old = '[data-testid="stSliderThumbValue"] { background-color: var(--fpa-surface) !important; color: var(--fpa-text) !important; border: 1px solid var(--fpa-border) !important; font-size: 11.5px !important; border-radius: 8px !important; z-index: 1 !important; }'
 if "body:has([data-baseweb" not in s:
-    new = old + '\n/* Hide a slider floating value pill while any dropdown list is open, so a bare value can never float without its label. */\nbody:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"] { display: none !important; }'
+    addition = '\n/* Hide a slider floating value pill while any dropdown list is open. */\nbody:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"] { display: none !important; }'
     assert old in s, "slider pill rule not found"
-    p.write_text(s.replace(old, new, 1), encoding="utf-8")
+    p.write_text(s.replace(old, old + addition, 1), encoding="utf-8")
 
+# 3. Tests
 p = Path("tests/test_app_streamlit.py")
 s = p.read_text(encoding="utf-8")
 addition = '''
@@ -77,8 +83,9 @@ def test_shoot_script_has_report_md5_check():
 '''
 if "test_stock_mode_heading_says_model_not_drivers" not in s:
     s = s.rstrip() + "\n" + addition
-p.write_text(s, encoding="utf-8")
+    p.write_text(s, encoding="utf-8")
 
+# 4. shoot_stock.py md5 check
 p = Path("tools/shoot_stock.py")
 s = p.read_text(encoding="utf-8")
 func = '''
@@ -101,5 +108,10 @@ def verify_report_md5s(report_text: str) -> None:
 '''
 if "def verify_report_md5s" not in s:
     s = s.rstrip() + "\n" + func
-p.write_text(s, encoding="utf-8")
+    p.write_text(s, encoding="utf-8")
+
+# 5. Delete dead files
+for rel in ("_fpa_part1.py","_fpa_part2.py","_fpa_part3.py","_fpa_shim.py","_app_shim.py","tools/fix_stock_section.py","tools/fix_test_stock.py"):
+    Path(rel).unlink(missing_ok=True)
+
 print("done")
