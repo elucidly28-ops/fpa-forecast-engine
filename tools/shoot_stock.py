@@ -54,6 +54,8 @@ SHOTS = {
     "lw_charts_390.jpg": (390, 844),
     "lw_dropdown_1440.jpg": (1440, 1000),
     "lw_dropdown_390.jpg": (390, 844),
+    "stock_mode_1440.jpg": (1440, 1000),
+    "stock_mode_390.jpg": (390, 844),
 }
 
 
@@ -210,6 +212,29 @@ def check_tables(page, label: str) -> None:
     log(f"table headers ok at {label}")
 
 
+def check_no_stray_glyph(page, label: str) -> None:
+    """Fail if any visible text node contains the stray >> glyph."""
+    bad = page.evaluate(
+        """() => {
+            const out = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+            let n;
+            while ((n = walker.nextNode())) {
+                if (n.nodeValue && n.nodeValue.includes('>>')) {
+                    const el = n.parentElement;
+                    const r = el ? el.getBoundingClientRect() : null;
+                    out.push({text: n.nodeValue.trim().slice(0, 40),
+                              tag: el ? el.tagName : '', cls: el ? String(el.className).slice(0, 60) : ''});
+                }
+            }
+            return out;
+        }"""
+    )
+    if bad:
+        raise RuntimeError(f"Stray >> glyph at {label}: {bad}")
+    log(f"no stray >> glyph at {label}")
+
+
 def check_no_page_hscroll(page, label: str) -> None:
     metrics = page.evaluate(
         """() => ({
@@ -304,7 +329,7 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
                     selects: document.querySelectorAll('[data-testid="stSelectbox"]').length,
                     active: document.activeElement ? document.activeElement.tagName + ':' +
                         (document.activeElement.getAttribute('role') || '') : '',
-                    html: document.querySelector('[data-testid="stSelectbox"]')
+                    html: (document.querySelector('[data-testid="stSelectbox"]') || {}).outerHTML
                         ? document.querySelector('[data-testid="stSelectbox"]').outerHTML.slice(0, 1200)
                         : '',
                     inertPath: Array.from(document.querySelectorAll('[inert]'))
@@ -690,6 +715,7 @@ def main():
         page = open_sample_page(browser, 1440, 1000)
         check_kpi_tiles(page, "sample 1440")
         check_no_page_hscroll(page, "sample 1440")
+        check_no_stray_glyph(page, "sample 1440")
         check_dropdowns(page, "sample 1440 preset", shot_name="lw_dropdown_1440.jpg")
         page.locator('[class*="st-key-panel_live_chart"]').first.scroll_into_view_if_needed()
         time.sleep(3)
@@ -702,6 +728,7 @@ def main():
         page = open_msft_page(browser, 1440, 1000)
         check_kpi_tiles(page, "stock 1440")
         check_no_page_hscroll(page, "stock 1440")
+        check_no_stray_glyph(page, "stock 1440")
         check_dropdowns(page, "stock 1440 company pick")
         page.evaluate("window.scrollTo(0,0)")
         time.sleep(2)
@@ -732,11 +759,12 @@ def main():
         shoot(page, "stock_1440_memo.jpg")
         page.close()
 
-        # 5. Stock 390: KPI, table headers, company select, no page scroll, axis labels.
+        # 5. Stock 390: KPI, table headers, company pick, no page scroll, axis labels.
         page = open_msft_page(browser, 390, 844)
         check_kpi_tiles(page, "stock 390")
         check_tables(page, "stock 390")
         check_no_page_hscroll(page, "stock 390")
+        check_no_stray_glyph(page, "stock 390")
         check_dropdowns(page, "stock 390 company pick")
         check_axis_labels(page, "stock 390")
         page.evaluate("window.scrollTo(0,0)")
@@ -749,6 +777,7 @@ def main():
         check_kpi_tiles(page, "sample 390")
         check_tables(page, "sample 390")
         check_no_page_hscroll(page, "sample 390")
+        check_no_stray_glyph(page, "sample 390")
         check_dropdowns(page, "sample 390 preset", shot_name="lw_dropdown_390.jpg")
         page.locator('[class*="st-key-panel_live_chart"]').first.scroll_into_view_if_needed()
         time.sleep(3)
@@ -757,7 +786,22 @@ def main():
         shoot(page, "lw_charts_390.jpg")
         page.close()
 
-        # 7. Blocked CDN fallback and empty/single-point series runtime checks.
+        # 7. Stock mode driver area: controls hidden, one short note.
+        page = open_msft_page(browser, 1440, 1000)
+        drv_loc = page.locator('[class*="st-key-panel_drivers_inputs"]').first
+        drv_loc.scroll_into_view_if_needed()
+        time.sleep(2)
+        shoot(page, "stock_mode_1440.jpg")
+        page.close()
+
+        page = open_msft_page(browser, 390, 844)
+        drv_loc = page.locator('[class*="st-key-panel_drivers_inputs"]').first
+        drv_loc.scroll_into_view_if_needed()
+        time.sleep(2)
+        shoot(page, "stock_mode_390.jpg")
+        page.close()
+
+        # 8. Blocked CDN fallback and empty/single-point series runtime checks.
         check_cdn_fallback(browser)
         check_empty_and_single_series(browser)
 
