@@ -15,7 +15,6 @@ import streamlit as st
 import fpa
 import stock as stock_engine
 from ui_charts import (
-    apply_chart_theme,
     breakeven_figure,
     callout_html,
     chip,
@@ -37,7 +36,7 @@ from ui_charts import (
     summary_figure,
     tornado_figure,
 )
-from ui_theme import PLOT_CONFIG, chart_colors, theme_css
+from ui_theme import theme_css
 
 st.set_page_config(
     page_title="FP&A Forecast Engine",
@@ -553,7 +552,7 @@ top_lever_label = _TORNADO_LABELS.get(top_lever_key, top_lever_key)
 top_up = float(sens.iloc[0, 1])
 top_down = float(sens.iloc[0, 0])
 top_swing = max(abs(top_up), abs(top_down))
-be_month_text = month_label(be["month"]) if be["month"] is not None else "Never in 12 months"
+be_month_text = month_label(be["month"]) if be["month"] is not None else "Never in 12 mo"
 base_exit = float(base_summary["Exit customers"])
 base_start = float(scenarios["Base"]["start_customers"])
 exit_change = base_exit / base_start - 1.0 if base_start else float("nan")
@@ -613,6 +612,7 @@ st.markdown(
                 "value": top_lever_label,
                 "sub": _top_lever_sub,
                 "tone": "accent",
+                "wrap": True,
             },
         ]
     ),
@@ -734,9 +734,7 @@ with right:
             unsafe_allow_html=True,
         )
         fig_live = scenario_revenue_figure(runs, selected, dark)
-        st.plotly_chart(
-            fig_live, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_live"
-        )
+        fig_live.render()
         st.caption(
             f"Live chart: {selected} is highlighted. Any slider change updates this chart and "
             "every number on the page."
@@ -788,9 +786,7 @@ pnl_choice = st.radio(
 pnl_frame = runs[pnl_choice]
 with st.container(key="panel_pnl_chart"):
     fig_pnl = pnl_figure(pnl_frame, dark, pnl_choice)
-    st.plotly_chart(
-        fig_pnl, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_pnl"
-    )
+    fig_pnl.render()
     st.caption(
         f"{pnl_choice} scenario · top: monthly revenue · bottom: monthly EBIT (green above "
         "zero, red below)."
@@ -891,9 +887,7 @@ st.markdown(
 )
 with st.container(key="panel_summary_chart"):
     fig_summary = summary_figure(summary, dark)
-    st.plotly_chart(
-        fig_summary, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_summary"
-    )
+    fig_summary.render()
     st.caption("Annual revenue and EBIT by scenario. Revenue bars use the scenario colour; EBIT bars are green when positive and red when negative.")
 
 # ---------------------------------------------------------------------------
@@ -913,9 +907,7 @@ t_left, t_right = st.columns([1.25, 1.0], gap="medium")
 with t_left:
     with st.container(key="panel_tornado_chart"):
         fig_tornado = tornado_figure(sens, _TORNADO_LABELS, dark)
-        st.plotly_chart(
-            fig_tornado, width="stretch", config=PLOT_CONFIG, theme=None, key="chart_tornado"
-        )
+        fig_tornado.render()
         st.caption(
             "Each bar moves one driver +10% or -10% alone around Base and shows the change "
             "in annual EBIT. Green = EBIT rises; red = EBIT falls."
