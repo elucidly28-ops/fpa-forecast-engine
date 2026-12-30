@@ -791,6 +791,7 @@ def main():
         drv_loc = page.locator('[class*="st-key-panel_drivers_inputs"]').first
         drv_loc.scroll_into_view_if_needed()
         time.sleep(2)
+        check_no_stray_glyph(page, "stock mode 1440")
         shoot(page, "stock_mode_1440.jpg")
         page.close()
 
@@ -798,6 +799,7 @@ def main():
         drv_loc = page.locator('[class*="st-key-panel_drivers_inputs"]').first
         drv_loc.scroll_into_view_if_needed()
         time.sleep(2)
+        check_no_stray_glyph(page, "stock mode 390")
         shoot(page, "stock_mode_390.jpg")
         page.close()
 
