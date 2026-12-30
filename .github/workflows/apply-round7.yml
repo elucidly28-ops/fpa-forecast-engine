@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - .github/workflows/apply-round7.yml
-      - .round7/**
   workflow_dispatch:
 
 permissions:
@@ -30,14 +29,14 @@ jobs:
           md5sum /tmp/round7.patch.gz
           gzip -dc /tmp/round7.patch.gz > /tmp/round7.patch
           md5sum /tmp/round7.patch
-          git apply --check /tmp/round7.patch
+          git apply --check --exclude=requirements.txt --exclude=.github/workflows/shoot-stock-proof.yml /tmp/round7.patch
       - name: Commit each changed file
         run: |
           set -euo pipefail
-          git apply /tmp/round7.patch
+          git apply --exclude=requirements.txt --exclude=.github/workflows/shoot-stock-proof.yml /tmp/round7.patch
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in requirements.txt .github/workflows/shoot-stock-proof.yml README.md lw_charts.py ui_charts.py _app_part1.py _app_part2.py _app_stock.py tests/test_app_streamlit.py tests/test_lw_charts.py tools/shoot_stock.py; do
+          for f in README.md lw_charts.py ui_charts.py _app_part1.py _app_part2.py _app_stock.py tests/test_app_streamlit.py tests/test_lw_charts.py tools/shoot_stock.py; do
             git add -- "$f"
             git commit -m "Update $f for Lightweight Charts round 7"
             git push origin HEAD:main
