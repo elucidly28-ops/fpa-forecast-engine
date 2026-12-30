@@ -1,0 +1,72 @@
+diff --git a/_app_part1.py b/_app_part1.py
+index 4d349f8..70248e0 100644
+--- a/_app_part1.py
++++ b/_app_part1.py
+@@ -1181,7 +1181,8 @@ if len(adverse_root):
+     big_pct = big_val / float(biggest_abs["Budget"]) if float(biggest_abs["Budget"]) else float("nan")
+     largest_card = {
+         "label": f"Largest adverse line · {big_line}",
+-        "value": signed_money(big_val),
++        "value": money_compact(big_val),
++        "title": signed_money(big_val),
+         "sub": f"{pct(big_pct)} vs budget · {period_label_text}",
+         "tone": "neg",
+     }
+@@ -1197,7 +1198,8 @@ if len(flex_cogs):
+     fc = flex_cogs.iloc[0]
+     flex_card = {
+         "label": "COGS efficiency variance",
+-        "value": money(fc["Efficiency variance"]),
++        "value": money_compact(fc["Efficiency variance"]),
++        "title": money(fc["Efficiency variance"]),
+         "sub": f"of {money(fc['Total variance'])} total COGS variance · volume {money(fc['Volume variance'])}",
+         "tone": "neg" if fc["Efficiency variance"] > 0 else "pos",
+     }
+@@ -1218,12 +1220,14 @@ st.markdown(
+             flex_card,
+             {
+                 "label": "Rolling annual revenue",
+-                "value": money(rolling["Revenue"].sum()),
++                "value": money_compact(rolling["Revenue"].sum()),
++                "title": money(rolling["Revenue"].sum()),
+                 "sub": f"Budget {money(budget_sel_pnl['Revenue'].sum())} · {signed_money(rolling_rev_delta)} · {n_eff} closed months",
+             },
+             {
+                 "label": "Rolling annual EBIT",
+-                "value": money(rolling["EBIT"].sum()),
++                "value": money_compact(rolling["EBIT"].sum()),
++                "title": money(rolling["EBIT"].sum()),
+                 "sub": f"Budget {money(budget_sel_pnl['EBIT'].sum())} · {signed_money(rolling_ebit_delta)} · {budget_scenario} budget",
+                 "tone": "pos" if rolling["EBIT"].sum() >= 0 else "neg",
+             },
+diff --git a/_app_part2.py b/_app_part2.py
+index dd1af0f..218efef 100644
+--- a/_app_part2.py
++++ b/_app_part2.py
+@@ -499,7 +499,8 @@ st.markdown(
+             last_needed_card,
+             {
+                 "label": f"Contribution per customer · {last_month_label}",
+-                "value": money(cm_last, 2),
++                "value": money_compact(cm_last, 2),
++                "title": money(cm_last, 2),
+                 "sub": "ARPU x season x (1 - COGS % - variable opex %)",
+                 "tone": "pos" if cm_last > 0 else "neg",
+             },
+@@ -590,12 +591,14 @@ if plan_display is not None:
+                 [
+                     {
+                         "label": "Month-1 fixed opex from plan",
+-                        "value": money(hc_cost_base[0]),
++                        "value": money_compact(hc_cost_base[0]),
++                        "title": money(hc_cost_base[0]),
+                         "sub": f"Fixed-opex driver: {money(scenarios['Base']['fixed_opex_start'])}",
+                     },
+                     {
+                         "label": "Year-1 cost from plan (Base)",
+-                        "value": money(hc_cost_base.sum()),
++                        "value": money_compact(hc_cost_base.sum()),
++                        "title": money(hc_cost_base.sum()),
+                         "sub": f"Fixed-opex driver year 1: {money(fixed_line_year)}",
+                     },
+                     {
