@@ -10,3 +10,12 @@ _load("_app_part1.py")
 _load("_app_part2.py")
 _load("_app_stock.py")
 _load("_app_extensions.py")
+
+import streamlit as _st  # noqa: E402
+
+_st.markdown(
+    '<div class="footer-note" style="margin-top:8px">Charts: '
+    '<a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">'
+    'Lightweight Charts by TradingView</a>.</div>',
+    unsafe_allow_html=True,
+)
