@@ -1,0 +1,39 @@
+diff --git a/_app_extensions.py b/_app_extensions.py
+index c7b0151..bd90986 100644
+--- a/_app_extensions.py
++++ b/_app_extensions.py
+@@ -89,13 +89,15 @@ else:
+             [
+                 {
+                     "label": "Closing cash · month 12",
+-                    "value": money(_cfs["end_cash"]),
++                    "value": money_compact(_cfs["end_cash"]),
++                    "title": money(_cfs["end_cash"]),
+                     "sub": "Base scenario, after collections, payments, tax and capex",
+                     "tone": "pos" if _cfs["end_cash"] >= 0 else "neg",
+                 },
+                 {
+                     "label": "Lowest cash in the year",
+-                    "value": money(_cfs["lowest_cash"]),
++                    "value": money_compact(_cfs["lowest_cash"]),
++                    "title": money(_cfs["lowest_cash"]),
+                     "sub": f"Lowest in {month_label(_cfs['lowest_month'])}",
+                     "tone": "neg" if _cfs["lowest_cash"] < 0 else "",
+                 },
+@@ -259,12 +261,14 @@ else:
+                     },
+                     {
+                         "label": "Base annual revenue · cohort model",
+-                        "value": money(_cohort["pnl"]["Revenue"].sum()),
++                        "value": money_compact(_cohort["pnl"]["Revenue"].sum()),
++                        "title": money(_cohort["pnl"]["Revenue"].sum()),
+                         "sub": f"Constant-churn forecast {money(_co_base['Revenue'].sum())} · change {money(_co_rev_change)}",
+                     },
+                     {
+                         "label": "First cohort revenue · month 12",
+-                        "value": money(_cohort["cohort_revenue"].iloc[0, -1]),
++                        "value": money_compact(_cohort["cohort_revenue"].iloc[0, -1]),
++                        "title": money(_cohort["cohort_revenue"].iloc[0, -1]),
+                         "sub": f"First cohort month 1 {money(_cohort['cohort_revenue'].iloc[0, 0])}",
+                     },
+                 ]
