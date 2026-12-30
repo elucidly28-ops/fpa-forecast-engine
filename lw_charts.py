@@ -318,10 +318,10 @@ _TEMPLATE = r"""<!DOCTYPE html>
       });
     }
     function finish() {
+      panesHost.style.display = "flex";
       resizeAll();
       entries.forEach(function (item) { fitPadded(item.chart); });
       loading.style.display = "none";
-      panesHost.style.display = "flex";
       wrap.dataset.lwChartReady = "1";
     }
     if (window.requestAnimationFrame) window.requestAnimationFrame(finish);
