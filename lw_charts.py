@@ -190,7 +190,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
       rightPriceScale: {
         borderColor: theme.border,
         entireTextOnly: true,
-        scaleMargins: { top: pane.title ? 0.22 : 0.14, bottom: 0.14 }
+        scaleMargins: { top: pane.title ? 0.30 : 0.20, bottom: 0.14 }
       },
       leftPriceScale: { visible: false },
       timeScale: timeScale,
