@@ -63,6 +63,8 @@ jobs:
               "lw_charts_390.jpg": (390, 844),
               "lw_dropdown_1440.jpg": (1440, 1000),
               "lw_dropdown_390.jpg": (390, 844),
+              "stock_mode_1440.jpg": (1440, 1000),
+              "stock_mode_390.jpg": (390, 844),
           }
           seen = {}
           for f, size in expected.items():
@@ -80,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/proof/stock_1440_top.jpg docs/proof/stock_1440_cash.jpg docs/proof/stock_1440_memo.jpg docs/proof/stock_390_dark.jpg docs/proof/lw_sample_1440.jpg docs/proof/lw_pnl_1440.jpg docs/proof/lw_charts_390.jpg docs/proof/lw_dropdown_1440.jpg docs/proof/lw_dropdown_390.jpg
+          git add docs/proof/stock_1440_top.jpg docs/proof/stock_1440_cash.jpg docs/proof/stock_1440_memo.jpg docs/proof/stock_390_dark.jpg docs/proof/lw_sample_1440.jpg docs/proof/lw_pnl_1440.jpg docs/proof/lw_charts_390.jpg docs/proof/lw_dropdown_1440.jpg docs/proof/lw_dropdown_390.jpg docs/proof/stock_mode_1440.jpg docs/proof/stock_mode_390.jpg
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
