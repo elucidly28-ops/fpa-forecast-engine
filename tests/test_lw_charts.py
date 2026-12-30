@@ -188,6 +188,7 @@ def test_pane_seam_gap_and_entire_text_only_axis_labels():
         assert "gap: 2px" not in chart.html
         assert "entireTextOnly: true" in chart.html
         assert "bottom: 0.14" in chart.html
+        assert "setVisibleLogicalRange" in chart.html
 
 
 def test_scenario_chart_heading_is_not_repeated_inside_chart():
