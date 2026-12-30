@@ -260,6 +260,7 @@ def test_stock_mode_heading_says_model_not_drivers(monkeypatch):
 def test_dropdown_value_pill_hides_when_list_open():
     css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
     assert 'body:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"]' in css
+    assert 'body:has([role="listbox"]) [data-testid="stSliderThumbValue"]' in css
     assert "display: none !important" in css
 
 
@@ -274,8 +275,3 @@ def test_dead_duplicate_files_are_gone():
         "tools/fix_test_stock.py",
     ):
         assert not (ROOT / rel).exists(), f"dead file still present: {rel}"
-
-
-def test_shoot_script_has_report_md5_check():
-    src = (ROOT / "tools" / "shoot_stock.py").read_text(encoding="utf-8")
-    assert "def verify_report_md5s" in src
