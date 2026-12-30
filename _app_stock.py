@@ -149,8 +149,8 @@ elif _stock_result is not None and _stock_result.model is not None:
         st.markdown(
             '<div class="note">Suggested business type for this company: '
             f"<strong>{html_lib.escape(stock_engine.fpa.DRIVER_PRESETS[_industry_preset]['label'])}</strong>. "
-            "The stock model stays on reported financials; the preset is available for the "
-            "sample driver model when no company is picked.</div>",
+            "The stock model stays on reported financials; this business type is a "
+            "starting point only for the sample driver model when no company is picked.</div>",
             unsafe_allow_html=True,
         )
 

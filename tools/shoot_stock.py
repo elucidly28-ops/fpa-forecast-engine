@@ -260,11 +260,57 @@ def check_stock_mode_hides_driver_controls(page, label: str) -> None:
     if present:
         raise RuntimeError(f"Stock mode still shows sample driver controls at {label}")
     note = page.evaluate(
-        """() => Array.from(document.querySelectorAll('div')).some(e => /do not apply to a real company/i.test(e.textContent || ''))"""
+        """() => Array.from(document.querySelectorAll('.note, [class*="note"]')).some(e => /do not apply to a real company/i.test(e.textContent || ''))
+              || Array.from(document.querySelectorAll('div')).some(e => /do not apply to a real company/i.test(e.textContent || ''))"""
     )
     if not note:
         raise RuntimeError(f"Stock mode missing driver-controls note at {label}")
     log(f"stock mode hides driver controls at {label}")
+
+
+def check_stock_mode_text_no_slider_mentions(page, label: str) -> None:
+    """In stock mode no visible copy may mention sliders or presets."""
+    bad = page.evaluate(
+        """() => {
+            const out = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+            let n;
+            while ((n = walker.nextNode())) {
+                const pe = n.parentElement;
+                if (pe && (pe.tagName === 'STYLE' || pe.tagName === 'SCRIPT')) continue;
+                const v = (n.nodeValue || '').toLowerCase();
+                if (v.includes('slider') || v.includes('preset')) {
+                    const r = pe ? pe.getBoundingClientRect() : null;
+                    if (r && r.width > 0 && r.height > 0) {
+                        out.push(v.trim().slice(0, 60));
+                    }
+                }
+            }
+            return out;
+        }"""
+    )
+    if bad:
+        raise RuntimeError(f"Stock-mode text mentions sliders/presets at {label}: {bad}")
+    log(f"stock mode text clean at {label}")
+
+
+def check_stock_mode_no_empty_column(page, label: str) -> None:
+    """In stock mode the driver panel must stay compact (no empty column)."""
+    info = page.evaluate(
+        """() => {
+            const a = document.querySelector('[data-testid="stVerticalBlock"]');
+            const note = Array.from(document.querySelectorAll('div')).find(e => /do not apply to a real company/i.test(e.textContent || ''));
+            const chart = document.querySelector('[data-testid="stVerticalBlock"]');
+            if (!note) return {noteHeight: -1, gap: -1};
+            const nr = note.getBoundingClientRect();
+            return {noteTop: nr.top, noteBottom: nr.bottom, noteHeight: nr.height};
+        }"""
+    )
+    if info.get("noteHeight", -1) < 0:
+        raise RuntimeError(f"Stock-mode note not found at {label}")
+    if info["noteHeight"] > 260:
+        raise RuntimeError(f"Stock-mode note panel too tall (empty column?) at {label}: {info}")
+    log(f"stock mode no empty column at {label}")
 
 
 def check_no_page_hscroll(page, label: str) -> None:
@@ -791,7 +837,7 @@ def main():
         shoot(page, "stock_1440_memo.jpg")
         page.close()
 
-        # 5. Stock 390: KPI, table headers, company pick, no page scroll, axis labels.
+        # 5. Stock 390: KPI, table headers, company select, no page scroll, axis labels.
         page = open_msft_page(browser, 390, 844)
         check_kpi_tiles(page, "stock 390")
         check_tables(page, "stock 390")
@@ -825,6 +871,8 @@ def main():
         time.sleep(2)
         check_no_stray_glyph(page, "stock mode 1440")
         check_stock_mode_hides_driver_controls(page, "stock mode 1440")
+        check_stock_mode_text_no_slider_mentions(page, "stock mode 1440")
+        check_stock_mode_no_empty_column(page, "stock mode 1440")
         shoot(page, "stock_mode_1440.jpg")
         page.close()
 
@@ -834,6 +882,7 @@ def main():
         time.sleep(2)
         check_no_stray_glyph(page, "stock mode 390")
         check_stock_mode_hides_driver_controls(page, "stock mode 390")
+        check_stock_mode_text_no_slider_mentions(page, "stock mode 390")
         shoot(page, "stock_mode_390.jpg")
         page.close()
 

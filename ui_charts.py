@@ -184,63 +184,316 @@ def html_table(
 
 # ---------------------------------------------------------------------------
 # Lightweight Charts helpers (pinned v5.4.0 standalone build)
-# ---------------------------
+# ---------------------------------------------------------------------------
 
 
-def _month_axis(index: pd.PeriodIndex) -> tuple[list[int], list[str]]:
-    times: list[int] = []
-    labels: list[str] = []
-    for p in index:
-        times.append(int(pd.Period(p, freq="M").start_time.timestamp()))
-        labels.append(MONTH_NAMES[p.month - 1])
-    return times, labels
+def _month_ts(year: int, month: int) -> int:
+    return int(calendar.timegm((int(year), int(month), 1, 0, 0, 0)))
 
 
-def _points(
-    times: Sequence[int],
-    values: Sequence[float],
-    colors: Sequence[str] | None = None,
-) -> list[dict[str, Any]]:
+def _period_ts(period: Any) -> int:
+    try:
+        return _month_ts(period.year, period.month)
+    except AttributeError:
+        ts = pd.Timestamp(period)
+        return _month_ts(ts.year, ts.month)
+
+
+def _rgba(hex_color: str, alpha: float) -> str:
+    text = str(hex_color).lstrip("#")
+    if len(text) == 3:
+        text = "".join(ch * 2 for ch in text)
+    try:
+        r, g, b = int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16)
+    except (ValueError, IndexError):
+        return str(hex_color)
+    return f"rgba({r}, {g}, {b}, {alpha})"
+
+
+def _points(times: Sequence[int], values: Any, colors: Sequence[str] | None = None) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    for i, (t, v) in enumerate(zip(times, values)):
-        pt: dict[str, Any] = {"time": t, "value": float(v)}
-        if colors is not None:
-            pt["color"] = colors[i]
-        out.append(pt)
+    vals = list(values)
+    for i, (ts, raw) in enumerate(zip(times, vals)):
+        if _bad(raw):
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(value):
+            continue
+        item: dict[str, Any] = {"time": int(ts), "value": round(value, 4)}
+        if colors is not None and i < len(colors):
+            item["color"] = colors[i]
+        out.append(item)
     return out
 
 
-def _chart_colors_for_series(values: Sequence[float], col: dict[str, str]) -> list[str]:
-    return [col["pos"] if float(v) >= 0 else col["neg"] for v in values]
+def _month_axis(index: Any) -> tuple[list[int], dict[str, str]]:
+    months = list(index)
+    times = [_period_ts(m) for m in months]
+    labels = {str(ts): month_short(m) for ts, m in zip(times, months)}
+    return times, labels
+
+
+# ---------------------------------------------------------------------------
+# Chart panels
+# ---------------------------------------------------------------------------
 
 
 def scenario_revenue_figure(runs: dict[str, pd.DataFrame], selected: str, dark: bool) -> LWChart:
     col = chart_colors(dark)
-    worst = runs["Worst"]
-    base = runs["Base"]
-    best = runs["Best"]
-    times, labels = _month_axis(base.index)
-    price_format = "money"
+    scenario_colors = {"Worst": col["worst"], "Base": col["base"], "Best": col["best"]}
+    months = list(runs[selected].index)
+    times = [_period_ts(m) for m in months]
+    labels = {str(ts): month_short(m) for ts, m in zip(times, months)}
+    series = []
+    legend = []
+    for name, frame in runs.items():
+        is_selected = name == selected
+        base_color = scenario_colors.get(name, col["accent"])
+        series.append(
+            {
+                "type": "line",
+                "color": base_color if is_selected else _rgba(base_color, 0.72),
+                "line_width": 3 if is_selected else 2,
+                "data": _points(times, frame["Revenue"].to_numpy()),
+            }
+        )
+        legend.append(
+            {
+                "label": f"{name}{' (selected)' if is_selected else ''}",
+                "color": base_color,
+            }
+        )
+    pane = {
+        "show_time": True,
+        "price_format": "money",
+        "time_labels": labels,
+        "series": series,
+        "height": 1,
+    }
+    return build_chart({"panes": [pane], "legend": legend}, dark=dark, height=360)
+
+
+def pnl_figure(frame: pd.DataFrame, dark: bool, name: str) -> LWChart:
+    col = chart_colors(dark)
+    times, labels = _month_axis(frame.index)
+    revenue = frame["Revenue"].to_numpy()
+    ebit = frame["EBIT"].to_numpy()
+    ebit_colors = [col["good"] if v >= 0 else col["bad"] for v in ebit]
+    panes = [
+        {
+            "title": f"{name} · Revenue",
+            "show_time": False,
+            "show_grid_x": False,
+            "price_format": "money",
+            "time_labels": labels,
+            "series": [
+                {
+                    "type": "histogram",
+                    "color": col["base"],
+                    "data": _points(times, revenue),
+                }
+            ],
+            "height": 0.58,
+        },
+        {
+            "title": f"{name} · EBIT (green above zero, red below)",
+            "show_time": True,
+            "show_grid_x": False,
+            "price_format": "money",
+            "time_labels": labels,
+            "series": [
+                {
+                    "type": "histogram",
+                    "color": col["good"],
+                    "data": _points(times, ebit, ebit_colors),
+                }
+            ],
+            "height": 0.42,
+        },
+    ]
+    return build_chart({"panes": panes, "legend": []}, dark=dark, height=440)
+
+
+def summary_figure(summary: pd.DataFrame, dark: bool) -> LWChart:
+    col = chart_colors(dark)
+    names = list(summary.index)
+    times = [_month_ts(2027, i + 1) for i in range(len(names))]
+    labels = {str(ts): str(name) for ts, name in zip(times, names)}
+    rev_colors_map = {"Worst": col["worst"], "Base": col["base"], "Best": col["best"]}
+    rev_colors = [rev_colors_map.get(n, col["base"]) for n in names]
+    ebit_values = summary["EBIT"].to_numpy()
+    ebit_colors = [col["good"] if v >= 0 else col["bad"] for v in ebit_values]
+    panes = [
+        {
+            "title": "Annual revenue by scenario",
+            "show_time": False,
+            "show_grid_x": False,
+            "price_format": "money",
+            "time_labels": labels,
+            "bar_spacing": 60,
+            "series": [
+                {
+                    "type": "histogram",
+                    "color": col["base"],
+                    "data": _points(times, summary["Revenue"].to_numpy(), rev_colors),
+                }
+            ],
+            "height": 0.52,
+        },
+        {
+            "title": "Annual EBIT by scenario (green above zero, red below)",
+            "show_time": True,
+            "show_grid_x": False,
+            "price_format": "money",
+            "time_labels": labels,
+            "bar_spacing": 60,
+            "series": [
+                {
+                    "type": "histogram",
+                    "color": col["good"],
+                    "data": _points(times, ebit_values, ebit_colors),
+                }
+            ],
+            "height": 0.48,
+        },
+    ]
+    return build_chart({"panes": panes, "legend": []}, dark=dark, height=340)
+
+
+def tornado_figure(sens: pd.DataFrame, labels: dict[str, str], dark: bool) -> LWChart:
+    col = chart_colors(dark)
+    keys = list(sens.index)
+    friendly = [labels.get(k, k) for k in keys]
+    down_col, up_col = str(sens.columns[0]), str(sens.columns[1])
+    times = [_month_ts(2027, i + 1) for i in range(len(keys))]
+    time_labels = {str(ts): name for ts, name in zip(times, friendly)}
+    down_values = sens[down_col].to_numpy()
+    up_values = sens[up_col].to_numpy()
+    down_colors = [col["good"] if v >= 0 else col["bad"] for v in down_values]
+    up_colors = [col["good"] if v >= 0 else col["bad"] for v in up_values]
+    series = [
+        {
+            "type": "histogram",
+            "color": col["bad"],
+            "data": _points(times, down_values, down_colors),
+        },
+        {
+            "type": "histogram",
+            "color": col["good"],
+            "data": _points(times, up_values, up_colors),
+        },
+    ]
+    pane = {
+        "title": "Change in annual EBIT",
+        "show_time": True,
+        "show_grid_x": False,
+        "price_format": "money",
+        "time_labels": time_labels,
+        "bar_spacing": 48,
+        "series": series,
+        "height": 1,
+    }
+    legend = [
+        {"label": down_col, "color": col["bad"]},
+        {"label": up_col, "color": col["good"]},
+    ]
+    return build_chart({"panes": [pane], "legend": legend}, dark=dark, height=360)
+
+
+def mc_figure(samples: np.ndarray, p10: float, p50: float, p90: float, dark: bool) -> LWChart:
+    col = chart_colors(dark)
+    arr = np.asarray(samples, dtype=float)
+    arr = arr[np.isfinite(arr)]
+    if len(arr) == 0:
+        arr = np.array([0.0])
+    counts, edges = np.histogram(arr, bins=44)
+    centers = (edges[:-1] + edges[1:]) / 2.0
+    periods = pd.period_range("2027-01", periods=len(counts), freq="M")
+    times = [_period_ts(p) for p in periods]
+    labels = {str(ts): money_compact(center) for ts, center in zip(times, centers)}
+    data = [{"time": int(ts), "value": int(count)} for ts, count in zip(times, counts)]
+    markers = []
+    for value, label, color in (
+        (p10, "P10", col["accent2"]),
+        (p50, "P50", col["text"]),
+        (p90, "P90", col["accent2"]),
+    ):
+        idx = int(np.argmin(np.abs(centers - value)))
+        markers.append(
+            {
+                "time": int(times[idx]),
+                "position": "aboveBar",
+                "color": color,
+                "shape": "arrowDown",
+                "text": label,
+            }
+        )
+    pane = {
+        "show_time": True,
+        "show_grid_x": False,
+        "price_format": "count",
+        "time_labels": labels,
+        "bar_spacing": 8,
+        "series": [
+            {
+                "type": "histogram",
+                "color": _rgba(col["accent"], 0.82),
+                "data": data,
+                "markers": markers,
+            }
+        ],
+        "height": 1,
+    }
+    legend = [{"label": "Annual EBIT bins · markers show P10 / P50 / P90", "color": col["accent"]}]
+    return build_chart({"panes": [pane], "legend": legend}, dark=dark, height=360)
+
+
+def _breakeven_chart(
+    index: Any,
+    base_values: Any,
+    be_values: Sequence[float | None],
+    dark: bool,
+    turn_month: Any,
+    base_name: str,
+    be_name: str,
+    *,
+    price_format: str,
+    height: int = 300,
+) -> LWChart:
+    col = chart_colors(dark)
+    times, labels = _month_axis(index)
+    markers = []
+    if turn_month is not None:
+        try:
+            turn_ts = _period_ts(turn_month)
+            markers.append(
+                {
+                    "time": int(turn_ts),
+                    "position": "aboveBar",
+                    "color": col["good"],
+                    "shape": "circle",
+                    "text": "Turn",
+                }
+            )
+        except Exception:
+            markers = []
     series = [
         {
             "type": "line",
-            "color": col["worst"],
-            "line_width": 2,
-            "line_style": "dashed",
-            "data": _points(times, worst["Revenue"].to_numpy()),
-        },
-        {
-            "type": "line",
             "color": col["base"],
-            "line_width": 2,
-            "data": _points(times, base["Revenue"].to_numpy()),
+            "line_width": 3,
+            "data": _points(times, base_values),
+            "markers": markers,
         },
         {
             "type": "line",
-            "color": col["best"],
+            "color": col["warn"],
             "line_width": 2,
             "line_style": "dashed",
-            "data": _points(times, best["Revenue"].to_numpy()),
+            "data": _points(times, be_values),
         },
     ]
     pane = {
@@ -252,137 +505,10 @@ def scenario_revenue_figure(runs: dict[str, pd.DataFrame], selected: str, dark: 
         "height": 1,
     }
     legend = [
-        {"label": "Worst", "color": col["worst"]},
-        {"label": "Base", "color": col["base"]},
-        {"label": "Best", "color": col["best"]},
+        {"label": base_name, "color": col["base"]},
+        {"label": be_name, "color": col["warn"]},
     ]
-    return build_chart({"panes": [pane], "legend": legend}, dark=dark, height=360)
-
-
-def pnl_figure(pnl: pd.DataFrame, dark: bool, scenario: str) -> LWChart:
-    col = chart_colors(dark)
-    times, labels = _month_axis(pnl.index)
-    revenue_colors = [col["base"] for _ in pnl["Revenue"]]
-    ebit_colors = _chart_colors_for_series(pnl["EBIT"], col)
-    tax_colors = [col["muted_bar"] for _ in pnl["Tax"]]
-    panes = [
-        {
-            "title": "Monthly revenue",
-            "show_time": False,
-            "show_grid_x": False,
-            "price_format": "money",
-            "time_labels": labels,
-            "series": [
-                {
-                    "type": "histogram",
-                    "color": col["base"],
-                    "data": _points(times, pnl["Revenue"].to_numpy(), revenue_colors),
-                }
-            ],
-            "height": 0.34,
-        },
-        {
-            "title": "Monthly EBIT",
-            "show_time": False,
-            "show_grid_x": False,
-            "price_format": "money",
-            "time_labels": labels,
-            "series": [
-                {
-                    "type": "histogram",
-                    "color": col["base"],
-                    "data": _points(times, pnl["EBIT"].to_numpy(), ebit_colors),
-                }
-            ],
-            "height": 0.33,
-        },
-        {
-            "title": "Monthly tax",
-            "show_time": True,
-            "show_grid_x": False,
-            "price_format": "money",
-            "time_labels": labels,
-            "series": [
-                {
-                    "type": "histogram",
-                    "color": col["muted_bar"],
-                    "data": _points(times, pnl["Tax"].to_numpy(), tax_colors),
-                }
-            ],
-            "height": 0.33,
-        },
-    ]
-    return build_chart({"panes": panes}, dark=dark, height=420)
-
-
-def summary_figure(summary: pd.DataFrame, dark: bool) -> LWChart:
-    col = chart_colors(dark)
-    times, labels = _month_axis(summary.index)
-    panes = [
-        {
-            "title": "Revenue by scenario",
-            "show_time": True,
-            "show_grid_x": False,
-            "price_format": "money",
-            "time_labels": labels,
-            "series": [
-                {
-                    "type": "histogram",
-                    "color": col["base"],
-                    "data": _points(times, summary["Revenue"].to_numpy()),
-                }
-            ],
-            "height": 1,
-        }
-    ]
-    return build_chart({"panes": panes}, dark=dark, height=260)
-
-
-def tornado_figure(sens: pd.DataFrame, labels: dict[str, str], dark: bool) -> LWChart:
-    col = chart_colors(dark)
-    items = list(sens.index)
-    times = list(range(len(items)))
-    values = [float(sens.loc[i, "swing"]) for i in items]
-    colors = [col["pos"] if v >= 0 else col["neg"] for v in values]
-    panes = [
-        {
-            "title": "Sensitivity swing",
-            "show_time": False,
-            "show_grid_x": False,
-            "price_format": "money",
-            "time_labels": [labels.get(i, i) for i in items],
-            "series": [
-                {
-                    "type": "histogram",
-                    "color": col["base"],
-                    "data": _points(times, values, colors),
-                }
-            ],
-            "height": 1,
-        }
-    ]
-    return build_chart({"panes": panes}, dark=dark, height=300)
-
-
-def mc_figure(samples: np.ndarray, p10: float, p50: float, p90: float, dark: bool) -> LWChart:
-    col = chart_colors(dark)
-    series = [
-        {
-            "type": "line",
-            "color": col["base"],
-            "line_width": 2,
-            "data": _points(list(range(len(samples))), samples.tolist()),
-        }
-    ]
-    pane = {
-        "show_time": False,
-        "show_grid_x": False,
-        "price_format": "money",
-        "time_labels": [str(i) for i in range(len(samples))],
-        "series": series,
-        "height": 1,
-    }
-    return build_chart({"panes": [pane]}, dark=dark, height=280)
+    return build_chart({"panes": [pane], "legend": legend}, dark=dark, height=height)
 
 
 def breakeven_figure(

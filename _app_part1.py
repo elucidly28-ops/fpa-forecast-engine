@@ -619,31 +619,79 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+LIVE_CHART_TITLE = "Monthly revenue by scenario"
+
 # ---------------------------------------------------------------------------
 # 01 Drivers and live scenario chart
 # ---------------------------------------------------------------------------
 
+if stock_mode:
+    _section01_desc = (
+        "The model runs on the company's reported financials. Nothing here is editable; "
+        "the three scenarios come from reported revenue, costs and growth."
+    )
+else:
+    _section01_desc = (
+        "Edit the drivers for Worst, Base and Best. Every slider re-runs all three scenarios "
+        "and the live revenue chart. Driver definitions and formulas are in the README."
+    )
 st.markdown(
     section_head_html(
         "01",
         "Drivers & live scenario chart",
-        "Edit the drivers for Worst, Base and Best. Every slider re-runs all three scenarios "
-        "and the live revenue chart. Driver definitions and formulas are in the README.",
+        _section01_desc,
     ),
     unsafe_allow_html=True,
 )
-left, right = st.columns([1.02, 1.15], gap="medium")
-with left:
+if stock_mode:
+    _chart_caption = (
+        "Live chart: Base is highlighted. Reported financials drive every value; nothing "
+        "here is editable."
+    )
+else:
+    _chart_caption = None
+if stock_mode:
     with st.container(key="panel_drivers_inputs"):
-        if stock_mode:
+        st.markdown(
+            '<div class="note">Driver controls do not apply to a real company: '
+            'the stock model uses reported financials. Clear the company above to '
+            'return to the sample driver controls.</div>',
+            unsafe_allow_html=True,
+        )
+        selected = "Base"
+    with st.container(key="panel_live_chart"):
+        st.markdown(
+            '<div class="subhead" style="margin-top:0">' + LIVE_CHART_TITLE + '</div>',
+            unsafe_allow_html=True,
+        )
+        fig_live = scenario_revenue_figure(runs, selected, dark)
+        fig_live.render()
+        st.caption(_chart_caption)
+        warnings_html = []
+        for name in fpa.SCENARIO_ORDER:
+            ws = fpa.driver_warnings(scenarios[name])
+            if ws:
+                warnings_html.append(
+                    f"<strong>{name}:</strong> " + " ".join(html_lib.escape(w) for w in ws)
+                )
+        if warnings_html:
             st.markdown(
-                '<div class="note">Driver controls do not apply to a real company: '
-                'the stock model uses reported financials. Clear the company above to '
-                'return to the sample driver sliders.</div>',
+                callout_html("warn", "<br>".join(warnings_html), "Model watch-outs"),
                 unsafe_allow_html=True,
             )
-            selected = "Base"
         else:
+            st.markdown(
+                callout_html(
+                    "ok",
+                    "No driver warnings. Growth covers churn in every scenario and each "
+                    "revenue dollar contributes before fixed costs.",
+                ),
+                unsafe_allow_html=True,
+            )
+else:
+    left, right = st.columns([1.02, 1.15], gap="medium")
+    with left:
+        with st.container(key="panel_drivers_inputs"):
             _preset_names = list(fpa.DRIVER_PRESETS)
             _preset_labels = {k: fpa.DRIVER_PRESETS[k]["label"] for k in _preset_names}
             _preset_choice = st.selectbox(
@@ -725,39 +773,42 @@ with left:
                 )
                 st.markdown(f'<div class="weights-list">{pills}</div>', unsafe_allow_html=True)
 
-with right:
-    with st.container(key="panel_live_chart"):
-        st.markdown(
-            '<div class="subhead" style="margin-top:0">Monthly revenue by scenario</div>',
-            unsafe_allow_html=True,
-        )
-        fig_live = scenario_revenue_figure(runs, selected, dark)
-        fig_live.render()
-        st.caption(
-            f"Live chart: {selected} is highlighted. Any slider change updates this chart and "
-            "every number on the page."
-        )
-        warnings_html = []
-        for name in fpa.SCENARIO_ORDER:
-            ws = fpa.driver_warnings(scenarios[name])
-            if ws:
-                warnings_html.append(
-                    f"<strong>{name}:</strong> " + " ".join(html_lib.escape(w) for w in ws)
+    with right:
+        with st.container(key="panel_live_chart"):
+            st.markdown(
+                '<div class="subhead" style="margin-top:0">' + LIVE_CHART_TITLE + '</div>',
+                unsafe_allow_html=True,
+            )
+            fig_live = scenario_revenue_figure(runs, selected, dark)
+            fig_live.render()
+            if _chart_caption is not None:
+                st.caption(_chart_caption)
+            else:
+                st.caption(
+                    f"Live chart: {selected} is highlighted. Any slider change updates this chart and "
+                    "every number on the page."
                 )
-        if warnings_html:
-            st.markdown(
-                callout_html("warn", "<br>".join(warnings_html), "Driver watch-outs"),
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                callout_html(
-                    "ok",
-                    "No driver warnings. Growth covers churn in every scenario and each "
-                    "revenue dollar contributes before fixed costs.",
-                ),
-                unsafe_allow_html=True,
-            )
+            warnings_html = []
+            for name in fpa.SCENARIO_ORDER:
+                ws = fpa.driver_warnings(scenarios[name])
+                if ws:
+                    warnings_html.append(
+                        f"<strong>{name}:</strong> " + " ".join(html_lib.escape(w) for w in ws)
+                    )
+            if warnings_html:
+                st.markdown(
+                    callout_html("warn", "<br>".join(warnings_html), "Driver watch-outs"),
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    callout_html(
+                        "ok",
+                        "No driver warnings. Growth covers churn in every scenario and each "
+                        "revenue dollar contributes before fixed costs.",
+                    ),
+                    unsafe_allow_html=True,
+                )
 
 # ---------------------------------------------------------------------------
 # 02 12-month P&L
@@ -781,6 +832,11 @@ pnl_choice = st.radio(
     key="pnl_scenario",
     label_visibility="collapsed",
 )
+if stock_mode:
+    st.caption(
+        "Switches which scenario's 12-month P&L and table are shown below. "
+        "Base is the reported-financials case."
+    )
 pnl_frame = runs[pnl_choice]
 with st.container(key="panel_pnl_chart"):
     fig_pnl = pnl_figure(pnl_frame, dark, pnl_choice)
@@ -1233,3 +1289,4 @@ st.markdown(
     ),
     unsafe_allow_html=True,
 )
+
