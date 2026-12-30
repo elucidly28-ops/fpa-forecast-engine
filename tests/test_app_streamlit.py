@@ -241,3 +241,41 @@ def test_stock_mode_section01_uses_one_column():
     head = stock_branch[1].split("else:\n    left, right = st.columns", 1)[0]
     assert "panel_live_chart" in head
     assert "st.columns" not in head
+
+
+def test_stock_mode_heading_says_model_not_drivers(monkeypatch):
+    _patch_stock(monkeypatch)
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.button(key="stock_quick_MSFT").click()
+    at.run()
+    _assert_no_crash(at, "MSFT")
+    txt = _markdown_text(at)
+    assert "Model & live scenario chart" in txt
+    assert "Drivers & live scenario chart" not in txt
+
+
+def test_dropdown_value_pill_hides_when_list_open():
+    css = (ROOT / "ui_theme.py").read_text(encoding="utf-8")
+    assert 'body:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"]' in css
+    assert "display: none !important" in css
+
+
+def test_dead_duplicate_files_are_gone():
+    for rel in (
+        "_fpa_part1.py",
+        "_fpa_part2.py",
+        "_fpa_part3.py",
+        "_fpa_shim.py",
+        "_app_shim.py",
+        "tools/fix_stock_section.py",
+        "tools/fix_test_stock.py",
+    ):
+        assert not (ROOT / rel).exists(), f"dead file still present: {rel}"
+
+
+def test_shoot_script_has_report_md5_check():
+    src = (ROOT / "tools" / "shoot_stock.py").read_text(encoding="utf-8")
+    assert "def verify_report_md5s" in src

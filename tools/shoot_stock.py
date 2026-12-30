@@ -903,3 +903,20 @@ if __name__ == "__main__":
         detail = traceback.format_exc() + "\n--- log ---\n" + "\n".join(LOG)
         (OUT / "shoot_error.txt").write_text(detail, encoding="utf-8")
         raise
+
+
+def verify_report_md5s(report_text: str) -> None:
+    """Fail if any md5 quoted in report_text disagrees with the shot file."""
+    import re
+    pattern = re.compile(r"(\S+\.jpg)\s+\d+\s+([0-9a-f]{32})")
+    mismatches = []
+    for m in pattern.finditer(report_text):
+        name, reported = m.group(1), m.group(2)
+        path = OUT / name
+        if not path.exists():
+            continue
+        actual = hashlib.md5(path.read_bytes()).hexdigest()
+        if actual != reported:
+            mismatches.append((name, reported, actual))
+    if mismatches:
+        raise RuntimeError("Report md5 mismatch: " + str(mismatches))

@@ -193,6 +193,8 @@ table.fpa-table tr.hl td { background: var(--fpa-accent-soft); }
 [data-testid="stSlider"] [role="slider"]:hover, [data-testid="stSlider"] [role="slider"]:focus { transform: scale(1.12); box-shadow: 0 0 0 5px var(--fpa-accent-soft) !important; }
 [data-testid="stSlider"] [role="group"] > div > div { background-image: none !important; background-color: var(--fpa-track) !important; }
 [data-testid="stSliderThumbValue"] { background-color: var(--fpa-surface) !important; color: var(--fpa-text) !important; border: 1px solid var(--fpa-border) !important; font-size: 11.5px !important; border-radius: 8px !important; z-index: 1 !important; }
+/* Hide a slider floating value pill while any dropdown list is open. */
+body:has([data-baseweb="popover"]) [data-testid="stSliderThumbValue"] { display: none !important; }
 [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] { color: var(--fpa-faint) !important; font-size: 10.5px !important; }
 [data-testid="stSlider"] input[type="range"] { background-color: transparent !important; }
 
