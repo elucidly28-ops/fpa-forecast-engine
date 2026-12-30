@@ -5,24 +5,24 @@ Traceback (most recent call last):
     check_kpi_tiles(page, "stock 390")
   File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 141, in check_kpi_tiles
     raise RuntimeError(f"KPI text is cut at {label}: {bad}")
-RuntimeError: KPI text is cut at stock 390: [{'cls': 'metric-value neg', 'text': '+$10,089,172,531', 'cw': 144, 'ch': 24, 'sw': 162, 'sh': 24}, {'cls': 'metric-value neg', 'text': '$10,416,238,885', 'cw': 144, 'ch': 24, 'sw': 150, 'sh': 24}, {'cls': 'metric-value', 'text': '$355,122,855,104', 'cw': 144, 'ch': 24, 'sw': 161, 'sh': 24}, {'cls': 'metric-value pos', 'text': '$169,292,572,671', 'cw': 144, 'ch': 24, 'sw': 161, 'sh': 24}, {'cls': 'metric-value pos', 'text': '$134,665,205,701', 'cw': 144, 'ch': 24, 'sw': 161, 'sh': 24}, {'cls': 'metric-value', 'text': '$10,427,284,881', 'cw': 144, 'ch': 24, 'sw': 150, 'sh': 24}]
+RuntimeError: KPI text is cut at stock 390: [{'cls': 'metric-value pos', 'text': '$134,665,205,701', 'cw': 144, 'ch': 24, 'sw': 161, 'sh': 24}, {'cls': 'metric-value', 'text': '$10,427,284,881', 'cw': 144, 'ch': 24, 'sw': 150, 'sh': 24}]
 
 --- log ---
 open page 1440x1000 sample
 page ready · 7 Lightweight Charts panels ready
 kpi tiles ok at sample 1440
-saved docs/proof/lw_sample_1440.jpg (122006 bytes)
+saved docs/proof/lw_sample_1440.jpg (121914 bytes)
 open page 1440x1000 stock
 page ready · 9 Lightweight Charts panels ready
 kpi tiles ok at stock 1440
-saved docs/proof/stock_1440_top.jpg (113767 bytes)
+saved docs/proof/stock_1440_top.jpg (114002 bytes)
 saved docs/proof/lw_pnl_1440.jpg (108740 bytes)
 open page 1440x1000 stock
 page ready · 9 Lightweight Charts panels ready
 kpi tiles ok at stock cash 1440
-saved docs/proof/stock_1440_cash.jpg (158957 bytes)
+saved docs/proof/stock_1440_cash.jpg (158519 bytes)
 open page 1440x1000 stock
 page ready · 9 Lightweight Charts panels ready
-saved docs/proof/stock_1440_memo.jpg (113382 bytes)
+saved docs/proof/stock_1440_memo.jpg (113516 bytes)
 open page 390x844 stock
 page ready · 9 Lightweight Charts panels ready
