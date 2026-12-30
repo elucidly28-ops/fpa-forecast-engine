@@ -499,7 +499,8 @@ st.markdown(
             last_needed_card,
             {
                 "label": f"Contribution per customer · {last_month_label}",
-                "value": money(cm_last, 2),
+                "value": money_compact(cm_last, 2),
+                "title": money(cm_last, 2),
                 "sub": "ARPU x season x (1 - COGS % - variable opex %)",
                 "tone": "pos" if cm_last > 0 else "neg",
             },
@@ -590,12 +591,14 @@ if plan_display is not None:
                 [
                     {
                         "label": "Month-1 fixed opex from plan",
-                        "value": money(hc_cost_base[0]),
+                        "value": money_compact(hc_cost_base[0]),
+                        "title": money(hc_cost_base[0]),
                         "sub": f"Fixed-opex driver: {money(scenarios['Base']['fixed_opex_start'])}",
                     },
                     {
                         "label": "Year-1 cost from plan (Base)",
-                        "value": money(hc_cost_base.sum()),
+                        "value": money_compact(hc_cost_base.sum()),
+                        "title": money(hc_cost_base.sum()),
                         "sub": f"Fixed-opex driver year 1: {money(fixed_line_year)}",
                     },
                     {
