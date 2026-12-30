@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ import pytest
 import fpa
 import stock
 from lw_charts import LW_VERSION, build_chart
+from ui_theme import theme_css
 from ui_charts import (
     breakeven_figure,
     breakeven_revenue_figure,
@@ -163,3 +165,99 @@ def test_metric_values_are_compact_and_long_text_wraps():
     sample_tile = metric_grid([{"label": "Runway", "value": "No shortfall in 12 months"}])
     assert "No shortfall in 12 months" in sample_tile
     assert 'metric-value wrap' in sample_tile
+
+
+def test_attribution_logo_is_disabled_and_credit_link_is_present():
+    runs = fpa.run_scenarios(seasonality=fpa.RAW_SEASONALITY)
+    chart = pnl_figure(runs["Base"], True, "Base")
+    assert "attributionLogo: false" in chart.html
+    assert "lightweight-charts@5.4.0" in chart.html
+    assert "cdn.jsdelivr.net/npm/lightweight-charts@5.4.0" in chart.html
+    for name in ("_app_part2.py", "_app_stock.py"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert 'href="https://www.tradingview.com/"' in text, name
+        assert "Lightweight Charts by TradingView" in text, name
+
+
+def test_pane_seam_gap_and_entire_text_only_axis_labels():
+    runs = fpa.run_scenarios(seasonality=fpa.RAW_SEASONALITY)
+    for chart in (
+        scenario_revenue_figure(runs, "Base", True),
+        pnl_figure(runs["Base"], True, "Base"),
+    ):
+        assert "gap: 14px" in chart.html
+        assert "gap: 2px" not in chart.html
+        assert "entireTextOnly: true" in chart.html
+        assert "bottom: 0.14" in chart.html
+
+
+def test_scenario_chart_heading_is_not_repeated_inside_chart():
+    runs = fpa.run_scenarios(seasonality=fpa.RAW_SEASONALITY)
+    scenario = scenario_revenue_figure(runs, "Base", True)
+    assert "title" not in scenario.spec["panes"][0]
+    assert "Monthly revenue by scenario" not in scenario.html
+    app_text = (ROOT / "_app_part1.py").read_text(encoding="utf-8")
+    assert app_text.count("Monthly revenue by scenario") == 1
+    pnl = pnl_figure(runs["Base"], True, "Base")
+    assert all("12-month P&L" not in str(p.get("title", "")) for p in pnl.spec["panes"])
+
+
+def test_dropdown_css_is_dark_and_wraps_option_text():
+    css = theme_css(True)
+    assert '[data-baseweb="popover"]' in css
+    assert '[data-baseweb="popover"] [role="option"]' in css
+    assert "background-color: var(--fpa-surface-2) !important" in css
+    assert "white-space: normal !important" in css
+    assert "text-overflow: clip !important" in css
+    assert "overflow-wrap: anywhere !important" in css
+    assert "min-height: 38px !important" in css
+
+
+def test_kpi_values_and_table_headers_wrap_without_ellipsis():
+    css = theme_css(True)
+    value_rule = re.search(r"\.metric-value \{([^}]*)\}", css)
+    assert value_rule is not None
+    assert "white-space: normal" in value_rule.group(1)
+    assert "text-overflow: clip" in value_rule.group(1)
+    assert "text-overflow: ellipsis" not in value_rule.group(1)
+    assert "overflow-wrap: anywhere" in value_rule.group(1)
+    header_rule = re.search(r"table\.fpa-table th \{([^}]*)\}", css)
+    assert header_rule is not None
+    assert "text-overflow: clip" in header_rule.group(1)
+    assert "overflow-wrap: anywhere" in header_rule.group(1)
+    assert "overflow-x: clip" in css
+
+
+def test_every_chart_builder_has_clear_fallback_and_empty_message():
+    runs = fpa.run_scenarios(seasonality=fpa.RAW_SEASONALITY)
+    charts = [
+        scenario_revenue_figure(runs, "Base", True),
+        pnl_figure(runs["Base"], True, "Base"),
+    ]
+    for chart in charts:
+        assert "Chart could not load" in chart.html
+        assert "data-lw-fallback" in chart.html
+        assert "No data to chart" in chart.html
+        assert "fallback.style.display = \"flex\"" in chart.html
+
+
+def test_empty_and_single_point_series_do_not_throw():
+    empty_index = pd.PeriodIndex([], freq="M", name="month")
+    empty_runs = {"Base": pd.DataFrame({"Revenue": []}, index=empty_index)}
+    empty_chart = scenario_revenue_figure(empty_runs, "Base", True)
+    assert empty_chart.spec["panes"][0]["series"][0]["data"] == []
+
+    one_index = pd.PeriodIndex(["2027-01"], freq="M", name="month")
+    single_runs = {"Base": pd.DataFrame({"Revenue": [100.0]}, index=one_index)}
+    single_chart = scenario_revenue_figure(single_runs, "Base", True)
+    assert len(single_chart.spec["panes"][0]["series"][0]["data"]) == 1
+    pnl_single = pd.DataFrame({"Revenue": [100.0], "EBIT": [10.0]}, index=one_index)
+    pnl_chart = pnl_figure(pnl_single, True, "Base")
+    assert len(pnl_chart.spec["panes"][0]["series"][0]["data"]) == 1
+    zero_chart = build_chart(
+        {"panes": [{"series": [{"type": "histogram", "data": []}]}]},
+        dark=True,
+        height=200,
+    )
+    assert zero_chart.spec["panes"][0]["series"][0]["data"] == []
+    assert "No data to chart" in zero_chart.html
