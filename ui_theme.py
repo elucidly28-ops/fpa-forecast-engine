@@ -62,7 +62,13 @@ html { font-size: 14.5px !important; }
 /* Hide the collapsed-sidebar expand control: its material-icon glyph renders as a
    stray chevron glyph on top of page content at narrow widths. */
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"],
-[data-testid="collapsedControl"] { display: none !important; }
+[data-testid="collapsedControl"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important; height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
 footer { display: none !important; }
 [data-testid="stSidebar"] { background-color: var(--fpa-sidebar) !important; border-right: 1px solid var(--fpa-border) !important; }
 [data-testid="stSidebar"] > div, [data-testid="stSidebarContent"], [data-testid="stSidebar"] section, [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { background-color: var(--fpa-sidebar) !important; }
