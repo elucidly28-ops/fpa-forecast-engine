@@ -1181,7 +1181,8 @@ if len(adverse_root):
     big_pct = big_val / float(biggest_abs["Budget"]) if float(biggest_abs["Budget"]) else float("nan")
     largest_card = {
         "label": f"Largest adverse line · {big_line}",
-        "value": signed_money(big_val),
+        "value": money_compact(big_val),
+        "title": signed_money(big_val),
         "sub": f"{pct(big_pct)} vs budget · {period_label_text}",
         "tone": "neg",
     }
@@ -1197,7 +1198,8 @@ if len(flex_cogs):
     fc = flex_cogs.iloc[0]
     flex_card = {
         "label": "COGS efficiency variance",
-        "value": money(fc["Efficiency variance"]),
+        "value": money_compact(fc["Efficiency variance"]),
+        "title": money(fc["Efficiency variance"]),
         "sub": f"of {money(fc['Total variance'])} total COGS variance · volume {money(fc['Volume variance'])}",
         "tone": "neg" if fc["Efficiency variance"] > 0 else "pos",
     }
@@ -1218,12 +1220,14 @@ st.markdown(
             flex_card,
             {
                 "label": "Rolling annual revenue",
-                "value": money(rolling["Revenue"].sum()),
+                "value": money_compact(rolling["Revenue"].sum()),
+                "title": money(rolling["Revenue"].sum()),
                 "sub": f"Budget {money(budget_sel_pnl['Revenue'].sum())} · {signed_money(rolling_rev_delta)} · {n_eff} closed months",
             },
             {
                 "label": "Rolling annual EBIT",
-                "value": money(rolling["EBIT"].sum()),
+                "value": money_compact(rolling["EBIT"].sum()),
+                "title": money(rolling["EBIT"].sum()),
                 "sub": f"Budget {money(budget_sel_pnl['EBIT'].sum())} · {signed_money(rolling_ebit_delta)} · {budget_scenario} budget",
                 "tone": "pos" if rolling["EBIT"].sum() >= 0 else "neg",
             },
