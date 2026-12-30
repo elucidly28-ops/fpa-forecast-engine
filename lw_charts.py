@@ -125,11 +125,19 @@ _TEMPLATE = r"""<!DOCTYPE html>
     return;
   }
   var LC = window.LightweightCharts;
-  function fitPadded(chart, count) {
+  function fitPadded(chart, count, labelLen) {
     try {
-      if (count > 0) {
-        chart.timeScale().setVisibleLogicalRange({ from: -1, to: count });
+      if (count <= 0) return;
+      var width = chart.timeScale().width() || 300;
+      if (width < 80) width = 300;
+      var need = Math.max(16, labelLen * 6.6) / 2 + 4;
+      var pad = 1;
+      while (pad < 12) {
+        var span = Math.max(1, count - 1 + 2 * pad);
+        if (pad * width / span >= need) break;
+        pad++;
       }
+      chart.timeScale().setVisibleLogicalRange({ from: -pad, to: count - 1 + pad });
     } catch (e) {}
   }
   function compactMoney(v) {
@@ -255,6 +263,13 @@ _TEMPLATE = r"""<!DOCTYPE html>
       var chart = LC.createChart(host, buildOptions(pane));
       var paneHasData = false;
       var maxLen = 0;
+      var maxLabelLen = 3;
+      if (pane.time_labels) {
+        Object.keys(pane.time_labels).forEach(function (k) {
+          var n = String(pane.time_labels[k] || "").length;
+          if (n > maxLabelLen) maxLabelLen = n;
+        });
+      }
       (pane.series || []).forEach(function (s) {
         var data = (s.data || []).map(function (pt) {
           var out = { time: pt.time, value: pt.value };
@@ -304,7 +319,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
         empty.textContent = "No data to chart";
         paneEl.appendChild(empty);
       }
-      entries.push({ chart: chart, host: host, count: maxLen });
+      entries.push({ chart: chart, host: host, count: maxLen, labelLen: maxLabelLen });
     });
     function resizeAll() {
       entries.forEach(function (item) {
@@ -316,7 +331,9 @@ _TEMPLATE = r"""<!DOCTYPE html>
     function finish() {
       panesHost.style.display = "flex";
       resizeAll();
-      entries.forEach(function (item) { fitPadded(item.chart, item.count); });
+      entries.forEach(function (item) {
+        fitPadded(item.chart, item.count, item.labelLen);
+      });
       loading.style.display = "none";
       wrap.dataset.lwChartReady = "1";
     }
