@@ -5,12 +5,11 @@
 import html as html_lib
 
 import numpy as np
-import plotly.graph_objects as _go
 import streamlit as st
 
 import stock as stock_engine
 from ui_charts import (
-    apply_chart_theme,
+    breakeven_revenue_figure,
     callout_html,
     chip,
     html_table,
@@ -25,7 +24,6 @@ from ui_charts import (
     section_head_html,
     tornado_figure,
 )
-from ui_theme import PLOT_CONFIG, chart_colors
 
 # Stock section must not depend on names injected by _app_part1.py / _app_part2.py.
 # `dark` comes from the sidebar toggle in part 1; read it from session state here.
@@ -190,6 +188,7 @@ elif _stock_result is not None and _stock_result.model is not None:
                     "sub": "±10% moves projected annual EBIT by "
                     + money(_stock_tornado_swing(_stock_views["tornado"])),
                     "tone": "accent",
+                    "wrap": True,
                 },
             ]
         ),
@@ -284,13 +283,7 @@ elif _stock_result is not None and _stock_result.model is not None:
     )
     with st.container(key="panel_stock_scenario_chart"):
         _fig_stock_rev = scenario_revenue_figure(_stock_model.runs, "Base", dark)
-        st.plotly_chart(
-            _fig_stock_rev,
-            width="stretch",
-            config=PLOT_CONFIG,
-            theme=None,
-            key="chart_stock_scenarios",
-        )
+        _fig_stock_rev.render()
         st.caption(
             "Monthly revenue for the Worst, Base and Best scenarios from real reported "
             "financials plus the labelled assumptions above. Projection, not investment advice."
@@ -333,13 +326,7 @@ elif _stock_result is not None and _stock_result.model is not None:
         _fig_stock_tor = tornado_figure(
             _stock_views["tornado"], stock_engine.tornado_labels(), dark
         )
-        st.plotly_chart(
-            _fig_stock_tor,
-            width="stretch",
-            config=PLOT_CONFIG,
-            theme=None,
-            key="chart_stock_tornado",
-        )
+        _fig_stock_tor.render()
         st.caption(
             "Each bar moves one driver 10% up or down around Base, alone, and shows the "
             "change in projected annual EBIT. Revenue level is the engine's ARPU lever "
@@ -369,18 +356,21 @@ elif _stock_result is not None and _stock_result.model is not None:
                 [
                     {
                         "label": "P10 · bad year",
-                        "value": money(_mc["p10"]),
+                        "value": money_compact(_mc["p10"]),
+                        "title": money(_mc["p10"]),
                         "sub": "10% of runs end below this projected EBIT",
                         "tone": "neg" if _mc["p10"] < 0 else "",
                     },
                     {
                         "label": "P50 · median",
-                        "value": money(_mc["p50"]),
+                        "value": money_compact(_mc["p50"]),
+                        "title": money(_mc["p50"]),
                         "sub": f"Mean {money(_stock_model.mc.mean)} over {_stock_model.mc.n:,} runs",
                     },
                     {
                         "label": "P90 · good year",
-                        "value": money(_mc["p90"]),
+                        "value": money_compact(_mc["p90"]),
+                        "title": money(_mc["p90"]),
                         "sub": "10% of runs end above this projected EBIT",
                         "tone": "pos",
                     },
@@ -402,13 +392,7 @@ elif _stock_result is not None and _stock_result.model is not None:
                 _stock_model.mc.p90,
                 dark,
             )
-            st.plotly_chart(
-                _fig_stock_mc,
-                width="stretch",
-                config=PLOT_CONFIG,
-                theme=None,
-                key="chart_stock_mc",
-            )
+            _fig_stock_mc.render()
             st.caption(
                 "Histogram of projected annual EBIT. Normal draws around Base growth and revenue "
                 f"level, clipped at zero; seed {_stock_model.mc.seed}. Projection, not investment advice."
@@ -420,12 +404,13 @@ elif _stock_result is not None and _stock_result.model is not None:
         unsafe_allow_html=True,
     )
     _be = _stock_views["breakeven"]
-    _be_month_txt = month_label(_be["month"]) if _be["month"] is not None else "Not in 12 months"
+    _be_month_txt = month_label(_be["month"]) if _be["month"] is not None else "Not in 12 mo"
     _be_needed_last = _be["revenue_needed_last"]
     _be_rev_last = _be["revenue_last"]
     _needed_card = {
         "label": f"Revenue needed in {month_label(_stock_model.runs['Base'].index[-1])}",
-        "value": money(_be_needed_last) if _be_needed_last is not None else "n/a",
+        "value": money_compact(_be_needed_last) if _be_needed_last is not None else "n/a",
+        "title": money(_be_needed_last) if _be_needed_last is not None else None,
         "sub": f"Base plan projects {money(_be_rev_last)} in that month",
         "tone": "accent" if _be_needed_last is not None else "",
     }
@@ -447,9 +432,14 @@ elif _stock_result is not None and _stock_result.model is not None:
                 {
                     "label": "Revenue needed at the turn",
                     "value": (
-                        money(_turn_needed)
+                        money_compact(_turn_needed)
                         if _turn_needed is not None and np.isfinite(_turn_needed)
                         else "n/a"
+                    ),
+                    "title": (
+                        money(_turn_needed)
+                        if _turn_needed is not None and np.isfinite(_turn_needed)
+                        else None
                     ),
                     "sub": (
                         f"Base plan projects {money(_turn_rev)} in {month_label(_be['month'])}"
@@ -472,51 +462,16 @@ elif _stock_result is not None and _stock_result.model is not None:
         float(v) if (v is not None and np.isfinite(v)) else None
         for v in _stock_model.be_revenue_monthly
     ]
-    _fig_stock_be = _go.Figure()
-    _be_col = chart_colors(dark)
-    _be_x = [month_label(m) for m in _stock_model.runs["Base"].index]
-    _fig_stock_be.add_trace(
-        _go.Scatter(
-            x=_be_x,
-            y=_stock_model.runs["Base"]["Revenue"].to_numpy(),
-            mode="lines",
-            name="Base plan revenue",
-            line=dict(color=_be_col["base"], width=3),
-            hovertemplate="%{x}<br>Base revenue $%{y:,.0f}<extra></extra>",
-        )
+    _fig_stock_be = breakeven_revenue_figure(
+        _stock_model.runs["Base"], _be_plot, dark, _be["month"]
     )
-    _fig_stock_be.add_trace(
-        _go.Scatter(
-            x=_be_x,
-            y=_be_plot,
-            mode="lines",
-            name="Revenue needed to break even",
-            line=dict(color=_be_col["warn"], width=2.2, dash="dash"),
-            hovertemplate="%{x}<br>Revenue needed $%{y:,.0f}<extra></extra>",
-        )
-    )
-    if _be["month"] is not None:
-        _fig_stock_be.add_vline(
-            x=month_label(_be["month"]),
-            line_width=1.3,
-            line_dash="dot",
-            line_color=_be_col["good"],
-        )
-    apply_chart_theme(_fig_stock_be, dark, height=300)
-    _fig_stock_be.update_yaxes(tickprefix="$", tickformat="~s")
-    _fig_stock_be.update_xaxes(showgrid=False)
     with st.container(key="panel_stock_breakeven_chart"):
-        st.plotly_chart(
-            _fig_stock_be,
-            width="stretch",
-            config=PLOT_CONFIG,
-            theme=None,
-            key="chart_stock_breakeven",
-        )
+        _fig_stock_be.render()
         st.caption(
             "Base projected monthly revenue (solid) against the revenue needed for EBIT of zero "
-            "each month (dashed). Operating expense is treated as fixed, so break-even revenue is "
-            "fixed costs divided by contribution margin. Projection, not investment advice."
+            "each month (dashed). The dot marker shows the first EBIT-positive month. Operating "
+            "expense is treated as fixed, so break-even revenue is fixed costs divided by "
+            "contribution margin. Projection, not investment advice."
         )
 
     # --- multi-year history and backtest -----------------------------------
@@ -596,19 +551,21 @@ elif _stock_result is not None and _stock_result.model is not None:
     _stock_cf = _stock_views["cash"]
     if _cs is not None and _stock_cf is not None and len(_stock_cf):
         _runway_txt = (
-            month_label(_cs["runway_month"]) if _cs["runway_month"] is not None else "No shortfall in 12 months"
+            month_label(_cs["runway_month"]) if _cs["runway_month"] is not None else "No shortfall"
         )
         st.markdown(
             metric_grid(
                 [
                     {
                         "label": "Starting cash (assumed)",
-                        "value": money(_cs["starting_cash"]),
+                        "value": money_compact(_cs["starting_cash"]),
+                        "title": money(_cs["starting_cash"]),
                         "sub": "10% of reported revenue, a labelled assumption",
                     },
                     {
                         "label": "Closing cash · month 12",
-                        "value": money(_cs["end_cash"]),
+                        "value": money_compact(_cs["end_cash"]),
+                        "title": money(_cs["end_cash"]),
                         "sub": "Base projection",
                         "tone": "pos" if _cs["end_cash"] >= 0 else "neg",
                     },
@@ -623,7 +580,7 @@ elif _stock_result is not None and _stock_result.model is not None:
                         "value": (
                             f"{_cs['months_of_cash']:.1f} months"
                             if _cs["months_of_cash"] is not None
-                            else "No average burn"
+                            else "No burn"
                         ),
                         "sub": "Starting cash / average monthly cash burn",
                     },
