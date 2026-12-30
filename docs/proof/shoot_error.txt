@@ -1,47 +1,11 @@
 Traceback (most recent call last):
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 728, in <module>
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 755, in <module>
     main()
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 662, in main
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 689, in main
     check_dropdowns(page, "stock 1440 company pick")
-  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 245, in check_dropdowns
-    target.click()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11227, in click
-    self._sync(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py", line 224, in click
-    return await self._frame.click(
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 575, in click
-    return await self._channel.click(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator("[data-testid=\"stSelectbox\"]").first.locator("[role=\"combobox\"]").first
-    - locator resolved to <input type="text" data-rac="" tabindex="0" role="combobox" autocorrect="off" autocomplete="off" spellcheck="false" aria-expanded="false" aria-autocomplete="list" aria-label="Pick a company" id="react-aria7115141302-:rq:" class="st-emotion-cache-kdr8b0 equpb2c4" value="MSFT · Microsoft · S&P 500, NASDAQ" placeholder="Pick a company from the matches"/>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is inert
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is inert
-    - retrying click action
-      - waiting 100ms
-    58 × waiting for element to be visible, enabled and stable
-       - element is inert
-     - retrying click action
-       - waiting 500ms
-
+  File "/home/runner/work/fpa-forecast-engine/fpa-forecast-engine/tools/shoot_stock.py", line 298, in check_dropdowns
+    raise RuntimeError(f"Dropdown did not open at {label}: {diag}")
+RuntimeError: Dropdown did not open at stock 1440 company pick: {'popovers': 0, 'listboxes': 0, 'options': 0, 'selects': 2, 'active': 'MAIN:', 'html': '<div class="stSelectbox" data-testid="stSelectbox"><label data-testid="stWidgetLabel" class="st-emotion-cache-mjwbh5 eyxlljl0"><span aria-hidden="true"><div class="st-emotion-cache-8qtt9j e1ctih3t0" data-testid="stMarkdownContainer"><p>Pick a company</p></div></span><div class="st-emotion-cache-7e7wz2 eyxlljl1"><span class="stTooltipIcon st-emotion-cache-jrdzum ef3bkur1" data-testid="stTooltipIcon"><span data-testid="stTooltipHoverTarget" class="stTooltipHoverTarget" style="display: flex; flex-direction: row; justify-content: flex-end; width: auto;"><button type="button" aria-label="Help for Pick a company" class="st-emotion-cache-13513ok ef3bkur0"><svg xmlns="http://www.w3.org/2000/svg" width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button></span></span></div></label><template><div class="st-emotion-cache-bayjp8 equpb2c0" data-rac="" role="group"></div></template><div class="react-aria-Co', 'inertPath': ['DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11', 'DIV.st-emotion-cache-mbtrgw e1u8u9eb11']}
 
 --- log ---
 open page 1440x1000 sample
@@ -52,8 +16,9 @@ dropdown ok at sample 1440 preset #0: 4 options, below, dark list
 saved docs/proof/lw_dropdown_1440.jpg (115101 bytes)
 dropdowns ok at sample 1440 preset: 1
 axis labels and logo clean at sample 1440: 7 chart frames
-saved docs/proof/lw_sample_1440.jpg (118936 bytes)
+saved docs/proof/lw_sample_1440.jpg (118942 bytes)
 open page 1440x1000 stock
 page ready · 9 Lightweight Charts panels ready
 kpi tiles ok at stock 1440
 no page horizontal scroll at stock 1440
+dropdown ok at stock 1440 company pick #0: 1 options, below, dark list
