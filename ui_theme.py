@@ -47,15 +47,22 @@ BASE_CSS = r"""<link rel="preconnect" href="https://fonts.googleapis.com">
 }
 *, *::before, *::after { font-family: Inter, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important; }
 [data-testid="stIconMaterial"], .material-symbols-rounded, .material-symbols-outlined,
-.material-symbols-sharp, [data-testid="stSidebarCollapsedControl"] *, [data-testid="collapsedControl"] * {
+.material-symbols-sharp, [data-testid="stSidebarCollapsedControl"] *,
+[data-testid="collapsedControl"] *, [data-testid="stExpandSidebarButton"] * {
   font-family: "Material Symbols Rounded", "Material Symbols Outlined", "Material Symbols Sharp" !important;
   font-weight: normal !important; font-style: normal !important;
+  font-feature-settings: "liga" !important;
+  -webkit-font-feature-settings: "liga" !important;
 }
 html { font-size: 14.5px !important; }
 [data-testid="stMainBlockContainer"] { max-width: 1240px; margin-left: auto; margin-right: auto; padding: 1.1rem 1.7rem 3.2rem !important; min-width: 0 !important; overflow-x: clip; }
 [data-testid="stMarkdownContainer"], [data-testid="stVerticalBlock"] { min-width: 0 !important; max-width: 100% !important; }
 [data-testid="stHeader"] { background-color: transparent !important; }
 [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stStatusWidget"] { display: none !important; }
+/* Hide the collapsed-sidebar expand control: its material-icon glyph renders as a
+   stray " >> " on top of page content at narrow widths. */
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] { display: none !important; }
 footer { display: none !important; }
 [data-testid="stSidebar"] { background-color: var(--fpa-sidebar) !important; border-right: 1px solid var(--fpa-border) !important; }
 [data-testid="stSidebar"] > div, [data-testid="stSidebarContent"], [data-testid="stSidebar"] section, [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { background-color: var(--fpa-sidebar) !important; }
