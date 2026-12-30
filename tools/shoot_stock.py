@@ -235,7 +235,23 @@ def check_dropdowns(page, label: str, shot_name: str | None = None) -> None:
         combo = box.locator('[role="combobox"]').first
         if combo.count() == 0:
             continue
-        if (combo.get_attribute("aria-disabled") or "").lower() == "true":
+        disabled = box.evaluate(
+            """el => {
+                if (el.matches('[aria-disabled="true"], [data-disabled="true"]')) return true;
+                if (el.querySelector(
+                    '[disabled], [aria-disabled="true"], [data-disabled="true"], [data-disabled]'
+                )) return true;
+                const combo = el.querySelector('[role="combobox"]');
+                let p = combo;
+                while (p && p !== el) {
+                    if (p.getAttribute && (p.getAttribute('aria-disabled') === 'true' ||
+                        p.hasAttribute('disabled') || p.hasAttribute('data-disabled'))) return true;
+                    p = p.parentElement;
+                }
+                return false;
+            }"""
+        )
+        if disabled:
             continue
         box.evaluate("el => el.scrollIntoView({block: 'center'})")
         time.sleep(0.4)
