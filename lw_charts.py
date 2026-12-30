@@ -78,12 +78,14 @@ _TEMPLATE = r"""<!DOCTYPE html>
     padding: 5px 12px 1px; font-size: 11.5px; }
   .lw-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .lw-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  #lw-panes { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; gap: 2px; width: 100%;
-    box-sizing: border-box; padding: 0 4px 2px; }
+  #lw-panes { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; gap: 14px; width: 100%;
+    box-sizing: border-box; padding: 0 4px 4px; }
   .lw-pane { position: relative; min-height: 0; width: 100%; }
   .lw-chart-host { position: absolute; inset: 0; }
-  .lw-pane-title { position: absolute; z-index: 3; left: 12px; top: 5px; font-size: 10.5px;
+  .lw-pane-title { position: absolute; z-index: 3; left: 12px; top: 4px; font-size: 10.5px;
     font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; pointer-events: none; }
+  .lw-empty { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -166,7 +168,8 @@ _TEMPLATE = r"""<!DOCTYPE html>
         },
         textColor: theme.text,
         fontFamily: 'Inter, -apple-system, "Segoe UI", Arial, sans-serif',
-        fontSize: 11
+        fontSize: 11,
+        attributionLogo: false
       },
       grid: {
         vertLines: { color: theme.grid, visible: pane.show_grid_x !== false },
@@ -174,7 +177,8 @@ _TEMPLATE = r"""<!DOCTYPE html>
       },
       rightPriceScale: {
         borderColor: theme.border,
-        scaleMargins: { top: pane.title ? 0.20 : 0.12, bottom: 0.10 }
+        entireTextOnly: true,
+        scaleMargins: { top: pane.title ? 0.22 : 0.14, bottom: 0.14 }
       },
       leftPriceScale: { visible: false },
       timeScale: timeScale,
@@ -242,7 +246,18 @@ _TEMPLATE = r"""<!DOCTYPE html>
       paneEl.appendChild(host);
       panesHost.appendChild(paneEl);
       var chart = LC.createChart(host, buildOptions(pane));
+      var paneHasData = false;
       (pane.series || []).forEach(function (s) {
+        var data = (s.data || []).map(function (pt) {
+          var out = { time: pt.time, value: pt.value };
+          if (pt.color) out.color = pt.color;
+          return out;
+        }).filter(function (pt) {
+          return pt && pt.time !== null && pt.time !== undefined &&
+            typeof pt.value === "number" && isFinite(pt.value);
+        });
+        if (!data.length) return;
+        paneHasData = true;
         var def = s.type === "histogram" ? LC.HistogramSeries : LC.LineSeries;
         var opts = {
           color: s.color || theme.accent,
@@ -264,11 +279,6 @@ _TEMPLATE = r"""<!DOCTYPE html>
           else opts.lineStyle = LC.LineStyle.Solid;
         }
         var series = chart.addSeries(def, opts);
-        var data = (s.data || []).map(function (pt) {
-          var out = { time: pt.time, value: pt.value };
-          if (pt.color) out.color = pt.color;
-          return out;
-        });
         series.setData(data);
         if (s.markers && s.markers.length) {
           if (typeof LC.createSeriesMarkers === "function") {
@@ -278,6 +288,13 @@ _TEMPLATE = r"""<!DOCTYPE html>
           }
         }
       });
+      if (!paneHasData) {
+        var empty = document.createElement("div");
+        empty.className = "lw-empty";
+        empty.style.color = theme.axis;
+        empty.textContent = "No data to chart";
+        paneEl.appendChild(empty);
+      }
       chart.timeScale().fitContent();
       entries.push({ chart: chart, host: host });
     });
